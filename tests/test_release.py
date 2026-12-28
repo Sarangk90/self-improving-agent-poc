@@ -19,7 +19,7 @@ from versions import Memory, Store, Version
 ROOT = Path(__file__).parent.parent
 GOOD = "GOOD: for past results search the documents for corrections"
 BROAD = "BROAD: always search the documents"
-WORLDS = {c.question: (w, c) for s in questions.COMPANIES for w, cs in [questions.build(s)] for c in cs}
+WORLDS = {c.question: (w, c) for s in questions.COMPANIES for seed in (2, 1) for w, cs in [questions.build(s, seed)] for c in cs}
 
 
 class Scripted:
