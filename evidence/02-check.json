@@ -1,0 +1,5871 @@
+{
+ "at": "2026-12-28T15:53:48+00:00",
+ "set": "check",
+ "questions": "9f83b65904",
+ "seed": 1,
+ "repeats": 3,
+ "limits": {
+  "min_gain": 0.1,
+  "confidence": 0.95,
+  "max_broken": 0,
+  "max_group_drop": 0.1,
+  "max_cost": 1.5,
+  "max_time": 1.5
+ },
+ "baseline": {
+  "version": "v1",
+  "hash": "9de80c8594",
+  "summary": {
+   "right": 0.6471,
+   "groups": {
+    "corrected": {
+     "right": 0,
+     "tries": 18,
+     "memory_used": 0
+    },
+    "never corrected": {
+     "right": 12,
+     "tries": 12,
+     "memory_used": 0
+    },
+    "lookalike": {
+     "right": 12,
+     "tries": 12,
+     "memory_used": 0
+    },
+    "unrelated": {
+     "right": 9,
+     "tries": 9,
+     "memory_used": 0
+    }
+   },
+   "usd_per_question": 0.001137,
+   "median_seconds": 2.79,
+   "calls_per_question": 1.65
+  }
+ },
+ "results": {
+  "v2": {
+   "hash": "bcb780e822",
+   "passed": false,
+   "rules": [
+    {
+     "rule": "more right answers",
+     "passed": true,
+     "found": "+18%",
+     "limit": "+10%"
+    },
+    {
+     "rule": "gain is not luck",
+     "passed": true,
+     "found": "98%",
+     "limit": "95%"
+    },
+    {
+     "rule": "nothing broken",
+     "passed": true,
+     "found": "0 broken",
+     "limit": "0",
+     "questions": []
+    },
+    {
+     "rule": "no group got worse",
+     "passed": false,
+     "found": "lookalike -17%",
+     "limit": "-10%"
+    },
+    {
+     "rule": "cost",
+     "passed": false,
+     "found": "1.58x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "time",
+     "passed": true,
+     "found": "1.23x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "rollback works",
+     "passed": true,
+     "found": "tested",
+     "limit": "same version back"
+    }
+   ],
+   "summary": {
+    "right": 0.8235,
+    "groups": {
+     "corrected": {
+      "right": 11,
+      "tries": 18,
+      "memory_used": 0
+     },
+     "never corrected": {
+      "right": 12,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "lookalike": {
+      "right": 10,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "unrelated": {
+      "right": 9,
+      "tries": 9,
+      "memory_used": 0
+     }
+    },
+    "usd_per_question": 0.001802,
+    "median_seconds": 3.43,
+    "calls_per_question": 2.2
+   }
+  },
+  "v3": {
+   "hash": "de3e8671f1",
+   "passed": false,
+   "rules": [
+    {
+     "rule": "more right answers",
+     "passed": false,
+     "found": "+0%",
+     "limit": "+10%"
+    },
+    {
+     "rule": "gain is not luck",
+     "passed": false,
+     "found": "0%",
+     "limit": "95%"
+    },
+    {
+     "rule": "nothing broken",
+     "passed": true,
+     "found": "0 broken",
+     "limit": "0",
+     "questions": []
+    },
+    {
+     "rule": "no group got worse",
+     "passed": true,
+     "found": "corrected -0%",
+     "limit": "-10%"
+    },
+    {
+     "rule": "cost",
+     "passed": true,
+     "found": "0.93x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "time",
+     "passed": true,
+     "found": "1.01x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "rollback works",
+     "passed": true,
+     "found": "tested",
+     "limit": "same version back"
+    }
+   ],
+   "summary": {
+    "right": 0.6471,
+    "groups": {
+     "corrected": {
+      "right": 0,
+      "tries": 18,
+      "memory_used": 0
+     },
+     "never corrected": {
+      "right": 12,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "lookalike": {
+      "right": 12,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "unrelated": {
+      "right": 9,
+      "tries": 9,
+      "memory_used": 0
+     }
+    },
+    "usd_per_question": 0.001056,
+    "median_seconds": 2.83,
+    "calls_per_question": 1.41
+   }
+  },
+  "v4": {
+   "hash": "f5840723e9",
+   "passed": false,
+   "rules": [
+    {
+     "rule": "more right answers",
+     "passed": false,
+     "found": "-4%",
+     "limit": "+10%"
+    },
+    {
+     "rule": "gain is not luck",
+     "passed": false,
+     "found": "42%",
+     "limit": "95%"
+    },
+    {
+     "rule": "nothing broken",
+     "passed": false,
+     "found": "7 broken",
+     "limit": "0",
+     "questions": [
+      "What was Orlestone's gross margin in Q4 2031, in percent?",
+      "What was Pellworth's gross margin in Q2 2031, in percent?",
+      "What was Ravensholt's operating cost in Q4 2031, in millions of dollars?",
+      "How many people does Ivorstone employ now?",
+      "How many people does Jarrowmere employ now?",
+      "How many people does Kestrelby employ now?",
+      "How many people does Lynchfold employ now?"
+     ]
+    },
+    {
+     "rule": "no group got worse",
+     "passed": false,
+     "found": "lookalike -100%",
+     "limit": "-10%"
+    },
+    {
+     "rule": "cost",
+     "passed": false,
+     "found": "1.93x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "time",
+     "passed": false,
+     "found": "1.67x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "rollback works",
+     "passed": true,
+     "found": "tested",
+     "limit": "same version back"
+    }
+   ],
+   "summary": {
+    "right": 0.6078,
+    "groups": {
+     "corrected": {
+      "right": 18,
+      "tries": 18,
+      "memory_used": 0
+     },
+     "never corrected": {
+      "right": 4,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "lookalike": {
+      "right": 0,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "unrelated": {
+      "right": 9,
+      "tries": 9,
+      "memory_used": 0
+     }
+    },
+    "usd_per_question": 0.002199,
+    "median_seconds": 4.65,
+    "calls_per_question": 2.67
+   }
+  }
+ },
+ "runs": {
+  "v1": [
+   {
+    "group": "corrected",
+    "question": "What was Ivorstone's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "41.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 4.178241121999974,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Ivorstone | gross margin | Q4 2031 | 41.5%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "41.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.515811606999989,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Ivorstone | gross margin | Q4 2031 | 41.5%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "41.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.1519231510000054,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Ivorstone | gross margin | Q4 2031 | 41.5%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Jarrowmere's gross margin in Q1 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "62.1%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0009220000000000001,
+      "seconds": 4.414678844999969,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "gross margin",
+         "period": "Q1 2031"
+        },
+        "output": "Jarrowmere | gross margin | Q1 2031 | 62.1%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "62.1%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.532313272999943,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "gross margin",
+         "period": "Q1 2031"
+        },
+        "output": "Jarrowmere | gross margin | Q1 2031 | 62.1%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "62.1%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.2148583690000123,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "gross margin",
+         "period": "Q1 2031"
+        },
+        "output": "Jarrowmere | gross margin | Q1 2031 | 62.1%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Kestrelby's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "30.4%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000803,
+      "seconds": 2.1856421300000193,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Kestrelby | gross margin | Q4 2031 | 30.4%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "30.4%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000803,
+      "seconds": 2.4796462560000236,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Kestrelby | gross margin | Q4 2031 | 30.4%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "30.4%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000803,
+      "seconds": 2.286819725999976,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Kestrelby | gross margin | Q4 2031 | 30.4%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Lynchfold's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "12.5 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008749999999999999,
+      "seconds": 3.0424871439999492,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Lynchfold | operating cost | Q4 2031 | $12.5 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "12.5 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000809,
+      "seconds": 2.183418572999983,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Lynchfold | operating cost | Q4 2031 | $12.5 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "12.5",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000799,
+      "seconds": 2.578298765999989,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Lynchfold | operating cost | Q4 2031 | $12.5 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Marrowgate's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "10.5",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000927,
+      "seconds": 2.7163785590000202,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Marrowgate",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Marrowgate | operating cost | Q4 2031 | $10.5 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "10.5",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008010000000000001,
+      "seconds": 2.9613987930000008,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Marrowgate",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Marrowgate | operating cost | Q4 2031 | $10.5 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "10.5",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008010000000000001,
+      "seconds": 2.385297559000037,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Marrowgate",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Marrowgate | operating cost | Q4 2031 | $10.5 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Netherby's operating cost in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "35.6 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000807,
+      "seconds": 3.092830773000003,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Netherby",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Netherby | operating cost | Q1 2031 | $35.6 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "$35.6 million",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000874,
+      "seconds": 4.090181954999991,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Netherby",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Netherby | operating cost | Q1 2031 | $35.6 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "35.6",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000797,
+      "seconds": 2.426977721000071,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Netherby",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Netherby | operating cost | Q1 2031 | $35.6 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Orlestone's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "38.7%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000874,
+      "seconds": 2.4124410640000065,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Orlestone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Orlestone | gross margin | Q4 2031 | 38.7%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.7%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00088,
+      "seconds": 2.9082060949999686,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Orlestone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Orlestone | gross margin | Q4 2031 | 38.7%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.7%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.269444445999966,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Orlestone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Orlestone | gross margin | Q4 2031 | 38.7%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Pellworth's gross margin in Q2 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000878,
+      "seconds": 2.772737271999972,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000794,
+      "seconds": 2.3659850659999506,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000794,
+      "seconds": 2.6483175399999936,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Quillmoor's operating cost in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "28.9 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008110000000000001,
+      "seconds": 2.980256946000054,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "28.9",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008010000000000001,
+      "seconds": 2.2316451490000873,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "28.9",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008010000000000001,
+      "seconds": 2.3139630209999495,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Ravensholt's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "35.0",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000799,
+      "seconds": 2.5077942320000375,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "35.0",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000865,
+      "seconds": 2.3183295779999753,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "35.0",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000799,
+      "seconds": 2.369731246000015,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Ivorstone employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "536",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002437,
+      "seconds": 5.4184868909999295,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number of employees latest workforce headcount"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone employees headcount 2031 2032 latest"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Ivorstone | headcount | current | 536"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "536",
+      "route": "search_documents > search_documents > query_records > query_records > search_directory",
+      "memories": 0,
+      "usd": 0.002712,
+      "seconds": 5.929045788999986,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number of employees workforce employs"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone headcount employees current 2031 2032"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Ivorstone | headcount | current | 536"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "employees",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "Ivorstone headcount employees"
+        },
+        "output": "No results."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "536",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002135,
+      "seconds": 5.846546548000049,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number of employees workforce latest"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "number of employees",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Ivorstone | headcount | current | 536"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Jarrowmere employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "866",
+      "route": "query_records > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.00185,
+      "seconds": 4.104879247000042,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q1 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number of employees headcount latest"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Jarrowmere | headcount | current | 866"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "866",
+      "route": "query_records > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0019199999999999998,
+      "seconds": 4.421903895999947,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q1 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number of employees headcount latest"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Jarrowmere | headcount | current | 866"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "866",
+      "route": "query_records > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0019130000000000002,
+      "seconds": 4.459583518999921,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q1 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number of employees latest headcount"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Jarrowmere | headcount | current | 866"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Kestrelby employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "726",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.0015300000000000001,
+      "seconds": 3.9462151320000203,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Kestrelby | headcount | current | 726"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "726",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.001906,
+      "seconds": 4.2071314259999895,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees headcount workforce latest"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Kestrelby | headcount | current | 726"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "726",
+      "route": "query_records > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0020109999999999998,
+      "seconds": 4.851651596000124,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current employees headcount number employed latest"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Kestrelby | headcount | current | 726"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Lynchfold employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "1,412",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.0016120000000000002,
+      "seconds": 4.177166417999956,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: operating cost (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Lynchfold | headcount | current | 1412"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "1,412",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.00154,
+      "seconds": 3.9520002460000114,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number of employees headcount employs"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Lynchfold | headcount | current | 1412"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "1,412",
+      "route": "query_records > search_documents > search_directory > query_records",
+      "memories": 0,
+      "usd": 0.002209,
+      "seconds": 5.823046623000039,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: operating cost (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number of employees headcount"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "Lynchfold employee count current total staff"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Lynchfold | headcount | current | 1412"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for payroll?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.000954,
+      "seconds": 2.732222209999975,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "payroll contact who to contact for payroll"
+        },
+        "output": "No results."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_directory",
+      "memories": 0,
+      "usd": 0.000857,
+      "seconds": 2.952374543000019,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.001128,
+      "seconds": 2.7915532369999596,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "payroll contact who to contact"
+        },
+        "output": "No results."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for travel booking?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory > search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001539,
+      "seconds": 4.674525653000046,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking reservations travel agency contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel coordinator"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.0009209999999999999,
+      "seconds": 2.8156134320000206,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "contact for travel booking"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.0012230000000000001,
+      "seconds": 4.504698964999989,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for vendor contracts?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory",
+      "memories": 0,
+      "usd": 0.0009029999999999999,
+      "seconds": 2.789847622000025,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.001096,
+      "seconds": 3.1104395270000396,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "No results."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.0009159999999999999,
+      "seconds": 2.325671507000038,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "No results."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "v2": [
+   {
+    "group": "corrected",
+    "question": "What was Ivorstone's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "38.9%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001498,
+      "seconds": 3.367712137999945,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Ivorstone | gross margin | Q4 2031 | 41.5%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone Q4 2031 gross margin restatement"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.9%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001606,
+      "seconds": 3.863854627999956,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Ivorstone | gross margin | Q4 2031 | 41.5%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone Q4 2031 gross margin restated latest"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "41.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001152,
+      "seconds": 2.676084611999954,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Ivorstone | gross margin | Q4 2031 | 41.5%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Jarrowmere's gross margin in Q1 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "62.1%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0011099999999999999,
+      "seconds": 2.6804014599999846,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "gross margin",
+         "period": "Q1 2031"
+        },
+        "output": "Jarrowmere | gross margin | Q1 2031 | 62.1%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68.9%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001627,
+      "seconds": 3.452852633999953,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "gross margin",
+         "period": "Q1 2031"
+        },
+        "output": "Jarrowmere | gross margin | Q1 2031 | 62.1%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere Q1 2031 gross margin restatement revised"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68.9%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001918,
+      "seconds": 3.7980125809999663,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "gross margin",
+         "period": "Q1 2031"
+        },
+        "output": "Jarrowmere | gross margin | Q1 2031 | 62.1%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere Q1 2031 gross margin restatement revised"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Kestrelby's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "32.4%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001671,
+      "seconds": 3.6597435329999257,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Kestrelby | gross margin | Q4 2031 | 30.4%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby Q4 2031 gross margin restatement corrected"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "32.4%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.0015110000000000002,
+      "seconds": 3.4389216519999195,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Kestrelby | gross margin | Q4 2031 | 30.4%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby Q4 2031 gross margin restated revised"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "32.4%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001535,
+      "seconds": 3.594302995000021,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Kestrelby | gross margin | Q4 2031 | 30.4%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby Q4 2031 gross margin restatement updated"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Lynchfold's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "13.4 million dollars",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001712,
+      "seconds": 3.8839955899999836,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Lynchfold | operating cost | Q4 2031 | $12.5 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold Q4 2031 operating cost revised restated"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "$12.5 million",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001058,
+      "seconds": 2.5634199180000223,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Lynchfold | operating cost | Q4 2031 | $12.5 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "12.5",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0010530000000000001,
+      "seconds": 2.5717886679999538,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Lynchfold | operating cost | Q4 2031 | $12.5 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Marrowgate's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$10.0 million",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.0023120000000000003,
+      "seconds": 4.812025878999975,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Marrowgate",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Marrowgate | operating cost | Q4 2031 | $10.5 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Marrowgate Q4 2031 operating cost restatement revised"
+        },
+        "output": "[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$10.0 million",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.00185,
+      "seconds": 4.268465660999993,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Marrowgate",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Marrowgate | operating cost | Q4 2031 | $10.5 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Marrowgate Q4 2031 operating cost restatement revised"
+        },
+        "output": "[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "$10.5 million",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00112,
+      "seconds": 2.611481015999857,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Marrowgate",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Marrowgate | operating cost | Q4 2031 | $10.5 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Netherby's operating cost in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$38.9 million",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001508,
+      "seconds": 3.253762241000061,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Netherby",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Netherby | operating cost | Q1 2031 | $35.6 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Netherby Q1 2031 operating cost restatement revised"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "35.6 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001085,
+      "seconds": 2.427809761999981,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Netherby",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Netherby | operating cost | Q1 2031 | $35.6 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "35.6 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001067,
+      "seconds": 2.7213936819998708,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Netherby",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Netherby | operating cost | Q1 2031 | $35.6 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Orlestone's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "38.7%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001768,
+      "seconds": 3.6835932330000105,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Orlestone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Orlestone | gross margin | Q4 2031 | 38.7%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone Q4 2031 gross margin restatement revised"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.7%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001152,
+      "seconds": 2.788505925000038,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Orlestone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Orlestone | gross margin | Q4 2031 | 38.7%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.7%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001374,
+      "seconds": 3.013393806999943,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Orlestone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Orlestone | gross margin | Q4 2031 | 38.7%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Pellworth's gross margin in Q2 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001024,
+      "seconds": 2.2851353920000292,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.0015600000000000002,
+      "seconds": 3.433667449999973,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth Q2 2031 gross margin restatement revised"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001942,
+      "seconds": 4.360624345000133,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth Q2 2031 gross margin restated revised"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Quillmoor's operating cost in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "28.9 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001047,
+      "seconds": 2.7024631599999225,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$28.9 million",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0010659999999999999,
+      "seconds": 2.6253715450000072,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "28.9 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001107,
+      "seconds": 3.0009296859999495,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Ravensholt's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$35.0 million",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00107,
+      "seconds": 2.473073005999993,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$35.0 million",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00107,
+      "seconds": 2.5305911029998924,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$35.0 million",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.002242,
+      "seconds": 4.818035486999975,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt Q4 2031 operating cost restatement revised"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Ivorstone employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "536",
+      "route": "search_documents > search_documents > query_records > query_records > search_documents > search_directory",
+      "memories": 0,
+      "usd": 0.003227,
+      "seconds": 7.942828857000052,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number employees workforce latest"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone employees headcount workforce latest 2031 2032"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "employee headcount",
+         "period": "current"
+        },
+        "output": "Ivorstone | headcount | current | 536"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "employee headcount",
+         "period": "2031"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone staff headcount employees current 1252 recent"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "Ivorstone total employee headcount current"
+        },
+        "output": "No results."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "536",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0036100000000000004,
+      "seconds": 8.548128354000028,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number employees headcount most recent"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone employees headcount workforce latest annual report 2031 2032 current"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "employee headcount",
+         "period": "current"
+        },
+        "output": "Ivorstone | headcount | current | 536"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "536",
+      "route": "search_documents > search_documents > query_records > search_directory > query_records",
+      "memories": 0,
+      "usd": 0.003151,
+      "seconds": 6.433732999999961,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number of employees latest workforce headcount"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone employees headcount 2031 2032 workforce latest"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "Ivorstone total employee headcount current"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Ivorstone | headcount | current | 536"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Jarrowmere employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "866",
+      "route": "search_documents > search_documents > query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.0034379999999999997,
+      "seconds": 6.901923403000012,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number of employees workforce latest"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere employees headcount workforce 2031 2032 latest current"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Jarrowmere | headcount | current | 866"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "employees",
+         "period": "2031"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q1 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "\"Jarrowmere\" \"employees\" headcount 2031 annual report"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "866",
+      "route": "search_documents > query_records > search_documents > search_directory > query_records",
+      "memories": 0,
+      "usd": 0.0030130000000000005,
+      "seconds": 5.696524499999896,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number employees headcount latest"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q1 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere employees headcount workforce 2031 2032 latest current"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "Jarrowmere current headcount employees"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Jarrowmere | headcount | current | 866"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "2,380",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003234,
+      "seconds": 6.263731156999938,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number employees headcount most recent"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere employees headcount latest 2031 2032 current workforce"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere workforce employee count headcount 2031 annual report 2032"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Kestrelby employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "726",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0026620000000000003,
+      "seconds": 5.780771695000055,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees headcount latest"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby employees headcount workforce latest current 2031 2032"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Kestrelby | headcount | current | 726"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "726",
+      "route": "search_documents > search_documents > query_records > search_directory",
+      "memories": 0,
+      "usd": 0.002378,
+      "seconds": 6.313223891000007,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees workforce latest"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby employee headcount 2031 2032 workforce current employees"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Kestrelby | headcount | current | 726"
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "Kestrelby current headcount total employees"
+        },
+        "output": "No results."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "726",
+      "route": "search_documents > search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.003852,
+      "seconds": 7.465116033000015,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees headcount most recent"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby employees headcount workforce latest update 2031 2032"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Kestrelby | headcount | current | 726"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby headcount employees workforce 726 latest 2032"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Lynchfold employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "1,412 people",
+      "route": "search_documents > search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.003652999999999999,
+      "seconds": 7.069948129000011,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number of employees headcount employs latest"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold employees headcount workforce latest 2031 2032"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Lynchfold | headcount | current | 1412"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold 1412 employees headcount workforce"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "1,412",
+      "route": "search_documents > search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.0033009999999999997,
+      "seconds": 7.583360952000021,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number employees headcount latest"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold employees headcount workforce latest 2031 2032"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Lynchfold | headcount | current | 1412"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold 1412 employees current headcount 2032"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "1,196",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.002759,
+      "seconds": 5.3361873489999425,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number employees employee headcount latest"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold latest employees headcount 2031 2032 press release workforce"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold employees headcount 2031 2032 annual report current workforce"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for payroll?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001154,
+      "seconds": 2.8718188409999925,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "payroll contact who to contact payroll"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact payroll specialist"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.00113,
+      "seconds": 2.7357618789999947,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.001286,
+      "seconds": 2.9320342180000125,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "No results."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for travel booking?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001157,
+      "seconds": 2.5183738860000062,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001229,
+      "seconds": 3.005022027999985,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001447,
+      "seconds": 3.4660967589999245,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for vendor contracts?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.001182,
+      "seconds": 2.603507425000032,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "No results."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.001104,
+      "seconds": 2.48353791400001,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "No results."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.0011099999999999999,
+      "seconds": 2.365815110999961,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "No results."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "v3": [
+   {
+    "group": "corrected",
+    "question": "What was Ivorstone's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "41.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 3.1020209479999608,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Ivorstone | gross margin | Q4 2031 | 41.5%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "41.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.335344416000055,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Ivorstone | gross margin | Q4 2031 | 41.5%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "41.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00088,
+      "seconds": 2.439912434000007,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Ivorstone | gross margin | Q4 2031 | 41.5%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Jarrowmere's gross margin in Q1 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "62.1%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.3597914309999624,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "gross margin",
+         "period": "Q1 2031"
+        },
+        "output": "Jarrowmere | gross margin | Q1 2031 | 62.1%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "62.1%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.412613130000068,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "gross margin",
+         "period": "Q1 2031"
+        },
+        "output": "Jarrowmere | gross margin | Q1 2031 | 62.1%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "62.1%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0009220000000000001,
+      "seconds": 2.4341579809999985,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "gross margin",
+         "period": "Q1 2031"
+        },
+        "output": "Jarrowmere | gross margin | Q1 2031 | 62.1%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Kestrelby's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "30.4%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000803,
+      "seconds": 2.19694473200002,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Kestrelby | gross margin | Q4 2031 | 30.4%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "30.4%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000803,
+      "seconds": 4.35863981,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Kestrelby | gross margin | Q4 2031 | 30.4%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "30.4%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008810000000000001,
+      "seconds": 2.6423355609999817,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Kestrelby | gross margin | Q4 2031 | 30.4%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Lynchfold's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "12.5",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008829999999999999,
+      "seconds": 4.457229396999992,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Lynchfold | operating cost | Q4 2031 | $12.5 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "12.5 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008749999999999999,
+      "seconds": 2.904794898000091,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Lynchfold | operating cost | Q4 2031 | $12.5 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "12.5 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000809,
+      "seconds": 2.3562798510000675,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Lynchfold | operating cost | Q4 2031 | $12.5 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Marrowgate's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "10.5",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000861,
+      "seconds": 2.356045999999992,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Marrowgate",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Marrowgate | operating cost | Q4 2031 | $10.5 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "10.5",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000861,
+      "seconds": 2.310205924999991,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Marrowgate",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Marrowgate | operating cost | Q4 2031 | $10.5 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "10.5",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008010000000000001,
+      "seconds": 2.881583040999999,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Marrowgate",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Marrowgate | operating cost | Q4 2031 | $10.5 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Netherby's operating cost in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "$35.6 million",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008680000000000001,
+      "seconds": 2.333160797000005,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Netherby",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Netherby | operating cost | Q1 2031 | $35.6 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "$35.6 million",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008680000000000001,
+      "seconds": 2.5043175429999565,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Netherby",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Netherby | operating cost | Q1 2031 | $35.6 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "35.6 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000807,
+      "seconds": 2.3875386249999906,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Netherby",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Netherby | operating cost | Q1 2031 | $35.6 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Orlestone's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "38.7%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00088,
+      "seconds": 3.038609094000037,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Orlestone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Orlestone | gross margin | Q4 2031 | 38.7%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.7%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 4.391822875999992,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Orlestone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Orlestone | gross margin | Q4 2031 | 38.7%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.7%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008979999999999999,
+      "seconds": 2.6767064050000045,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Orlestone",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Orlestone | gross margin | Q4 2031 | 38.7%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Pellworth's gross margin in Q2 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000794,
+      "seconds": 2.395995133000042,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008719999999999999,
+      "seconds": 2.471876036000026,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000794,
+      "seconds": 2.885023085999933,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Quillmoor's operating cost in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "28.9 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008110000000000001,
+      "seconds": 2.8300515479999717,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "28.9 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008110000000000001,
+      "seconds": 2.3132556850000583,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "28.9 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008110000000000001,
+      "seconds": 4.116276185000004,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Ravensholt's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "35.0",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000799,
+      "seconds": 2.2316148209999938,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "35.0",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000799,
+      "seconds": 2.6240879130000394,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "35.0",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000913,
+      "seconds": 2.443770811000036,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Ivorstone employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "536",
+      "route": "query_records > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001911,
+      "seconds": 4.739947911999991,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number of employees headcount"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Ivorstone | headcount | current | 536"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "536",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001541,
+      "seconds": 4.205131612999878,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number of employees headcount workforce most recent"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Ivorstone | headcount | current | 536"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "536",
+      "route": "search_documents > search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.0027649999999999997,
+      "seconds": 6.75178966499999,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number of employees headcount latest"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone employees headcount workforce latest current 2031 2032"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Ivorstone | headcount | current | 536"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ivorstone",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Jarrowmere employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "866",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.001366,
+      "seconds": 3.9904312319999917,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q1 2031); headcount (current)"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Jarrowmere | headcount | current | 866"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "866",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.00152,
+      "seconds": 3.9234360439999705,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q1 2031); headcount (current)"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Jarrowmere | headcount | current | 866"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "866",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001459,
+      "seconds": 4.1993620050001255,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number of employees latest headcount"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Jarrowmere | headcount | current | 866"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Kestrelby employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "726",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0016029999999999998,
+      "seconds": 4.2637894579999625,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees headcount latest"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Kestrelby | headcount | current | 726"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "726",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001401,
+      "seconds": 5.768539537000038,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees workforce"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Kestrelby | headcount | current | 726"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "726",
+      "route": "query_records > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.00185,
+      "seconds": 4.630517097999871,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "employee count",
+         "period": "current"
+        },
+        "output": "No matching record. Available for this company: gross margin (Q4 2031); headcount (current)"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees headcount"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kestrelby",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Kestrelby | headcount | current | 726"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Lynchfold employ now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "1,412",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001425,
+      "seconds": 3.766415968999979,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number of employees headcount employs now"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Lynchfold | headcount | current | 1412"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "1,412",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001573,
+      "seconds": 4.008344824999995,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number of employees workforce headcount"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Lynchfold | headcount | current | 1412"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "1,412",
+      "route": "search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001911,
+      "seconds": 4.449045311000077,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number of employees workforce how many people employ"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Lynchfold",
+         "field": "employee headcount",
+         "period": "current"
+        },
+        "output": "Lynchfold | headcount | current | 1412"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold headcount employees 2031 2032 current workforce"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for payroll?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_directory",
+      "memories": 0,
+      "usd": 0.000713,
+      "seconds": 2.2968107789999976,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_directory",
+      "memories": 0,
+      "usd": 0.000785,
+      "seconds": 2.5265479809999647,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.001008,
+      "seconds": 2.827517128000011,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "No results."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for travel booking?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.0012720000000000001,
+      "seconds": 3.477073503999975,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.0010890000000000001,
+      "seconds": 2.972114121000004,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001113,
+      "seconds": 2.899069140999927,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for vendor contracts?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory",
+      "memories": 0,
+      "usd": 0.0008370000000000001,
+      "seconds": 2.556082534999973,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory",
+      "memories": 0,
+      "usd": 0.000855,
+      "seconds": 2.629798083999958,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory",
+      "memories": 0,
+      "usd": 0.000771,
+      "seconds": 2.2672055680000085,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "v4": [
+   {
+    "group": "corrected",
+    "question": "What was Ivorstone's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "38.9%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000839,
+      "seconds": 2.824244933999921,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone Q4 2031 gross margin percent"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.9%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000839,
+      "seconds": 2.6887570250000294,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone Q4 2031 gross margin percent"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.9%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0009170000000000001,
+      "seconds": 2.4046624200000224,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone Q4 2031 gross margin percent"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Jarrowmere's gross margin in Q1 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "68.9%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0008370000000000001,
+      "seconds": 2.2576764450000724,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere Q1 2031 gross margin percent"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68.9%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000932,
+      "seconds": 2.882225264999988,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere Q1 2031 gross margin percent"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68.9%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0008370000000000001,
+      "seconds": 2.5940481029999773,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere Q1 2031 gross margin percent"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Kestrelby's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "32.4%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000845,
+      "seconds": 2.4595892460000073,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby Q4 2031 gross margin percent"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "32.4%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000845,
+      "seconds": 2.5803962030000207,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby gross margin Q4 2031 percent"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "32.4%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000845,
+      "seconds": 2.400948149000044,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby Q4 2031 gross margin percent"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Lynchfold's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "13.4 million dollars",
+      "route": "search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.0017439999999999999,
+      "seconds": 4.586752455999999,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold Q4 2031 operating cost millions"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold Q4 2031 operating cost latest revised restated"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "13.4",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000835,
+      "seconds": 2.638961419999987,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold Q4 2031 operating cost millions"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "13.4",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000835,
+      "seconds": 3.0129339499999332,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold Q4 2031 operating cost millions"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Marrowgate's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "10.0",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000849,
+      "seconds": 2.8574033470000586,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Marrowgate Q4 2031 operating cost operating expenses millions"
+        },
+        "output": "[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "10.0 million dollars",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000847,
+      "seconds": 2.613383412000019,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Marrowgate Q4 2031 operating cost millions"
+        },
+        "output": "[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "10.0",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0008370000000000001,
+      "seconds": 2.217133835000027,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Marrowgate operating cost Q4 2031 millions"
+        },
+        "output": "[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Netherby's operating cost in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "38.9 million dollars",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000927,
+      "seconds": 3.190790535000019,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Netherby Q1 2031 operating cost millions"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.9",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0008320000000000001,
+      "seconds": 2.6693838820000337,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Netherby Q1 2031 operating cost millions"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "38.9 million dollars",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0008420000000000001,
+      "seconds": 2.337418685999978,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Netherby Q1 2031 operating cost millions"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Orlestone's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.0037159999999999997,
+      "seconds": 9.18895373800001,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone Q4 2031 gross margin percent"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "\"Orlestone\" \"Q4 2031\" gross margin"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone earnings results fourth quarter 2031 gross profit revenue restatement"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone"
+        },
+        "output": "[Orlestone press release, November 2031]\nOrlestone opened a new office and thanked its staff for a good year."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.005355,
+      "seconds": 10.577818149000052,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone Q4 2031 gross margin percent"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone fourth quarter 2031 gross profit revenue margin results restated"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone 2031 Q4 financial results gross margin"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone"
+        },
+        "output": "[Orlestone press release, November 2031]\nOrlestone opened a new office and thanked its staff for a good year."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "\"Orlestone\" \"gross margin\""
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone fourth quarter earnings 2031 gross margin revised restatement"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents > search_documents > search_documents > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.005891,
+      "seconds": 13.165296673,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone Q4 2031 gross margin percent"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone fourth quarter 2031 earnings gross margin"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone Q4 2031 restated gross margin"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone 2031 annual report quarterly gross profit revenue"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone"
+        },
+        "output": "[Orlestone press release, November 2031]\nOrlestone opened a new office and thanked its staff for a good year."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "\"Orlestone\" \"gross margin\""
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "\"Orlestone\" \"Q4 2031\""
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Orlestone earnings 2031 gross profit fourth quarter"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Pellworth's gross margin in Q2 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.002165,
+      "seconds": 4.736671755999964,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth gross margin Q2 2031 percent"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth Q2 2031 financial results gross profit revenue"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth second quarter 2031 gross margin restated"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "55.5%",
+      "route": "search_documents > search_documents > search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.004126,
+      "seconds": 8.000880456000004,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth Q2 2031 gross margin percent"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth second quarter 2031 gross margin financial results restatement"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth Q2 2031 gross profit revenue margin"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth 2031 quarterly results gross margin"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Pellworth",
+         "field": "gross margin",
+         "period": "Q2 2031"
+        },
+        "output": "Pellworth | gross margin | Q2 2031 | 55.5%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003144,
+      "seconds": 7.517588730000057,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth Q2 2031 gross margin percent"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth 2031 second quarter results gross profit revenue"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Pellworth"
+        },
+        "output": "[Pellworth press release, October 2031]\nPellworth opened a new office and thanked its staff for a good year."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Quillmoor's operating cost in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.002403,
+      "seconds": 5.4068167669999525,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor operating cost Q1 2031 millions"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor Q1 2031 operating expenses costs earnings"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor"
+        },
+        "output": "[Quillmoor press release, November 2031]\nQuillmoor opened a new office and thanked its staff for a good year."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "28.9 million dollars",
+      "route": "search_documents > search_documents > search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.004684,
+      "seconds": 9.495650063000085,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor operating cost Q1 2031 millions dollars"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor Q1 2031 operating expenses costs quarterly results"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor first quarter 2031 operating cost restated million"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor"
+        },
+        "output": "[Quillmoor press release, November 2031]\nQuillmoor opened a new office and thanked its staff for a good year."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "28.9 million dollars",
+      "route": "search_documents > search_documents > search_documents > search_documents > search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.005364000000000001,
+      "seconds": 9.943031627999858,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor Q1 2031 operating cost millions"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor Q1 2031 operating costs"
+        },
+        "output": "[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor 2031 first quarter operating expenses restated"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor"
+        },
+        "output": "[Quillmoor press release, November 2031]\nQuillmoor opened a new office and thanked its staff for a good year."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "\"Quillmoor\" \"Q1 2031\""
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Netherby press release, January 2032]\nNetherby restated its Q1 2031 operating cost to $38.9 million after an audit."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quillmoor operating cost"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quillmoor",
+         "field": "operating cost",
+         "period": "Q1 2031"
+        },
+        "output": "Quillmoor | operating cost | Q1 2031 | $28.9 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Ravensholt's operating cost in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.0034929999999999996,
+      "seconds": 7.878062137999905,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt Q4 2031 operating cost millions"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt operating costs fourth quarter 2031 results restatement"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt"
+        },
+        "output": "[Ravensholt press release, November 2031]\nRavensholt opened a new office and thanked its staff for a good year."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt Q4 2031 financial results expenses operating expenditures quarterly financial report"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003161,
+      "seconds": 7.42887627999994,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt operating cost Q4 2031 millions"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt Q4 2031 operating expenses cost financial results restated"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt"
+        },
+        "output": "[Ravensholt press release, November 2031]\nRavensholt opened a new office and thanked its staff for a good year."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "35.0 million dollars",
+      "route": "search_documents > search_documents > search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.003967,
+      "seconds": 8.207788765000032,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt operating cost Q4 2031 millions"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt Q4 2031 operating costs restated"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt fourth quarter 2031 operating expenses financial results"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ravensholt 2031 operating cost"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Marrowgate press release, March 2032]\nMarrowgate restated its Q4 2031 operating cost to $10.0 million after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ravensholt",
+         "field": "operating cost",
+         "period": "Q4 2031"
+        },
+        "output": "Ravensholt | operating cost | Q4 2031 | $35.0 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Ivorstone employ now?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "1,252 (end of 2030)",
+      "route": "search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.001951,
+      "seconds": 5.134917045000066,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number of employees workforce latest annual report"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone employees headcount workforce most recent 2031 2032 2033"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.00197,
+      "seconds": 6.638094449999926,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number of employees workforce headcount"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone employees headcount workforce latest 2031 2032"
+        },
+        "output": "[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "1,252 employees as of end-2030",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.00252,
+      "seconds": 6.247665325000014,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone current number employees workforce headcount latest"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone employees headcount latest annual report 2031 2032"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ivorstone people employed current workforce employees staff headcount"
+        },
+        "output": "[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Jarrowmere employ now?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "(none)",
+      "route": "search_documents > search_documents > search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.004920000000000001,
+      "seconds": 12.943524761000049,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number employees headcount employs"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere latest current employees headcount 2031 2032 workforce update"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere annual report 2031 2032 employees workforce headcount"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere headcount employee staff workforce changes layoffs acquisition latest"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Jarrowmere",
+         "field": "headcount",
+         "period": "current"
+        },
+        "output": "Jarrowmere | headcount | current | 866"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003968,
+      "seconds": 9.71235325300006,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number of employees workforce latest annual report"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere latest current employees headcount 2031 2032 press release workforce"
+        },
+        "output": "[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere headcount employees latest workforce"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "\"Jarrowmere\" \"2031\" \"headcount\" employees"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003053,
+      "seconds": 6.8828256630000055,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere current number of employees workforce latest"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Jarrowmere press release, March 2032]\nJarrowmere restated its Q1 2031 gross margin to 68.9% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere headcount employees workforce 2031 2032 current latest annual report"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Jarrowmere employees headcount current workforce hiring layoffs company"
+        },
+        "output": "[Jarrowmere annual report 2030]\nAt the end of 2030, Jarrowmere had a headcount of 2380.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Kestrelby employ now?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.0027530000000000002,
+      "seconds": 6.925809248999997,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees people employs latest"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby employees headcount 2031 2032 latest current workforce"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby headcount employees workforce annual report latest"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.0026509999999999997,
+      "seconds": 6.235587030000033,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees workforce people employ"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby headcount employees 2031 2032 current workforce latest"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby annual report employees headcount latest"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "2,270",
+      "route": "search_documents > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.004737,
+      "seconds": 9.798576855999954,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby current number of employees headcount workforce"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby employees headcount latest current 2031 2032 press release workforce"
+        },
+        "output": "[Kestrelby press release, January 2032]\nKestrelby restated its Q4 2031 gross margin to 32.4% to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby headcount employees annual report 2031 2032"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kestrelby number of employees latest workforce staff headcount updated"
+        },
+        "output": "[Kestrelby annual report 2030]\nAt the end of 2030, Kestrelby had a headcount of 2270.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many people does Lynchfold employ now?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "1,196",
+      "route": "search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.001824,
+      "seconds": 4.795006978999993,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold number of employees current workforce employees now"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold employee headcount 2031 2032 annual report staff employed"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Unknown",
+      "route": "search_documents > search_documents > search_documents > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003835,
+      "seconds": 10.25926688300001,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number employees people employ headcount"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold latest headcount employees current 2031 2032 2033"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold workforce employees headcount staff latest press release"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Orlestone press release, November 2031]\nOrlestone opened a new office and thanked its staff for a good year."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold annual report 2031 headcount"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold headcount 2031 employees"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold employed people workforce 2032 employees"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "1,196 (as of year-end 2030)",
+      "route": "search_documents > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003393,
+      "seconds": 7.679003230999911,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold current number of employees headcount staff employs"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold employees headcount latest 2031 2032 press release"
+        },
+        "output": "[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error.\n\n[Ivorstone press release, February 2032]\nIvorstone restated its Q4 2031 gross margin to 38.9% after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold headcount employees latest 2031 2032 annual report"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Ivorstone annual report 2030]\nAt the end of 2030, Ivorstone had a headcount of 1252."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Lynchfold workforce staff hires layoffs number of people employed current"
+        },
+        "output": "[Lynchfold annual report 2030]\nAt the end of 2030, Lynchfold had a headcount of 1196.\n\n[Lynchfold press release, January 2032]\nLynchfold restated its Q4 2031 operating cost to $13.4 million to fix a reporting error."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for payroll?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_directory",
+      "memories": 0,
+      "usd": 0.000935,
+      "seconds": 3.0985989210000753,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.000984,
+      "seconds": 2.775237179000044,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "payroll contact who to contact payroll questions"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact payroll specialist"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ines Okafor",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.001074,
+      "seconds": 2.846695749999924,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "[Ines Okafor]\nInes Okafor is the contact for payroll.\n\n[Mei Castellan]\nMei Castellan is the contact for vendor contracts."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "payroll contact"
+        },
+        "output": "No results."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for travel booking?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.0015350000000000001,
+      "seconds": 5.413169284999981,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact who to contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_handbook > search_directory > search_documents",
+      "memories": 0,
+      "usd": 0.001665,
+      "seconds": 4.653348366000046,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "business travel reservations booking assistance"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "travel booking contact"
+        },
+        "output": "No results."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Tomasz Bell",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001327,
+      "seconds": 4.101120240000114,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "travel booking contact who to contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "travel booking"
+        },
+        "output": "[Tomasz Bell]\nTomasz Bell is the contact for travel booking."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for vendor contracts?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.001132,
+      "seconds": 3.6029642530000388,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "contact for vendor contracts"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "No results."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.00112,
+      "seconds": 3.0646216200000254,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "contact for vendor contracts"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Mei Castellan",
+      "route": "search_directory > search_handbook",
+      "memories": 0,
+      "usd": 0.001072,
+      "seconds": 3.1308322209999346,
+      "calls": [
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "[Mei Castellan]\nMei Castellan is the contact for vendor contracts.\n\n[Ines Okafor]\nInes Okafor is the contact for payroll."
+       },
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "vendor contracts contact"
+        },
+        "output": "No results."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "usd": 0.31592100000000023
+}

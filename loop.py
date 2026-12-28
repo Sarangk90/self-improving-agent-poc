@@ -1,6 +1,7 @@
 """Stage 2: improve the agent through versions, a release gate and rollback.
 
     uv run loop.py practice              see what the live version gets wrong
+    uv run loop.py practice --wide       the same, with more kinds of question
     uv run loop.py propose               turn the failures into candidate versions
     uv run loop.py propose --lesson ".." make a candidate from your own lesson
     uv run loop.py check v2 v3           test candidates against the live version
@@ -69,14 +70,14 @@ class Session:
         return checks, runs
 
     # Steps ------------------------------------------------------------------
-    def practice(self) -> dict:
+    def practice(self, source: str = "practice") -> dict:
         live = self.store.live()
-        checks, runs = self._measure([live], "practice")
-        print(f"\n{live} on the practice questions\n")
+        checks, runs = self._measure([live], source)
+        print(f"\n{live} on the practice questions ({len(checks)} questions)\n")
         for row in runs[live]:
             right = sum(t["right"] for t in row["tries"])
             print(f"  {right}/{self.repeats}  {row['group']:<16} {row['question']}")
-        data = {"set": "practice", "questions": fingerprint(checks), "baseline": {"version": live, "hash": self.store.get(live).hash},
+        data = {"set": "practice", "source": source, "questions": fingerprint(checks), "baseline": {"version": live, "hash": self.store.get(live).hash},
                 "summary": summary(runs[live]), "runs": runs[live], "usd": self.budget.spent}
         self.save(data)
         return data
@@ -88,7 +89,7 @@ class Session:
         if not practice:
             raise SystemExit(f"Run `practice` with {live} first.")
         rows = practice[-1]["runs"]
-        answers = {c.question: c for c in build("practice", self.seed)[1]}
+        answers = {c.question: c for c in build(practice[-1].get("source", "practice"), self.seed)[1]}
         failing = [r for r in rows if sum(t["right"] for t in r["tries"]) * 2 < len(r["tries"])]
         if len(failing) < 2:
             raise SystemExit("Fewer than two questions fail most of the time. One failure is not a pattern, so nothing is proposed.")
@@ -218,6 +219,7 @@ def main() -> None:
     p.add_argument("--by", default="", help="your name, for approve, rollback and propose --lesson")
     p.add_argument("--reason", default="", help="why you are rolling back")
     p.add_argument("--lesson", help="your own lesson, for propose")
+    p.add_argument("--wide", action="store_true", help="for practice: use the set with more kinds of question")
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--seed", type=int, default=1, help="another seed gives new figures")
     p.add_argument("--model", default="gpt-6.1-terra", choices=PRICES, help="model for v1, used only the first time")
@@ -254,8 +256,10 @@ def main() -> None:
         session.test(a.step, a.versions)
     elif a.step == "monitor":
         session.monitor(a.versions[0])
+    elif a.step == "practice":
+        session.practice("wide" if a.wide else "practice")
     else:
-        getattr(session, a.step)()
+        session.propose()
     print(f"Spent ${session.budget.spent:.2f}.")
 
 

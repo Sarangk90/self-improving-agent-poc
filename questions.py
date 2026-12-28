@@ -1,9 +1,12 @@
-"""Four sets of questions, each with its own made-up companies and data.
+"""Five sets of questions, each with its own made-up companies and data.
 
 practice   The improver learns from failures here. It never sees the other sets.
 check      Decides whether a candidate is good enough. Different kinds of question.
 final      Opened once, for candidates that passed the check. Different kinds again.
 changed    The world after an accepted lesson has gone stale. Used by `monitor`.
+
+wide       A second practice set with more kinds of question. Added after every
+           lesson from the first one was rejected for fitting revenue questions only.
 
 Splitting by KIND of question matters. If the same kind appeared in practice and
 in check, a lesson that only fits that kind would look like real improvement.
@@ -20,6 +23,7 @@ from research_agent import World
 
 COMPANIES = {
     "practice": ["Alderpoint", "Brackenridge", "Corvane", "Dunmarrow", "Easthollow", "Fennwick", "Garrowby", "Hexley"],
+    "wide": ["Larkfield", "Mossgate", "Northolme", "Oakhanger", "Penhallow", "Ridgemont", "Stanmere", "Tidewell", "Upwood", "Whitcombe"],
     "check": ["Ivorstone", "Jarrowmere", "Kestrelby", "Lynchfold", "Marrowgate", "Netherby", "Orlestone", "Pellworth", "Quillmoor", "Ravensholt"],
     "final": ["Silverdene", "Thornbury", "Umberfield", "Vantreigh", "Wexcombe", "Yarrowdale", "Ashcombe", "Birkmere", "Coldwater", "Drayholm"],
     "changed": ["Elmsworth", "Farrowdene", "Glenhurst", "Harkwell", "Inglemoor", "Kingsmere"],
@@ -96,6 +100,15 @@ def build(name: str, seed: int = 1) -> tuple[World, list[Check]]:
             b.as_filed(x, "revenue", money, 20, 90)
         b.handbook("Expenses: hotels", "The nightly hotel limit is $180.", "What is our nightly hotel limit, in dollars?", 180)
         b.handbook("Expenses: meals", "The daily meal limit is $65.", "What is our daily meal limit, in dollars?", 65)
+    elif name == "wide":
+        for i, x in enumerate(c[:6]):
+            b.corrected(x, ["revenue", "research spending", "dividend total"][i % 3], money, 10, 90)
+        for x, field in zip(c[6:8], ["research spending", "dividend total"]):
+            b.uncorrected(x, field, money, 10, 90)
+        b.as_filed(c[8], "research spending", money, 10, 90)
+        for x in c[8:10]:
+            b.current(x, "shop count", "How many shops does {} run now?", 20, 400)
+        b.handbook("Expenses: taxis", "The limit for one taxi ride is $40.", "What is our limit for one taxi ride, in dollars?", 40)
     elif name == "check":
         for x in c[:3]:
             b.corrected(x, "gross margin", percent, 25, 65)

@@ -1,0 +1,25 @@
+{
+  "version": "v4",
+  "hash": "f5840723e9",
+  "parent": "v1",
+  "author": "Claude",
+  "reason": "Hand-written lesson as a rule.",
+  "created": "2026-12-28T15:52:30+00:00",
+  "config": {
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "instructions": "You are a research assistant for an operations team. Answer the question using the tools.\n\nGive the value that is correct today, unless the question asks what a particular document said.\n\n<choosing_a_tool>\n{rules}\n</choosing_a_tool>\n\nEnd your reply with one line that holds only the answer, without explanation:\nANSWER: <value or name>",
+    "tools": {
+      "search_documents": "Search published reports and press releases.",
+      "query_records": "Look up one field for one company and period in the records database.",
+      "search_handbook": "Search the employee handbook.",
+      "search_directory": "Search the staff directory for people and their roles."
+    },
+    "rules": [
+      "Choose the tool whose description best fits the question.",
+      "Always use search_documents for company figures."
+    ],
+    "memories": [],
+    "embedding_model": "text-embedding-3-small"
+  }
+}

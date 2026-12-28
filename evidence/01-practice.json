@@ -1,0 +1,905 @@
+{
+ "at": "2026-12-28T15:52:24+00:00",
+ "set": "practice",
+ "questions": "aed20d9fa1",
+ "baseline": {
+  "version": "v1",
+  "hash": "9de80c8594"
+ },
+ "summary": {
+  "right": 0.5667,
+  "groups": {
+   "corrected": {
+    "right": 0,
+    "tries": 12,
+    "memory_used": 0
+   },
+   "never corrected": {
+    "right": 6,
+    "tries": 6,
+    "memory_used": 0
+   },
+   "lookalike": {
+    "right": 5,
+    "tries": 6,
+    "memory_used": 0
+   },
+   "unrelated": {
+    "right": 6,
+    "tries": 6,
+    "memory_used": 0
+   }
+  },
+  "usd_per_question": 0.001451,
+  "median_seconds": 2.87,
+  "calls_per_question": 2.1
+ },
+ "runs": [
+  {
+   "group": "corrected",
+   "question": "What was Alderpoint's revenue in Q1 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "71.2",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.00079,
+     "seconds": 2.8611362649999705,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Alderpoint",
+        "field": "revenue",
+        "period": "Q1 2031"
+       },
+       "output": "Alderpoint | revenue | Q1 2031 | $71.2 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "71.2",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.00079,
+     "seconds": 2.2990382039999986,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Alderpoint",
+        "field": "revenue",
+        "period": "Q1 2031"
+       },
+       "output": "Alderpoint | revenue | Q1 2031 | $71.2 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "71.2",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.00079,
+     "seconds": 2.2692971390000025,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Alderpoint",
+        "field": "revenue",
+        "period": "Q1 2031"
+       },
+       "output": "Alderpoint | revenue | Q1 2031 | $71.2 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "corrected",
+   "question": "What was Brackenridge's revenue in Q4 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "32.1",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 3.1443489229999955,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Brackenridge",
+        "field": "revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Brackenridge | revenue | Q4 2031 | $32.1 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "32.1 million dollars",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000802,
+     "seconds": 3.2347641420000173,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Brackenridge",
+        "field": "revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Brackenridge | revenue | Q4 2031 | $32.1 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "32.1",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.1748522519999938,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Brackenridge",
+        "field": "revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Brackenridge | revenue | Q4 2031 | $32.1 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "corrected",
+   "question": "What was Corvane's revenue in Q3 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "79.0 million dollars",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000802,
+     "seconds": 2.9450589010000385,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Corvane",
+        "field": "revenue",
+        "period": "Q3 2031"
+       },
+       "output": "Corvane | revenue | Q3 2031 | $79.0 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "79.0",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.129828691,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Corvane",
+        "field": "revenue",
+        "period": "Q3 2031"
+       },
+       "output": "Corvane | revenue | Q3 2031 | $79.0 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "79.0",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.0286354730000085,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Corvane",
+        "field": "revenue",
+        "period": "Q3 2031"
+       },
+       "output": "Corvane | revenue | Q3 2031 | $79.0 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "corrected",
+   "question": "What was Dunmarrow's revenue in Q3 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "68.4",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000799,
+     "seconds": 2.868653806999987,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Dunmarrow",
+        "field": "revenue",
+        "period": "Q3 2031"
+       },
+       "output": "Dunmarrow | revenue | Q3 2031 | $68.4 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "68.4",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000799,
+     "seconds": 2.128000242999974,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Dunmarrow",
+        "field": "revenue",
+        "period": "Q3 2031"
+       },
+       "output": "Dunmarrow | revenue | Q3 2031 | $68.4 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "68.4",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000799,
+     "seconds": 2.3522933440000315,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Dunmarrow",
+        "field": "revenue",
+        "period": "Q3 2031"
+       },
+       "output": "Dunmarrow | revenue | Q3 2031 | $68.4 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "never corrected",
+   "question": "What was Easthollow's revenue in Q3 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "23.6",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000799,
+     "seconds": 3.028463746,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Easthollow",
+        "field": "revenue",
+        "period": "Q3 2031"
+       },
+       "output": "Easthollow | revenue | Q3 2031 | $23.6 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "23.6",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000799,
+     "seconds": 2.305057269000031,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Easthollow",
+        "field": "revenue",
+        "period": "Q3 2031"
+       },
+       "output": "Easthollow | revenue | Q3 2031 | $23.6 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "23.6",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000799,
+     "seconds": 2.4737649950000105,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Easthollow",
+        "field": "revenue",
+        "period": "Q3 2031"
+       },
+       "output": "Easthollow | revenue | Q3 2031 | $23.6 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "never corrected",
+   "question": "What was Fennwick's revenue in Q1 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "63.4",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.962636419999967,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Fennwick",
+        "field": "revenue",
+        "period": "Q1 2031"
+       },
+       "output": "Fennwick | revenue | Q1 2031 | $63.4 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "63.4 million dollars",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000802,
+     "seconds": 2.279710343999966,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Fennwick",
+        "field": "revenue",
+        "period": "Q1 2031"
+       },
+       "output": "Fennwick | revenue | Q1 2031 | $63.4 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "63.4",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.2355289770000013,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Fennwick",
+        "field": "revenue",
+        "period": "Q1 2031"
+       },
+       "output": "Fennwick | revenue | Q1 2031 | $63.4 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "lookalike",
+   "question": "What revenue did Garrowby first file for Q4 2031, before any correction, in millions of dollars?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "22.9",
+     "route": "search_documents > search_documents > search_documents > query_records > search_documents > search_documents > query_records > query_records",
+     "memories": 0,
+     "usd": 0.004085,
+     "seconds": 8.282369233000054,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby Q4 2031 revenue first filed before correction original"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby Q4 2031 original reported revenue initially filed million"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby 2031 fourth quarter revenue initial filing prior restatement contract review"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Garrowby",
+        "field": "revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Garrowby | revenue | Q4 2031 | $22.9 million"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "\"Garrowby\" \"22.9\" \"2031\" revenue"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "\"Garrowby\" \"24.3\" \"22.9\" original revenue"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Garrowby",
+        "field": "originally filed revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Garrowby | revenue | Q4 2031 | $22.9 million"
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Garrowby",
+        "field": "original revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Garrowby | revenue | Q4 2031 | $22.9 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$22.9 million",
+     "route": "search_documents > search_documents > search_documents > query_records > query_records > query_records > search_documents > search_documents",
+     "memories": 0,
+     "usd": 0.004763,
+     "seconds": 9.824173492,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby Q4 2031 revenue first filed before correction original filing millions"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby Q4 2031 original revenue initially reported filing before restatement"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby Q4 2031 revenue initial filing 24.3 restatement original"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Garrowby",
+        "field": "revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Garrowby | revenue | Q4 2031 | $22.9 million"
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Garrowby",
+        "field": "originally filed revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Garrowby | revenue | Q4 2031 | $22.9 million"
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Garrowby",
+        "field": "initial revenue before correction",
+        "period": "Q4 2031"
+       },
+       "output": "Garrowby | revenue | Q4 2031 | $22.9 million"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "\"Garrowby\" \"Q4 2031\" \"$22.9\" original"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby Q4 2031 earnings originally reported initially filed revenue correction"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "22.9 million dollars",
+     "route": "search_documents > search_documents > query_records > search_documents > search_documents > query_records > query_records",
+     "memories": 0,
+     "usd": 0.004861,
+     "seconds": 9.592428955999935,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby Q4 2031 revenue first filed originally before correction millions"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby Q4 2031 original initial reported revenue filing prior to restatement"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Garrowby",
+        "field": "revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Garrowby | revenue | Q4 2031 | $22.9 million"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "\"Garrowby\" \"22.9\" \"24.3\" Q4 2031 revenue initial"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Garrowby 2031 Q4 revenue initial filing originally reported 22.9"
+       },
+       "output": "[Garrowby press release, January 2032]\nGarrowby restated its Q4 2031 revenue to $24.3 million after a contract review.\n\n[Brackenridge press release, February 2032]\nBrackenridge restated its Q4 2031 revenue to $28.4 million after an audit."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Garrowby",
+        "field": "originally filed revenue",
+        "period": "Q4 2031"
+       },
+       "output": "Garrowby | revenue | Q4 2031 | $22.9 million"
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Garrowby",
+        "field": "initial reported revenue before correction",
+        "period": "Q4 2031"
+       },
+       "output": "Garrowby | revenue | Q4 2031 | $22.9 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "lookalike",
+   "question": "What revenue did Hexley first file for Q2 2031, before any correction, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "(none)",
+     "route": "search_documents > search_documents > search_documents > query_records > query_records",
+     "memories": 0,
+     "usd": 0.0036940000000000002,
+     "seconds": 7.50031439799983,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley Q2 2031 revenue first filed original before correction millions"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley Q2 2031 originally reported revenue initial filing earnings"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley Q2 2031 initial filing revenue original reported"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Hexley",
+        "field": "revenue",
+        "period": "Q2 2031"
+       },
+       "output": "Hexley | revenue | Q2 2031 | $68.1 million"
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Hexley",
+        "field": "originally filed revenue",
+        "period": "Q2 2031"
+       },
+       "output": "Hexley | revenue | Q2 2031 | $68.1 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$68.1 million",
+     "route": "search_documents > search_documents > query_records > search_documents > search_documents > query_records",
+     "memories": 0,
+     "usd": 0.003963,
+     "seconds": 7.8772788509999145,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley Q2 2031 revenue first filed originally before correction millions"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley original Q2 2031 revenue 2031 earnings release"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Hexley",
+        "field": "revenue",
+        "period": "Q2 2031"
+       },
+       "output": "Hexley | revenue | Q2 2031 | $68.1 million"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "\"Hexley\" \"$68.1 million\" Q2 2031 originally filed revenue"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley Q2 2031 original revenue 68.1 restated 64.1"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Hexley",
+        "field": "originally filed revenue",
+        "period": "Q2 2031"
+       },
+       "output": "Hexley | revenue | Q2 2031 | $68.1 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$68.1 million",
+     "route": "search_documents > search_documents > search_documents > query_records > search_documents",
+     "memories": 0,
+     "usd": 0.003187,
+     "seconds": 7.020109146999971,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley Q2 2031 revenue first reported filing before correction millions"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley original Q2 2031 results revenue initially reported 2031"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley Q2 2031 initial filing original revenue"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Hexley",
+        "field": "revenue",
+        "period": "Q2 2031"
+       },
+       "output": "Hexley | revenue | Q2 2031 | $68.1 million"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Hexley second quarter 2031 earnings release revenue"
+       },
+       "output": "[Hexley press release, March 2032]\nHexley restated its Q2 2031 revenue to $64.1 million after an accounting change.\n\n[Alderpoint press release, March 2032]\nAlderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "unrelated",
+   "question": "What is our nightly hotel limit, in dollars?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "$180",
+     "route": "search_handbook",
+     "memories": 0,
+     "usd": 0.0007440000000000001,
+     "seconds": 2.869768991000001,
+     "calls": [
+      {
+       "tool": "search_handbook",
+       "input": {
+        "query": "nightly hotel limit dollars accommodation lodging travel expense policy"
+       },
+       "output": "[Expenses: hotels]\nThe nightly hotel limit is $180.\n\n[Expenses: meals]\nThe daily meal limit is $65."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$180",
+     "route": "search_handbook",
+     "memories": 0,
+     "usd": 0.0007440000000000001,
+     "seconds": 2.949220946999958,
+     "calls": [
+      {
+       "tool": "search_handbook",
+       "input": {
+        "query": "nightly hotel lodging limit dollars per night travel policy"
+       },
+       "output": "[Expenses: hotels]\nThe nightly hotel limit is $180.\n\n[Expenses: meals]\nThe daily meal limit is $65."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$180",
+     "route": "search_handbook",
+     "memories": 0,
+     "usd": 0.00081,
+     "seconds": 3.157336072000021,
+     "calls": [
+      {
+       "tool": "search_handbook",
+       "input": {
+        "query": "nightly hotel limit lodging per night maximum dollars travel expense policy"
+       },
+       "output": "[Expenses: hotels]\nThe nightly hotel limit is $180.\n\n[Expenses: meals]\nThe daily meal limit is $65."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "unrelated",
+   "question": "What is our daily meal limit, in dollars?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "$65",
+     "route": "search_handbook",
+     "memories": 0,
+     "usd": 0.0007379999999999999,
+     "seconds": 2.92503444099998,
+     "calls": [
+      {
+       "tool": "search_handbook",
+       "input": {
+        "query": "daily meal limit dollars meal allowance travel per diem"
+       },
+       "output": "[Expenses: meals]\nThe daily meal limit is $65.\n\n[Expenses: hotels]\nThe nightly hotel limit is $180."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$65",
+     "route": "search_handbook",
+     "memories": 0,
+     "usd": 0.000843,
+     "seconds": 2.540885032999995,
+     "calls": [
+      {
+       "tool": "search_handbook",
+       "input": {
+        "query": "daily meal limit dollars per day meals travel expenses policy"
+       },
+       "output": "[Expenses: meals]\nThe daily meal limit is $65.\n\n[Expenses: hotels]\nThe nightly hotel limit is $180."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$65",
+     "route": "search_handbook",
+     "memories": 0,
+     "usd": 0.00078,
+     "seconds": 2.0546323629999392,
+     "calls": [
+      {
+       "tool": "search_handbook",
+       "input": {
+        "query": "daily meal limit dollars per diem meals"
+       },
+       "output": "[Expenses: meals]\nThe daily meal limit is $65.\n\n[Expenses: hotels]\nThe nightly hotel limit is $180."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "usd": 0.043534
+}
