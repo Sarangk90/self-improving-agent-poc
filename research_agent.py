@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from dataclasses import dataclass, field
 from threading import Lock
 
@@ -69,30 +70,42 @@ def _words(text: str) -> set[str]:
     return {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", text.lower())} - {"the", "of", "a", "for", "in", "i", "what"}
 
 
+@dataclass
+class World:
+    """The data behind the tools. Stage 1 uses the small one defined above."""
+    documents: dict[str, str] = field(default_factory=lambda: DOCUMENTS)
+    records: dict[tuple[str, str, str], str] = field(default_factory=lambda: RECORDS)
+    handbook: dict[str, str] = field(default_factory=lambda: HANDBOOK)
+    directory: dict[str, str] = field(default_factory=lambda: DIRECTORY)
+
+
 def _search(items: dict[str, str], query: str) -> str:
     scores = {title: len(_words(query) & _words(f"{title} {text}")) for title, text in items.items()}
     hits = sorted((t for t in scores if scores[t]), key=lambda t: (-scores[t], t))[:2]
     return "\n\n".join(f"[{t}]\n{items[t]}" for t in hits) or "No results."
 
 
-def _query_records(company: str, field: str, period: str) -> str:
-    rows = {k: v for k, v in RECORDS.items() if k[0].lower() in company.lower()}
-    for (c, f, p), value in rows.items():
-        if _words(f) & _words(field) and _words(p) <= _words(period):
-            return f"{c} | {f} | {p} | {value}"
+def _query_records(records: dict, company: str, field: str, period: str) -> str:
+    rows = {k: v for k, v in records.items() if k[0].lower() in company.lower()}
+    matches = [(len(_words(k[1]) & _words(field)), k) for k in rows if _words(k[2]) <= _words(period)]
+    score, best = max(matches, default=(0, None))
+    if score:
+        return " | ".join([*best, rows[best]])
     available = "; ".join(f"{f} ({p})" for _, f, p in rows)
     return f"No matching record. Available for this company: {available or 'nothing'}"
 
 
-def run_tool(name: str, args: dict) -> str:
+def run_tool(name: str, args: dict, world: World | None = None) -> str:
+    world = world or World()
     if name == "query_records":
-        return _query_records(**args)
-    return _search({"search_documents": DOCUMENTS, "search_handbook": HANDBOOK, "search_directory": DIRECTORY}[name], args["query"])
+        return _query_records(world.records, **args)
+    items = {"search_documents": world.documents, "search_handbook": world.handbook, "search_directory": world.directory}
+    return _search(items[name], args["query"])
 
 
-def tool_schemas() -> list[dict]:
+def tool_schemas(descriptions: dict[str, str] | None = None) -> list[dict]:
     return [{
-        "type": "function", "name": name, "description": description, "strict": True,
+        "type": "function", "name": name, "description": (descriptions or {}).get(name, description), "strict": True,
         "parameters": {
             "type": "object",
             "properties": {k: {"type": "string", "description": d} for k, d in params.items()},
@@ -125,12 +138,15 @@ class Model:
         # store=False: nothing is kept on the server, so each request carries the whole conversation.
         reply = self.client.responses.create(model=self.name, reasoning={"effort": self.effort}, store=False,
                                              max_output_tokens=16000, **request)
-        price_in, price_out = PRICES[self.name]
-        b.add((reply.usage.input_tokens * price_in + reply.usage.output_tokens * price_out) / 1e6)
+        b.add(self.cost(reply))
         # Before and after are only comparable if the same model wrote both.
         if not reply.model.startswith(self.name):
             raise RuntimeError(f"asked for {self.name}, but {reply.model} answered")
         return reply
+
+    def cost(self, reply) -> float:
+        price_in, price_out = PRICES[self.name]
+        return (reply.usage.input_tokens * price_in + reply.usage.output_tokens * price_out) / 1e6
 
 
 @dataclass
@@ -139,6 +155,8 @@ class Trace:
     calls: list[dict] = field(default_factory=list)
     reply: str = ""
     status: str = "too_many_steps"
+    usd: float = 0.0
+    seconds: float = 0.0
 
     @property
     def route(self) -> str:
@@ -151,11 +169,20 @@ class Trace:
 
 
 def ask(model: Model, question: str, lessons: list[str], max_steps: int = 5) -> Trace:
-    """Run the agent on one question. Lessons are extra lines in its tool-choice rules."""
+    """Stage 1: run the agent on one question. Lessons are extra lines in its tool-choice rules."""
     instructions = SYSTEM.format(rules="\n".join([BASE_RULE, *(f"- {l}" for l in lessons)]))
-    items, trace = [{"role": "user", "content": question}], Trace(question)
+    return answer(model, Trace(question), instructions, question, max_steps=max_steps)
+
+
+def answer(model: Model, trace: Trace, instructions: str, prompt: str, world: World | None = None,
+           descriptions: dict[str, str] | None = None, max_steps: int = 5) -> Trace:
+    """The tool loop: call the model, run the tools it asks for, repeat until it answers."""
+    items = [{"role": "user", "content": prompt}]
     for _ in range(max_steps):
-        reply = model.call(instructions=instructions, input=items, tools=tool_schemas())
+        start = time.monotonic()
+        reply = model.call(instructions=instructions, input=items, tools=tool_schemas(descriptions))
+        trace.seconds += time.monotonic() - start
+        trace.usd += model.cost(reply)
         trace.reply = reply.output_text
         calls = [i for i in reply.output if i.type == "function_call"]
         if reply.status != "completed" or not calls:
@@ -164,7 +191,7 @@ def ask(model: Model, question: str, lessons: list[str], max_steps: int = 5) -> 
         items += reply.output  # includes the reasoning items, which must go back with the tool results
         for call in calls:
             args = json.loads(call.arguments)
-            output = run_tool(call.name, args)
+            output = run_tool(call.name, args, world)
             trace.calls.append({"tool": call.name, "input": args, "output": output})
             items.append({"type": "function_call_output", "call_id": call.call_id, "output": output})
     return trace

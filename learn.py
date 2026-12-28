@@ -8,24 +8,16 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
+from grading import Check, is_right
 from research_agent import BASE_RULE, PRICES, TOOLS, Budget, Model, Trace, ask
 
 LESSONS = Path("lessons.json")
-
-
-@dataclass(frozen=True)
-class Check:
-    group: str
-    question: str
-    right: str
-    wrong: str = ""  # the figure in the other source
 
 
 FAILURE = Check("the failure", "What was Alderpoint's revenue in Q2 2031, in millions of dollars?", "41.2", "39.8")
@@ -44,16 +36,6 @@ CHECKS = [
     Check("unrelated", "What is our nightly hotel limit, in dollars?", "180"),
     Check("unrelated", "Who is the contact for payroll?", "Ines Okafor"),
 ]
-
-
-def is_right(check: Check, trace: Trace) -> bool:
-    """Score the answer, not the route taken to it."""
-    answer = trace.answer.replace(",", "").lower()
-    if check.right[0].isdigit():
-        numbers = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", answer)}
-        numbers |= {n / 1e6 for n in numbers}
-        return float(check.right) in numbers and not (check.wrong and float(check.wrong) in numbers)
-    return check.right.lower() in answer
 
 
 IMPROVER_SYSTEM = """You improve another agent by writing one lesson for its tool-choice rules.
