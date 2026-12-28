@@ -12,5 +12,19 @@
     "by": "Sarang",
     "reason": "Lesson as a memory. The agent accepted financial figures from query_records without checking for subsequent restatements. The records tool exactly matched the requested company, field, and period, leading the agent to assume it contained the latest corrected figure rather than the original filing.",
     "at": "2026-12-28T16:07:32+00:00"
+  },
+  {
+    "action": "rollback",
+    "live": "v1",
+    "by": "merge of release/v7",
+    "reason": "Makes room for v7, which was tested against v1.",
+    "at": "2026-12-28T17:13:31+00:00"
+  },
+  {
+    "action": "approve",
+    "live": "v7",
+    "by": "merge of release/v7",
+    "reason": "New tool descriptions. The agent treated historical financial figures from query_records as definitive without checking search_documents for subsequent restatements. The query_records description closely matches single-field financial questions but does not disclose that historical figures remain as originally filed. The search_documents description does not explain that later publications may contain authoritative corrections.",
+    "at": "2026-12-28T17:13:31+00:00"
   }
 ]
