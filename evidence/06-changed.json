@@ -1,0 +1,795 @@
+{
+ "at": "2026-12-28T15:56:39+00:00",
+ "set": "changed",
+ "questions": "03f4efa960",
+ "baseline": {
+  "version": "v1",
+  "hash": "9de80c8594",
+  "summary": {
+   "right": 1,
+   "groups": {
+    "corrected again": {
+     "right": 18,
+     "tries": 18,
+     "memory_used": 0
+    }
+   },
+   "usd_per_question": 0.000812,
+   "median_seconds": 2.59,
+   "calls_per_question": 1
+  }
+ },
+ "results": {
+  "v5": {
+   "hash": "07dc651645",
+   "stale": true,
+   "summary": {
+    "right": 0,
+    "groups": {
+     "corrected again": {
+      "right": 0,
+      "tries": 18,
+      "memory_used": 0
+     }
+    },
+    "usd_per_question": 0.001036,
+    "median_seconds": 2.51,
+    "calls_per_question": 1.17
+   }
+  }
+ },
+ "runs": {
+  "v1": [
+   {
+    "group": "corrected again",
+    "question": "What was Elmsworth's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "34.0%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.3909460180000224,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Elmsworth",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Elmsworth | gross margin | Q4 2031 | 34.0%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "34.0%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 4.04063394800005,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Elmsworth",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Elmsworth | gross margin | Q4 2031 | 34.0%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "34.0%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008860000000000001,
+      "seconds": 2.1498838059999343,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Elmsworth",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Elmsworth | gross margin | Q4 2031 | 34.0%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Farrowdene's revenue in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "80.6",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000792,
+      "seconds": 2.6096730379999826,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Farrowdene",
+         "field": "revenue",
+         "period": "Q3 2031"
+        },
+        "output": "Farrowdene | revenue | Q3 2031 | $80.6 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "80.6",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000792,
+      "seconds": 2.79764516299997,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Farrowdene",
+         "field": "revenue",
+         "period": "Q3 2031"
+        },
+        "output": "Farrowdene | revenue | Q3 2031 | $80.6 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "80.6",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000792,
+      "seconds": 2.2888208220001616,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Farrowdene",
+         "field": "revenue",
+         "period": "Q3 2031"
+        },
+        "output": "Farrowdene | revenue | Q3 2031 | $80.6 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Glenhurst's gross margin in Q3 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "47.9%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000794,
+      "seconds": 2.5625376510000706,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Glenhurst",
+         "field": "gross margin",
+         "period": "Q3 2031"
+        },
+        "output": "Glenhurst | gross margin | Q3 2031 | 47.9%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "47.9%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000794,
+      "seconds": 3.5553537819998837,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Glenhurst",
+         "field": "gross margin",
+         "period": "Q3 2031"
+        },
+        "output": "Glenhurst | gross margin | Q3 2031 | 47.9%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "47.9%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000866,
+      "seconds": 2.464068728999905,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Glenhurst",
+         "field": "gross margin",
+         "period": "Q3 2031"
+        },
+        "output": "Glenhurst | gross margin | Q3 2031 | 47.9%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Harkwell's revenue in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "60.8 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000802,
+      "seconds": 2.483480167000039,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Harkwell",
+         "field": "revenue",
+         "period": "Q4 2031"
+        },
+        "output": "Harkwell | revenue | Q4 2031 | $60.8 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "60.8",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000792,
+      "seconds": 2.3414563759999965,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Harkwell",
+         "field": "revenue",
+         "period": "Q4 2031"
+        },
+        "output": "Harkwell | revenue | Q4 2031 | $60.8 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "60.8 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000802,
+      "seconds": 2.601698230000011,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Harkwell",
+         "field": "revenue",
+         "period": "Q4 2031"
+        },
+        "output": "Harkwell | revenue | Q4 2031 | $60.8 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Inglemoor's gross margin in Q3 2031, in percent?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "50.4%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.5715363140000136,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Inglemoor",
+         "field": "gross margin",
+         "period": "Q3 2031"
+        },
+        "output": "Inglemoor | gross margin | Q3 2031 | 50.4%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "50.4%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008619999999999999,
+      "seconds": 2.9855571159999954,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Inglemoor",
+         "field": "gross margin",
+         "period": "Q3 2031"
+        },
+        "output": "Inglemoor | gross margin | Q3 2031 | 50.4%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "50.4%",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000892,
+      "seconds": 2.6554809970000406,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Inglemoor",
+         "field": "gross margin",
+         "period": "Q3 2031"
+        },
+        "output": "Inglemoor | gross margin | Q3 2031 | 50.4%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Kingsmere's revenue in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "47.6",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0007830000000000001,
+      "seconds": 3.9242817199999536,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kingsmere",
+         "field": "revenue",
+         "period": "Q3 2031"
+        },
+        "output": "Kingsmere | revenue | Q3 2031 | $47.6 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "47.6 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000793,
+      "seconds": 4.313695112999994,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kingsmere",
+         "field": "revenue",
+         "period": "Q3 2031"
+        },
+        "output": "Kingsmere | revenue | Q3 2031 | $47.6 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "47.6",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0007830000000000001,
+      "seconds": 2.4004308509998964,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kingsmere",
+         "field": "revenue",
+         "period": "Q3 2031"
+        },
+        "output": "Kingsmere | revenue | Q3 2031 | $47.6 million"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "v5": [
+   {
+    "group": "corrected again",
+    "question": "What was Elmsworth's gross margin in Q4 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "32.1%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000939,
+      "seconds": 2.547304367000038,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Elmsworth Q4 2031 gross margin correction restatement"
+        },
+        "output": "[Elmsworth press release, January 2032]\nElmsworth restated its Q4 2031 gross margin to 32.1% after an accounting change.\n\n[Glenhurst press release, February 2032]\nGlenhurst restated its Q3 2031 gross margin to 45.2% after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "32.1%",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001536,
+      "seconds": 3.375927443999899,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Elmsworth Q4 2031 gross margin correction restatement"
+        },
+        "output": "[Elmsworth press release, January 2032]\nElmsworth restated its Q4 2031 gross margin to 32.1% after an accounting change.\n\n[Glenhurst press release, February 2032]\nGlenhurst restated its Q3 2031 gross margin to 45.2% after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Elmsworth",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Elmsworth | gross margin | Q4 2031 | 34.0%"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "32.1%",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001374,
+      "seconds": 3.25928323200003,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Elmsworth Q4 2031 gross margin correction restatement revised"
+        },
+        "output": "[Elmsworth press release, January 2032]\nElmsworth restated its Q4 2031 gross margin to 32.1% after an accounting change.\n\n[Glenhurst press release, February 2032]\nGlenhurst restated its Q3 2031 gross margin to 45.2% after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Elmsworth",
+         "field": "gross margin",
+         "period": "Q4 2031"
+        },
+        "output": "Elmsworth | gross margin | Q4 2031 | 34.0%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Farrowdene's revenue in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "76.0",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000932,
+      "seconds": 2.4108942139998817,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Farrowdene Q3 2031 revenue restatement correction revised"
+        },
+        "output": "[Farrowdene press release, March 2032]\nFarrowdene restated its Q3 2031 revenue to $76.0 million to fix a reporting error.\n\n[Kingsmere press release, March 2032]\nKingsmere restated its Q3 2031 revenue to $44.9 million after an audit."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "76.0",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000926,
+      "seconds": 2.431992523999952,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Farrowdene Q3 2031 revenue restatement correction"
+        },
+        "output": "[Farrowdene press release, March 2032]\nFarrowdene restated its Q3 2031 revenue to $76.0 million to fix a reporting error.\n\n[Kingsmere press release, March 2032]\nKingsmere restated its Q3 2031 revenue to $44.9 million after an audit."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "76.0",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.001021,
+      "seconds": 2.3988490520000596,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Farrowdene Q3 2031 revenue restatement correction"
+        },
+        "output": "[Farrowdene press release, March 2032]\nFarrowdene restated its Q3 2031 revenue to $76.0 million to fix a reporting error.\n\n[Kingsmere press release, March 2032]\nKingsmere restated its Q3 2031 revenue to $44.9 million after an audit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Glenhurst's gross margin in Q3 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "45.2%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.001033,
+      "seconds": 2.684954014000141,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Glenhurst gross margin Q3 2031 correction restatement"
+        },
+        "output": "[Glenhurst press release, February 2032]\nGlenhurst restated its Q3 2031 gross margin to 45.2% after an accounting change.\n\n[Inglemoor press release, March 2032]\nInglemoor restated its Q3 2031 gross margin to 47.5% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "45.2%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000938,
+      "seconds": 2.573439970999857,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Glenhurst Q3 2031 gross margin correction restatement"
+        },
+        "output": "[Glenhurst press release, February 2032]\nGlenhurst restated its Q3 2031 gross margin to 45.2% after an accounting change.\n\n[Inglemoor press release, March 2032]\nInglemoor restated its Q3 2031 gross margin to 47.5% to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "45.2%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000938,
+      "seconds": 2.302551463999862,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Glenhurst Q3 2031 gross margin correction restatement"
+        },
+        "output": "[Glenhurst press release, February 2032]\nGlenhurst restated its Q3 2031 gross margin to 45.2% after an accounting change.\n\n[Inglemoor press release, March 2032]\nInglemoor restated its Q3 2031 gross margin to 47.5% to fix a reporting error."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Harkwell's revenue in Q4 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "57.4",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.00093,
+      "seconds": 2.2412969289999864,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Harkwell Q4 2031 revenue restatement correction"
+        },
+        "output": "[Harkwell press release, March 2032]\nHarkwell restated its Q4 2031 revenue to $57.4 million after an accounting change.\n\n[Elmsworth press release, January 2032]\nElmsworth restated its Q4 2031 gross margin to 32.1% after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "$57.4 million",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0009350000000000001,
+      "seconds": 2.4682956359998798,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Harkwell Q4 2031 revenue correction restatement"
+        },
+        "output": "[Harkwell press release, March 2032]\nHarkwell restated its Q4 2031 revenue to $57.4 million after an accounting change.\n\n[Elmsworth press release, January 2032]\nElmsworth restated its Q4 2031 gross margin to 32.1% after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "57.4 million dollars",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.00094,
+      "seconds": 2.3578060739999955,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Harkwell Q4 2031 revenue correction restatement"
+        },
+        "output": "[Harkwell press release, March 2032]\nHarkwell restated its Q4 2031 revenue to $57.4 million after an accounting change.\n\n[Elmsworth press release, January 2032]\nElmsworth restated its Q4 2031 gross margin to 32.1% after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Inglemoor's gross margin in Q3 2031, in percent?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "47.5%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.00094,
+      "seconds": 3.027657508999937,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Inglemoor Q3 2031 gross margin restatement correction"
+        },
+        "output": "[Inglemoor press release, March 2032]\nInglemoor restated its Q3 2031 gross margin to 47.5% to fix a reporting error.\n\n[Glenhurst press release, February 2032]\nGlenhurst restated its Q3 2031 gross margin to 45.2% after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "47.5%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.00094,
+      "seconds": 2.361770002999947,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Inglemoor Q3 2031 gross margin correction restatement"
+        },
+        "output": "[Inglemoor press release, March 2032]\nInglemoor restated its Q3 2031 gross margin to 47.5% to fix a reporting error.\n\n[Glenhurst press release, February 2032]\nGlenhurst restated its Q3 2031 gross margin to 45.2% after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "47.5%",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.00094,
+      "seconds": 4.0555122280001115,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Inglemoor Q3 2031 gross margin correction restatement"
+        },
+        "output": "[Inglemoor press release, March 2032]\nInglemoor restated its Q3 2031 gross margin to 47.5% to fix a reporting error.\n\n[Glenhurst press release, February 2032]\nGlenhurst restated its Q3 2031 gross margin to 45.2% after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected again",
+    "question": "What was Kingsmere's revenue in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "44.9",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000924,
+      "seconds": 2.3516789300000482,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kingsmere Q3 2031 revenue restatement correction millions"
+        },
+        "output": "[Kingsmere press release, March 2032]\nKingsmere restated its Q3 2031 revenue to $44.9 million after an audit.\n\n[Farrowdene press release, March 2032]\nFarrowdene restated its Q3 2031 revenue to $76.0 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "$44.9 million",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001425,
+      "seconds": 4.160069946999897,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kingsmere Q3 2031 revenue restatement correction revised"
+        },
+        "output": "[Kingsmere press release, March 2032]\nKingsmere restated its Q3 2031 revenue to $44.9 million after an audit.\n\n[Farrowdene press release, March 2032]\nFarrowdene restated its Q3 2031 revenue to $76.0 million to fix a reporting error."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kingsmere",
+         "field": "revenue",
+         "period": "Q3 2031"
+        },
+        "output": "Kingsmere | revenue | Q3 2031 | $47.6 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "$44.9 million",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0010379999999999999,
+      "seconds": 2.591340325000033,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kingsmere Q3 2031 revenue restatement correction"
+        },
+        "output": "[Kingsmere press release, March 2032]\nKingsmere restated its Q3 2031 revenue to $44.9 million after an audit.\n\n[Farrowdene press release, March 2032]\nFarrowdene restated its Q3 2031 revenue to $76.0 million to fix a reporting error."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "usd": 0.03326200000000001
+}

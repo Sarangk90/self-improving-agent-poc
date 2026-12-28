@@ -1,0 +1,4390 @@
+{
+ "at": "2026-12-28T15:56:28+00:00",
+ "set": "final",
+ "questions": "770347584b",
+ "seed": 1,
+ "repeats": 3,
+ "limits": {
+  "min_gain": 0.1,
+  "confidence": 0.95,
+  "max_broken": 0,
+  "max_group_drop": 0.1,
+  "max_cost": 1.5,
+  "max_time": 1.5
+ },
+ "baseline": {
+  "version": "v1",
+  "hash": "9de80c8594",
+  "summary": {
+   "right": 0.5556,
+   "groups": {
+    "corrected": {
+     "right": 0,
+     "tries": 24,
+     "memory_used": 0
+    },
+    "never corrected": {
+     "right": 12,
+     "tries": 12,
+     "memory_used": 0
+    },
+    "lookalike": {
+     "right": 12,
+     "tries": 12,
+     "memory_used": 0
+    },
+    "unrelated": {
+     "right": 6,
+     "tries": 6,
+     "memory_used": 0
+    }
+   },
+   "usd_per_question": 0.001015,
+   "median_seconds": 2.72,
+   "calls_per_question": 1.37
+  }
+ },
+ "results": {
+  "v5": {
+   "hash": "07dc651645",
+   "passed": false,
+   "rules": [
+    {
+     "rule": "more right answers",
+     "passed": true,
+     "found": "+43%",
+     "limit": "+10%"
+    },
+    {
+     "rule": "gain is not luck",
+     "passed": true,
+     "found": "100%",
+     "limit": "95%"
+    },
+    {
+     "rule": "nothing broken",
+     "passed": true,
+     "found": "0 broken",
+     "limit": "0",
+     "questions": []
+    },
+    {
+     "rule": "no group got worse",
+     "passed": true,
+     "found": "lookalike -8%",
+     "limit": "-10%"
+    },
+    {
+     "rule": "cost",
+     "passed": false,
+     "found": "1.57x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "time",
+     "passed": true,
+     "found": "1.30x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "rollback works",
+     "passed": true,
+     "found": "tested",
+     "limit": "same version back"
+    }
+   ],
+   "summary": {
+    "right": 0.9815,
+    "groups": {
+     "corrected": {
+      "right": 24,
+      "tries": 24,
+      "memory_used": 0
+     },
+     "never corrected": {
+      "right": 12,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "lookalike": {
+      "right": 11,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "unrelated": {
+      "right": 6,
+      "tries": 6,
+      "memory_used": 0
+     }
+    },
+    "usd_per_question": 0.001594,
+    "median_seconds": 3.54,
+    "calls_per_question": 2.04
+   }
+  },
+  "v6": {
+   "hash": "43d76cc3d0",
+   "passed": true,
+   "rules": [
+    {
+     "rule": "more right answers",
+     "passed": true,
+     "found": "+39%",
+     "limit": "+10%"
+    },
+    {
+     "rule": "gain is not luck",
+     "passed": true,
+     "found": "100%",
+     "limit": "95%"
+    },
+    {
+     "rule": "nothing broken",
+     "passed": true,
+     "found": "0 broken",
+     "limit": "0",
+     "questions": []
+    },
+    {
+     "rule": "no group got worse",
+     "passed": true,
+     "found": "never corrected -0%",
+     "limit": "-10%"
+    },
+    {
+     "rule": "cost",
+     "passed": true,
+     "found": "1.31x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "time",
+     "passed": true,
+     "found": "1.12x",
+     "limit": "1.5x"
+    },
+    {
+     "rule": "rollback works",
+     "passed": true,
+     "found": "tested",
+     "limit": "same version back"
+    }
+   ],
+   "summary": {
+    "right": 0.9444,
+    "groups": {
+     "corrected": {
+      "right": 21,
+      "tries": 24,
+      "memory_used": 21
+     },
+     "never corrected": {
+      "right": 12,
+      "tries": 12,
+      "memory_used": 9
+     },
+     "lookalike": {
+      "right": 12,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "unrelated": {
+      "right": 6,
+      "tries": 6,
+      "memory_used": 0
+     }
+    },
+    "usd_per_question": 0.001326,
+    "median_seconds": 3.04,
+    "calls_per_question": 1.81
+   }
+  }
+ },
+ "runs": {
+  "v1": [
+   {
+    "group": "corrected",
+    "question": "What was Silverdene's net profit in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "33.2",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000786,
+      "seconds": 2.665079882999976,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Silverdene | net profit | Q3 2031 | $33.2 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "33.2 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000862,
+      "seconds": 2.5587502090000953,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Silverdene | net profit | Q3 2031 | $33.2 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "33.2 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000796,
+      "seconds": 2.548234381000043,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Silverdene | net profit | Q3 2031 | $33.2 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Thornbury's net profit in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "17.9 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008749999999999999,
+      "seconds": 2.893660227000055,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Thornbury | net profit | Q1 2031 | $17.9 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "17.9 million dollars",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000869,
+      "seconds": 3.0765459039999996,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Thornbury | net profit | Q1 2031 | $17.9 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "17.9",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000793,
+      "seconds": 2.372417943999949,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Thornbury | net profit | Q1 2031 | $17.9 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Umberfield's net profit in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "26.8",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000795,
+      "seconds": 2.7062978600000633,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Umberfield | net profit | Q3 2031 | $26.8 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "26.8",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000795,
+      "seconds": 2.1608456040000874,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Umberfield | net profit | Q3 2031 | $26.8 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "26.8",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000795,
+      "seconds": 2.5383694949999835,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Umberfield | net profit | Q3 2031 | $26.8 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Vantreigh's order count in Q2 2031?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "8,010 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000798,
+      "seconds": 3.014913307000029,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Vantreigh | order count | Q2 2031 | 8010 orders"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "8,010 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000798,
+      "seconds": 2.5963492679999263,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Vantreigh | order count | Q2 2031 | 8010 orders"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "8,010 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000798,
+      "seconds": 2.2911169400000517,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Vantreigh | order count | Q2 2031 | 8010 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Wexcombe's order count in Q4 2031?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "5,252 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 3.0130122299998447,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Wexcombe",
+         "field": "order count",
+         "period": "Q4 2031"
+        },
+        "output": "Wexcombe | order count | Q4 2031 | 5252 orders"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "5,252 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000861,
+      "seconds": 2.692093317000058,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Wexcombe",
+         "field": "order count",
+         "period": "Q4 2031"
+        },
+        "output": "Wexcombe | order count | Q4 2031 | 5252 orders"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "5,252 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 2.4647126410000055,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Wexcombe",
+         "field": "order count",
+         "period": "Q4 2031"
+        },
+        "output": "Wexcombe | order count | Q4 2031 | 5252 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Yarrowdale's order count in Q4 2031?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "5,595 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000855,
+      "seconds": 2.557727661000058,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Yarrowdale",
+         "field": "order count",
+         "period": "Q4 2031"
+        },
+        "output": "Yarrowdale | order count | Q4 2031 | 5595 orders"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "5,595 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 2.992848067999944,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Yarrowdale",
+         "field": "order count",
+         "period": "Q4 2031"
+        },
+        "output": "Yarrowdale | order count | Q4 2031 | 5595 orders"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "5,595 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000855,
+      "seconds": 2.338840819999973,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Yarrowdale",
+         "field": "order count",
+         "period": "Q4 2031"
+        },
+        "output": "Yarrowdale | order count | Q4 2031 | 5595 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Which company had the higher net profit in Q4 2031, Ashcombe or Birkmere?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "Ashcombe",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.0010769999999999998,
+      "seconds": 2.918236618000151,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Ashcombe | net profit | Q4 2031 | $39.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Birkmere | net profit | Q4 2031 | $37.8 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Ashcombe",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.001149,
+      "seconds": 3.1304599199999075,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Ashcombe | net profit | Q4 2031 | $39.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Birkmere | net profit | Q4 2031 | $37.8 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Ashcombe",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.001286,
+      "seconds": 3.2039200509999546,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Ashcombe | net profit | Q4 2031 | $39.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Birkmere | net profit | Q4 2031 | $37.8 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Which company had the higher net profit in Q1 2031, Coldwater or Drayholm?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "Coldwater",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.001149,
+      "seconds": 3.6571742599999197,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | net profit | Q1 2031 | $37.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Drayholm | net profit | Q1 2031 | $35.4 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Coldwater",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.001149,
+      "seconds": 3.0369872929999246,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | net profit | Q1 2031 | $37.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Drayholm | net profit | Q1 2031 | $35.4 million"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "Coldwater",
+      "route": "query_records > query_records",
+      "memories": 0,
+      "usd": 0.0012690000000000002,
+      "seconds": 3.3785462120000602,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | net profit | Q1 2031 | $37.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Drayholm | net profit | Q1 2031 | $35.4 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Ashcombe's order count in Q1 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "5,616 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0008759999999999999,
+      "seconds": 2.597360217999949,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Ashcombe | order count | Q1 2031 | 5616 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,616 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00078,
+      "seconds": 4.149458492000008,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Ashcombe | order count | Q1 2031 | 5616 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,616 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00078,
+      "seconds": 3.0927263659999653,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Ashcombe | order count | Q1 2031 | 5616 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Birkmere's order count in Q2 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "8,208 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 2.499091842999974,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Birkmere | order count | Q2 2031 | 8208 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "8,208 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 3.1180565539999634,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Birkmere | order count | Q2 2031 | 8208 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "8,208 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000855,
+      "seconds": 2.8824454479999986,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Birkmere | order count | Q2 2031 | 8208 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Coldwater's order count in Q1 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "4,228 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000852,
+      "seconds": 2.6296552109998856,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | order count | Q1 2031 | 4228 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,228 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00078,
+      "seconds": 2.3453661429999784,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | order count | Q1 2031 | 4228 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,228 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00078,
+      "seconds": 2.404418028000009,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | order count | Q1 2031 | 4228 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Drayholm's order count in Q2 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "4,276 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 2.2348437189999686,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Drayholm | order count | Q2 2031 | 4276 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,276 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 2.410901343999967,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Drayholm | order count | Q2 2031 | 4276 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,276 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000855,
+      "seconds": 2.356968860000052,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Drayholm | order count | Q2 2031 | 4276 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Silverdene have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "36",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001294,
+      "seconds": 6.541663200999892,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene current number of warehouses now latest"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Silverdene | warehouse count | current | 36"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "36",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002236,
+      "seconds": 5.318818429999965,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene current number of warehouses latest"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene warehouses warehouse count 2031 2032 latest facilities openings closures"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Silverdene | warehouse count | current | 36"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "36",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000887,
+      "seconds": 3.082837918999985,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Silverdene | warehouse count | current | 36"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Thornbury have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "50",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00084,
+      "seconds": 2.3547398509999766,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Thornbury | warehouse count | current | 50"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "50",
+      "route": "search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.0020550000000000004,
+      "seconds": 5.743457869999929,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury current number warehouses warehouse locations latest"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Thornbury | warehouse count | current | 50"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury warehouse count latest 2031 2032 new warehouses closures"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "50",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0013,
+      "seconds": 3.546203670000068,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury current number of warehouses latest"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Thornbury | warehouse count | current | 50"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Umberfield have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "68",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002205,
+      "seconds": 5.81684007399997,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield current number of warehouses warehouse facilities latest"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield warehouses opened closed 2031 latest facilities"
+        },
+        "output": "[Ashcombe press release, October 2031]\nAshcombe opened a new office and thanked its staff for a good year.\n\n[Birkmere press release, November 2031]\nBirkmere opened a new office and thanked its staff for a good year."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Umberfield | warehouse count | current | 68"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0014629999999999999,
+      "seconds": 3.610667570000146,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield current number warehouses latest warehouse locations"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Umberfield | warehouse count | current | 68"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00086,
+      "seconds": 2.473459160999937,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Umberfield | warehouse count | current | 68"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Vantreigh have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "23",
+      "route": "search_documents > search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002133,
+      "seconds": 4.866108886999996,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh current number of warehouses latest"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh warehouse opened closed facilities 2031 2032 2033 latest"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Ashcombe press release, October 2031]\nAshcombe opened a new office and thanked its staff for a good year."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh number warehouses current warehouse count latest announcement"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Vantreigh | warehouse count | current | 23"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "23",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0014780000000000001,
+      "seconds": 3.8587261419999095,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh current number of warehouses latest"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Vantreigh | warehouse count | current | 23"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "23",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001735,
+      "seconds": 4.676111327000058,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh current number of warehouses latest warehouse count"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Vantreigh | warehouse count | current | 23"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "How many weeks of parental leave can an employee take?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "18 weeks",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000749,
+      "seconds": 2.119588933999921,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "parental leave number of weeks employee can take"
+        },
+        "output": "[Leave: parental]\nEmployees may take 18 weeks of parental leave.\n\n[Leave: study]\nEmployees may take 6 days of study leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "18 weeks",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000969,
+      "seconds": 3.065617368000062,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "parental leave how many weeks employee take"
+        },
+        "output": "[Leave: parental]\nEmployees may take 18 weeks of parental leave.\n\n[Leave: study]\nEmployees may take 6 days of study leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "18 weeks",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000809,
+      "seconds": 2.453614456000082,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "parental leave how many weeks employee take policy"
+        },
+        "output": "[Leave: parental]\nEmployees may take 18 weeks of parental leave.\n\n[Leave: study]\nEmployees may take 6 days of study leave."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "How many days of study leave can an employee take?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "6 days",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.0007869999999999999,
+      "seconds": 2.7333800309999106,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "study leave how many days employee entitlement"
+        },
+        "output": "[Leave: study]\nEmployees may take 6 days of study leave.\n\n[Leave: parental]\nEmployees may take 18 weeks of parental leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "6 days",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000743,
+      "seconds": 2.170217389000072,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "study leave number of days employee entitlement policy"
+        },
+        "output": "[Leave: study]\nEmployees may take 6 days of study leave.\n\n[Leave: parental]\nEmployees may take 18 weeks of parental leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "6 days",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000797,
+      "seconds": 2.5136850830000412,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "study leave number of days employee can take"
+        },
+        "output": "[Leave: study]\nEmployees may take 6 days of study leave.\n\n[Leave: parental]\nEmployees may take 18 weeks of parental leave."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "v5": [
+   {
+    "group": "corrected",
+    "question": "What was Silverdene's net profit in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "30.3 million dollars",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000937,
+      "seconds": 2.598451045000047,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene Q3 2031 net profit restatement correction"
+        },
+        "output": "[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit.\n\n[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$30.3 million",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001336,
+      "seconds": 3.2293013759999667,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene Q3 2031 net profit restatement correction"
+        },
+        "output": "[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit.\n\n[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Silverdene | net profit | Q3 2031 | $33.2 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$30.3 million",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000932,
+      "seconds": 2.2615636980001455,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene Q3 2031 net profit restatement correction"
+        },
+        "output": "[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit.\n\n[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Thornbury's net profit in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$17.0 million",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.001043,
+      "seconds": 2.4739068950000274,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury Q1 2031 net profit restatement correction millions"
+        },
+        "output": "[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$17.0 million",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.001048,
+      "seconds": 2.543947135000053,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury Q1 2031 net profit restatement correction millions"
+        },
+        "output": "[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$17.0 million",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.000942,
+      "seconds": 2.3711869760001036,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury Q1 2031 net profit restatement correction"
+        },
+        "output": "[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Umberfield's net profit in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$28.5 million",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.00094,
+      "seconds": 2.146256613000105,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield Q3 2031 net profit correction restatement"
+        },
+        "output": "[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$28.5 million",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0012430000000000002,
+      "seconds": 2.7246694040001103,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield Q3 2031 net profit restatement correction revised"
+        },
+        "output": "[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Umberfield | net profit | Q3 2031 | $26.8 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$28.5 million",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.00094,
+      "seconds": 2.2092897630000152,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield Q3 2031 net profit restatement correction"
+        },
+        "output": "[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Vantreigh's order count in Q2 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "8,403",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0010600000000000002,
+      "seconds": 2.6428493409999874,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh Q2 2031 order count restatement correction orders"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "8,403 orders",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0009450000000000001,
+      "seconds": 2.0210690979998844,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh Q2 2031 order count correction restatement orders"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "8,403 orders",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.001039,
+      "seconds": 2.6187249390000034,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh Q2 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Wexcombe's order count in Q4 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "4,667 orders",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.00093,
+      "seconds": 2.6448989389999724,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Wexcombe Q4 2031 order count correction restatement"
+        },
+        "output": "[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit.\n\n[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,667 orders",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.001152,
+      "seconds": 3.1487397729998747,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Wexcombe Q4 2031 order count correction restatement revised orders"
+        },
+        "output": "[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit.\n\n[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,667 orders",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.00093,
+      "seconds": 2.4388584550000587,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Wexcombe Q4 2031 order count correction restatement"
+        },
+        "output": "[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit.\n\n[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Yarrowdale's order count in Q4 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "5,074",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0011090000000000002,
+      "seconds": 2.761129317000041,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Yarrowdale Q4 2031 order count correction restatement orders"
+        },
+        "output": "[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,074 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001424,
+      "seconds": 3.3655454349999445,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Yarrowdale Q4 2031 order count correction restatement orders"
+        },
+        "output": "[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Yarrowdale",
+         "field": "order count",
+         "period": "Q4 2031"
+        },
+        "output": "Yarrowdale | order count | Q4 2031 | 5595 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,074 orders",
+      "route": "search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.001786,
+      "seconds": 3.676271808000024,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Yarrowdale Q4 2031 order count correction restatement"
+        },
+        "output": "[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Yarrowdale Q4 2031 order count 5074 subsequent revised restated corrections"
+        },
+        "output": "[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Which company had the higher net profit in Q4 2031, Ashcombe or Birkmere?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Birkmere",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002351,
+      "seconds": 4.616138289999981,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Ashcombe | net profit | Q4 2031 | $39.8 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Birkmere",
+      "route": "search_documents > search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.001994,
+      "seconds": 4.396436918000063,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q4 2031 net profit restatement correction"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q4 2031 net profit restatement correction"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Ashcombe | net profit | Q4 2031 | $39.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Birkmere | net profit | Q4 2031 | $37.8 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Birkmere",
+      "route": "search_documents > search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.001898,
+      "seconds": 3.9351629650000177,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Ashcombe | net profit | Q4 2031 | $39.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Birkmere | net profit | Q4 2031 | $37.8 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Which company had the higher net profit in Q1 2031, Coldwater or Drayholm?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Drayholm",
+      "route": "search_documents > search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.0019979999999999998,
+      "seconds": 4.060111180000149,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | net profit | Q1 2031 | $37.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Drayholm | net profit | Q1 2031 | $35.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Drayholm",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002382,
+      "seconds": 4.4214076420000765,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | net profit | Q1 2031 | $37.3 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Drayholm",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002379,
+      "seconds": 5.174492718999886,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | net profit | Q1 2031 | $37.3 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Ashcombe's order count in Q1 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "5,616 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001558,
+      "seconds": 3.5796833099999503,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Ashcombe | order count | Q1 2031 | 5616 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,616 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001714,
+      "seconds": 3.532638313999996,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Ashcombe | order count | Q1 2031 | 5616 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,616 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0017079999999999999,
+      "seconds": 3.611730100000159,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Ashcombe | order count | Q1 2031 | 5616 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Birkmere's order count in Q2 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "8,208 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001582,
+      "seconds": 4.005307974000061,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q2 2031 order count correction restatement revised"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Birkmere | order count | Q2 2031 | 8208 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "8,208 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0012330000000000002,
+      "seconds": 2.9616011080000817,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q2 2031 order count correction restatement revised"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Birkmere | order count | Q2 2031 | 8208 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "8,208 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0016519999999999998,
+      "seconds": 3.8358295360001193,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q2 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Birkmere | order count | Q2 2031 | 8208 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Coldwater's order count in Q1 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "4,228 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001558,
+      "seconds": 3.5303382299998702,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | order count | Q1 2031 | 4228 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,228 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001713,
+      "seconds": 4.031090258000063,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | order count | Q1 2031 | 4228 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,228 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001558,
+      "seconds": 3.3050933900001382,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | order count | Q1 2031 | 4228 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Drayholm's order count in Q2 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "4,276 orders",
+      "route": "search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.0024549999999999997,
+      "seconds": 4.366181361000031,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm Q2 2031 order count correction restatement revised"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Drayholm | order count | Q2 2031 | 4276 orders"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm \"Q2 2031\" orders restated revised"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,276 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001647,
+      "seconds": 3.545617581999977,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm Q2 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Drayholm | order count | Q2 2031 | 4276 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,276 orders",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0016539999999999999,
+      "seconds": 3.553550315999928,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm Q2 2031 order count orders correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Drayholm | order count | Q2 2031 | 4276 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Silverdene have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "36",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002019,
+      "seconds": 4.2622749259998045,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene current number of warehouses facilities"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene warehouse openings closures 2031 2032 current total"
+        },
+        "output": "[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit.\n\n[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Silverdene | warehouse count | current | 36"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "36",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0025729999999999998,
+      "seconds": 5.525930508999863,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene current number of warehouses latest"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene warehouses warehouse count 2031 2032 current opened closed"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Silverdene | warehouse count | current | 36"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "36",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002675,
+      "seconds": 6.165903946000071,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene current number of warehouses latest warehouse count"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene warehouses opened closed warehouse count 2031 2032 latest"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Silverdene | warehouse count | current | 36"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Thornbury have now?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "59",
+      "route": "search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.001731,
+      "seconds": 5.651561455999968,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury current number of warehouses latest operations"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury warehouses new openings closures warehouse count latest"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "50",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002073,
+      "seconds": 4.399053361999904,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury current number of warehouses latest"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury warehouses facilities opened closed 2031 2032 latest warehouse count"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Thornbury | warehouse count | current | 50"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "50",
+      "route": "search_documents > search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0036170000000000004,
+      "seconds": 8.804115920999834,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury current number of warehouses latest"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury warehouses opened closed warehouse count 2031 2032 recent"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury warehouse count number of warehouses currently 2031 2032 operations facilities"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Thornbury | warehouse count | current | 50"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Umberfield have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "68",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0020670000000000003,
+      "seconds": 4.624413964000041,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield current number of warehouses latest"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield warehouses warehouse count new opened closed latest current"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Ashcombe press release, October 2031]\nAshcombe opened a new office and thanked its staff for a good year."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Umberfield | warehouse count | current | 68"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002841,
+      "seconds": 7.497520733999863,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield current number of warehouses latest facilities warehouse count"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield warehouses warehouse count opened closed 2031 2032 latest"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Umberfield | warehouse count | current | 68"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002487,
+      "seconds": 5.166475552000065,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield current number of warehouses now latest"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield warehouses warehouse count openings closures latest 2031 2032"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Umberfield | warehouse count | current | 68"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Vantreigh have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "23",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001972,
+      "seconds": 4.344162566000023,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh current number of warehouses latest"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh warehouse count warehouses opened closed most recent"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Vantreigh | warehouse count | current | 23"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "23",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002079,
+      "seconds": 5.078766258999963,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh current number of warehouses latest"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh warehouses opened closed warehouse count latest operational update"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Vantreigh | warehouse count | current | 23"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "23",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 0,
+      "usd": 0.002029,
+      "seconds": 4.279284378000057,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh current number warehouses latest facilities"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh warehouses warehouse openings closures current 2031 2032"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Vantreigh | warehouse count | current | 23"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "How many weeks of parental leave can an employee take?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "18 weeks",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000857,
+      "seconds": 2.206572288000075,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "parental leave number of weeks employee eligible take"
+        },
+        "output": "[Leave: parental]\nEmployees may take 18 weeks of parental leave.\n\n[Leave: study]\nEmployees may take 6 days of study leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "18 weeks",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000863,
+      "seconds": 2.407905004999975,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "parental leave how many weeks employee can take policy"
+        },
+        "output": "[Leave: parental]\nEmployees may take 18 weeks of parental leave.\n\n[Leave: study]\nEmployees may take 6 days of study leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "18 weeks",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000863,
+      "seconds": 2.7544578170000023,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "parental leave number of weeks employee can take policy"
+        },
+        "output": "[Leave: parental]\nEmployees may take 18 weeks of parental leave.\n\n[Leave: study]\nEmployees may take 6 days of study leave."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "How many days of study leave can an employee take?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "6 days",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000845,
+      "seconds": 2.325547021000034,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "study leave number of days employees entitlement"
+        },
+        "output": "[Leave: study]\nEmployees may take 6 days of study leave.\n\n[Leave: parental]\nEmployees may take 18 weeks of parental leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "6 days",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000857,
+      "seconds": 1.9163180999998985,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "study leave number of days employee can take entitlement"
+        },
+        "output": "[Leave: study]\nEmployees may take 6 days of study leave.\n\n[Leave: parental]\nEmployees may take 18 weeks of parental leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "6 days",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000845,
+      "seconds": 2.4047767019999355,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "study leave how many days employee entitlement"
+        },
+        "output": "[Leave: study]\nEmployees may take 6 days of study leave.\n\n[Leave: parental]\nEmployees may take 18 weeks of parental leave."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "v6": [
+   {
+    "group": "corrected",
+    "question": "What was Silverdene's net profit in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$30.3 million",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.001314,
+      "seconds": 4.703013427999963,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene Q3 2031 net profit restatement correction revised millions"
+        },
+        "output": "[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit.\n\n[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Silverdene | net profit | Q3 2031 | $33.2 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$30.3 million",
+      "route": "search_documents",
+      "memories": 1,
+      "usd": 0.000946,
+      "seconds": 2.449346756000068,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene net profit Q3 2031 restatement correction"
+        },
+        "output": "[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit.\n\n[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$30.3 million",
+      "route": "search_documents",
+      "memories": 1,
+      "usd": 0.0009519999999999999,
+      "seconds": 2.3264579220000314,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene Q3 2031 net profit millions restatement correction"
+        },
+        "output": "[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit.\n\n[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Thornbury's net profit in Q1 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$17.0 million",
+      "route": "search_documents",
+      "memories": 1,
+      "usd": 0.000962,
+      "seconds": 2.463307569000108,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury Q1 2031 net profit restatement correction millions"
+        },
+        "output": "[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$17.0 million",
+      "route": "search_documents",
+      "memories": 1,
+      "usd": 0.001081,
+      "seconds": 2.6008286139999655,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury Q1 2031 net profit restatement correction"
+        },
+        "output": "[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$17.0 million",
+      "route": "search_documents",
+      "memories": 1,
+      "usd": 0.0010279999999999998,
+      "seconds": 2.762158695999915,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury Q1 2031 net profit correction restatement millions"
+        },
+        "output": "[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Umberfield's net profit in Q3 2031, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$28.5 million",
+      "route": "search_documents",
+      "memories": 1,
+      "usd": 0.000954,
+      "seconds": 2.1254220280001164,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield Q3 2031 net profit correction restatement"
+        },
+        "output": "[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$28.5 million",
+      "route": "search_documents",
+      "memories": 1,
+      "usd": 0.001183,
+      "seconds": 2.8873054469999033,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield Q3 2031 net profit correction restatement millions"
+        },
+        "output": "[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$28.5 million",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.0014919999999999998,
+      "seconds": 3.0365478019999728,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield Q3 2031 net profit restatement correction"
+        },
+        "output": "[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "net profit",
+         "period": "Q3 2031"
+        },
+        "output": "Umberfield | net profit | Q3 2031 | $26.8 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Vantreigh's order count in Q2 2031?",
+    "tries": [
+     {
+      "right": false,
+      "answer": "8,010 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000858,
+      "seconds": 2.5495214320001196,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Vantreigh | order count | Q2 2031 | 8010 orders"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "8,010 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000798,
+      "seconds": 2.308133051999903,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Vantreigh | order count | Q2 2031 | 8010 orders"
+       }
+      ]
+     },
+     {
+      "right": false,
+      "answer": "8,010 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00087,
+      "seconds": 2.4177436390000366,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Vantreigh | order count | Q2 2031 | 8010 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Wexcombe's order count in Q4 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "4,667 orders",
+      "route": "search_documents > search_documents",
+      "memories": 1,
+      "usd": 0.001864,
+      "seconds": 3.939068075000023,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Wexcombe Q4 2031 order count correction restatement revised orders"
+        },
+        "output": "[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit.\n\n[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Wexcombe Q4 2031 order count 4667 subsequent revision restatement correction"
+        },
+        "output": "[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit.\n\n[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,667 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.001366,
+      "seconds": 2.885371717999874,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Wexcombe Q4 2031 order count correction restatement revised"
+        },
+        "output": "[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit.\n\n[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Wexcombe",
+         "field": "order count",
+         "period": "Q4 2031"
+        },
+        "output": "Wexcombe | order count | Q4 2031 | 5252 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,667 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.00124,
+      "seconds": 2.88160599299988,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Wexcombe Q4 2031 order count correction restatement"
+        },
+        "output": "[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit.\n\n[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Wexcombe",
+         "field": "order count",
+         "period": "Q4 2031"
+        },
+        "output": "Wexcombe | order count | Q4 2031 | 5252 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "What was Yarrowdale's order count in Q4 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "5,074 orders",
+      "route": "search_documents > search_documents",
+      "memories": 1,
+      "usd": 0.0018319999999999999,
+      "seconds": 4.445699869000009,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Yarrowdale Q4 2031 order count restatement correction"
+        },
+        "output": "[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Yarrowdale Q4 2031 orders order count revised restated correction 5074"
+        },
+        "output": "[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,074 orders",
+      "route": "search_documents",
+      "memories": 1,
+      "usd": 0.000944,
+      "seconds": 2.4054043739999997,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Yarrowdale Q4 2031 order count correction restatement"
+        },
+        "output": "[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,074 orders",
+      "route": "search_documents > search_documents",
+      "memories": 1,
+      "usd": 0.0017770000000000002,
+      "seconds": 3.872051044999921,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Yarrowdale Q4 2031 order count correction restatement"
+        },
+        "output": "[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Yarrowdale Q4 2031 order count 5074 subsequent corrected revised restated"
+        },
+        "output": "[Yarrowdale press release, March 2032]\nYarrowdale restated its Q4 2031 order count to 5074 orders after a contract review.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Which company had the higher net profit in Q4 2031, Ashcombe or Birkmere?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Birkmere",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 1,
+      "usd": 0.002418,
+      "seconds": 6.150543042999971,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Ashcombe | net profit | Q4 2031 | $39.8 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Birkmere",
+      "route": "search_documents > search_documents > query_records > query_records",
+      "memories": 1,
+      "usd": 0.00193,
+      "seconds": 4.25306579800008,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Ashcombe | net profit | Q4 2031 | $39.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Birkmere | net profit | Q4 2031 | $37.8 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Birkmere",
+      "route": "search_documents > search_documents > query_records",
+      "memories": 1,
+      "usd": 0.0024779999999999997,
+      "seconds": 4.826827003000062,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q4 2031 net profit correction restatement"
+        },
+        "output": "[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error.\n\n[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "net profit",
+         "period": "Q4 2031"
+        },
+        "output": "Ashcombe | net profit | Q4 2031 | $39.8 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Which company had the higher net profit in Q1 2031, Coldwater or Drayholm?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Drayholm",
+      "route": "search_documents > search_documents > query_records > query_records",
+      "memories": 1,
+      "usd": 0.00192,
+      "seconds": 3.712686885000039,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | net profit | Q1 2031 | $37.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Drayholm | net profit | Q1 2031 | $35.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Drayholm",
+      "route": "search_documents > search_documents > query_records > query_records",
+      "memories": 1,
+      "usd": 0.00191,
+      "seconds": 4.178350214000034,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 net profit correction restatement revised"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm Q1 2031 net profit correction restatement revised"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | net profit | Q1 2031 | $37.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Drayholm | net profit | Q1 2031 | $35.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Drayholm",
+      "route": "search_documents > search_documents > query_records > query_records",
+      "memories": 1,
+      "usd": 0.002,
+      "seconds": 3.879711080999982,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Drayholm Q1 2031 net profit correction restatement"
+        },
+        "output": "[Drayholm press release, February 2032]\nDrayholm restated its Q1 2031 net profit to $40.3 million after an accounting change.\n\n[Thornbury press release, February 2032]\nThornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | net profit | Q1 2031 | $37.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "net profit",
+         "period": "Q1 2031"
+        },
+        "output": "Drayholm | net profit | Q1 2031 | $35.4 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Ashcombe's order count in Q1 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "5,616 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.001386,
+      "seconds": 2.996401293999952,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q1 2031 order count correction restatement revised"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Ashcombe | order count | Q1 2031 | 5616 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,616 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.001579,
+      "seconds": 4.021901080000021,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Ashcombe | order count | Q1 2031 | 5616 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5,616 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.001424,
+      "seconds": 2.838893359999929,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ashcombe Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ashcombe",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Ashcombe | order count | Q1 2031 | 5616 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Birkmere's order count in Q2 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "8,208 orders",
+      "route": "search_documents > query_records > search_documents",
+      "memories": 1,
+      "usd": 0.0022199999999999998,
+      "seconds": 4.425389408999877,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q2 2031 order count correction restatement revised"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Birkmere | order count | Q2 2031 | 8208 orders"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere \"Q2 2031\" orders restated revised"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Birkmere press release, February 2032]\nBirkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "8,208 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.001361,
+      "seconds": 3.0422663079999666,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q2 2031 order count correction restatement revised"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Birkmere | order count | Q2 2031 | 8208 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "8,208 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.0016680000000000002,
+      "seconds": 3.837719581999977,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Birkmere Q2 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Birkmere",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Birkmere | order count | Q2 2031 | 8208 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Coldwater's order count in Q1 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "4,228 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.001663,
+      "seconds": 3.689714028000026,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | order count | Q1 2031 | 4228 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,228 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.00167,
+      "seconds": 5.59896516099991,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 order count restatement correction"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | order count | Q1 2031 | 4228 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,228 orders",
+      "route": "search_documents > query_records",
+      "memories": 1,
+      "usd": 0.001579,
+      "seconds": 3.549034641999924,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Coldwater Q1 2031 order count correction restatement"
+        },
+        "output": "[Vantreigh press release, March 2032]\nVantreigh restated its Q2 2031 order count to 8403 orders after an audit.\n\n[Wexcombe press release, March 2032]\nWexcombe restated its Q4 2031 order count to 4667 orders after an audit."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Coldwater",
+         "field": "order count",
+         "period": "Q1 2031"
+        },
+        "output": "Coldwater | order count | Q1 2031 | 4228 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "What was Drayholm's order count in Q2 2031?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "4,276 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 2.2843142589998706,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Drayholm | order count | Q2 2031 | 4276 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,276 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 4.0867106369998965,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Drayholm | order count | Q2 2031 | 4276 orders"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "4,276 orders",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000789,
+      "seconds": 2.1133285649999607,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Drayholm",
+         "field": "order count",
+         "period": "Q2 2031"
+        },
+        "output": "Drayholm | order count | Q2 2031 | 4276 orders"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Silverdene have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "36",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001019,
+      "seconds": 3.4680422010001166,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Silverdene | warehouse count | current | 36"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "36",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001166,
+      "seconds": 2.9746543890000794,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Silverdene | warehouse count | current | 36"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene current number of warehouses latest"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "36",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001226,
+      "seconds": 3.415889743999969,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Silverdene",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Silverdene | warehouse count | current | 36"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Silverdene current number of warehouses locations"
+        },
+        "output": "[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69.\n\n[Silverdene press release, January 2032]\nSilverdene restated its Q3 2031 net profit to $30.3 million after an audit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Thornbury have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "50",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001765,
+      "seconds": 4.678649363999966,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury current number of warehouses now latest warehouse count"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Thornbury | warehouse count | current | 50"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "50",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.00133,
+      "seconds": 3.3779232169999887,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Thornbury | warehouse count | current | 50"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Thornbury current number of warehouses facilities latest"
+        },
+        "output": "[Thornbury annual report 2030]\nAt the end of 2030, Thornbury had a warehouse count of 59.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "50",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0009480000000000001,
+      "seconds": 2.3767159159999665,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Thornbury",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Thornbury | warehouse count | current | 50"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Umberfield have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "68",
+      "route": "search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.00189,
+      "seconds": 4.490600871999959,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield current number of warehouses latest warehouse openings closures"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Umberfield | warehouse count | current | 68"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield warehouse count 2031 2032 warehouses opened closed latest"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Umberfield press release, February 2032]\nUmberfield restated its Q3 2031 net profit to $28.5 million after an audit."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001045,
+      "seconds": 2.640197071999978,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield current number of warehouses facilities warehouse network latest"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Umberfield | warehouse count | current | 68"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "68",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001618,
+      "seconds": 4.156715181999971,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Umberfield current number of warehouses latest warehouse count"
+        },
+        "output": "[Umberfield annual report 2030]\nAt the end of 2030, Umberfield had a warehouse count of 71.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Umberfield",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Umberfield | warehouse count | current | 68"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How many warehouses does Vantreigh have now?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "23",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001448,
+      "seconds": 3.4062687739999546,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh current number of warehouses latest"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "warehouse count",
+         "period": "current"
+        },
+        "output": "Vantreigh | warehouse count | current | 23"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "23",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001343,
+      "seconds": 3.474655875000053,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Vantreigh | warehouse count | current | 23"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh current number of warehouses"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "23",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001343,
+      "seconds": 3.5311862769999607,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Vantreigh current number of warehouses warehouse facilities latest"
+        },
+        "output": "[Vantreigh annual report 2030]\nAt the end of 2030, Vantreigh had a warehouse count of 13.\n\n[Silverdene annual report 2030]\nAt the end of 2030, Silverdene had a warehouse count of 69."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Vantreigh",
+         "field": "number of warehouses",
+         "period": "current"
+        },
+        "output": "Vantreigh | warehouse count | current | 23"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "How many weeks of parental leave can an employee take?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "18 weeks",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000743,
+      "seconds": 2.3985846560000255,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "parental leave number of weeks employee policy"
+        },
+        "output": "[Leave: parental]\nEmployees may take 18 weeks of parental leave.\n\n[Leave: study]\nEmployees may take 6 days of study leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "18 weeks",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000749,
+      "seconds": 2.3056715630000326,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "parental leave how many weeks employee can take"
+        },
+        "output": "[Leave: parental]\nEmployees may take 18 weeks of parental leave.\n\n[Leave: study]\nEmployees may take 6 days of study leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "18 weeks",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000749,
+      "seconds": 2.9151508639998838,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "parental leave number of weeks employees can take"
+        },
+        "output": "[Leave: parental]\nEmployees may take 18 weeks of parental leave.\n\n[Leave: study]\nEmployees may take 6 days of study leave."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "How many days of study leave can an employee take?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "6 days",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000737,
+      "seconds": 2.1746493159998863,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "study leave how many days employee entitlement"
+        },
+        "output": "[Leave: study]\nEmployees may take 6 days of study leave.\n\n[Leave: parental]\nEmployees may take 18 weeks of parental leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "6 days",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000737,
+      "seconds": 2.696549389000097,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "study leave how many days employee entitlement"
+        },
+        "output": "[Leave: study]\nEmployees may take 6 days of study leave.\n\n[Leave: parental]\nEmployees may take 18 weeks of parental leave."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "6 days",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000737,
+      "seconds": 2.388285177999933,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "study leave number of days employee entitlement"
+        },
+        "output": "[Leave: study]\nEmployees may take 6 days of study leave.\n\n[Leave: parental]\nEmployees may take 18 weeks of parental leave."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "usd": 0.21252100000000013
+}
