@@ -9,6 +9,7 @@
     uv run loop.py check v2 v3           test candidates against the live version
     uv run loop.py final v2 v3           last test, on questions that open only once
     uv run loop.py approve v2 --by NAME  make a version live
+    uv run loop.py pr v2                 or open a pull request: merging it makes the version live
     uv run loop.py monitor v2            has the world changed under this version?
     uv run loop.py rollback --by NAME --reason ".."
     uv run loop.py history               every version and every change of the live one
@@ -27,6 +28,7 @@ from pathlib import Path
 from gate import CHECK_CORRECTIONS, RULES, Embedder, judge, measure, summary
 from questions import COMPANIES, build, fingerprint
 from research_agent import PRICES, TOOLS, Budget, Model
+from release import open_pull_request
 from versions import Memory, Store, Version, failed_final
 
 EVIDENCE = Path("evidence")
@@ -265,10 +267,12 @@ def show_history(store: Store) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", choices=["practice", "propose", "check", "final", "approve", "monitor", "rollback", "history", "diff"])
+    p.add_argument("step", choices=["practice", "propose", "check", "final", "approve", "pr", "monitor", "rollback", "history", "diff"])
     p.add_argument("versions", nargs="*")
     p.add_argument("--by", default="", help="your name, for approve, rollback and propose --lesson")
     p.add_argument("--reason", default="", help="why you are rolling back")
+    p.add_argument("--dry-run", action="store_true", help="for pr: only print the pull request")
+    p.add_argument("--note", default="", help="for pr: text to add to the commit and the pull request")
     p.add_argument("--lesson", help="your own lesson, for propose")
     p.add_argument("--tools", action="store_true", help="for propose: rewrite tool descriptions instead of writing a lesson")
     p.add_argument("--workflow", action="store_true", help="for propose: add the lookup as a step in code")
@@ -281,7 +285,7 @@ def main() -> None:
     p.add_argument("--max-usd", type=float, default=3.0)
     a = p.parse_args()
 
-    needs = {"check": (1, 9), "final": (1, 9), "approve": (1, 1), "monitor": (1, 1), "diff": (2, 2)}.get(a.step, (0, 0))
+    needs = {"check": (1, 9), "final": (1, 9), "approve": (1, 1), "pr": (1, 1), "monitor": (1, 1), "diff": (2, 2)}.get(a.step, (0, 0))
     if not needs[0] <= len(a.versions) <= needs[1]:
         p.error(f"{a.step} takes {needs[0] or 'no'} version name(s)")
     store = Store()
@@ -300,6 +304,8 @@ def main() -> None:
     if a.step == "approve":
         store.approve(a.versions[0], a.by, session.evidence())
         return print(f"{a.versions[0]} is live. Undo with: uv run loop.py rollback --by NAME --reason \"...\"")
+    if a.step == "pr":
+        return print(open_pull_request(store, a.versions[0], session.base, session.evidence(), EVIDENCE, a.note, a.dry_run))
     if a.step == "propose" and a.lesson:
         session.propose_own(a.lesson, a.by or "unnamed")
         return None

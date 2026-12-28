@@ -19,9 +19,11 @@ uv run loop.py propose          turn the failures into candidate versions
 uv run loop.py check v2 v3      test the candidates against the live version
 uv run loop.py final v3         last test, on questions that open only once
 uv run loop.py approve v3 --by NAME
+uv run loop.py pr v3            or open a pull request, and merging it approves v3
 uv run loop.py monitor v3       has the world changed under this version?
 uv run loop.py rollback --by NAME --reason "..."
 uv run loop.py history          also: diff v1 v3
+uv run traces.py                write traces.html, a page of every recorded tool call
 ```
 
 The agent's records database keeps company results as first filed. Later
@@ -36,6 +38,14 @@ Two other kinds of change can be candidates too: `propose --tools` lets the impr
 rewrite the tool descriptions, and `propose --workflow` makes code do the extra lookup
 every time. `propose`, `check` and `final` compare with the live version unless you
 name another with `--against`.
+
+Every step runs only when you start it. The improver can write a new version file, and
+that is all it can do. It has no tool to test, approve, commit or merge.
+
+`pr` opens a pull request that changes the live version. It refuses a version that has
+not passed the check and the final test. The change is made on a separate branch, so
+your own files stay as they are. It needs the GitHub command line tool, signed in. Try
+it with `--dry-run` first. `approve` does the same without GitHub.
 
 ## What happened
 
@@ -146,7 +156,8 @@ the simulated change, the static agent was the only one that got anything right.
 | Set limits first | `RULES` in `gate.py` was committed before the first live run |
 | Check more than accuracy | Regressions, cost, time and a rollback drill all have to pass |
 | Keep case details out of lessons | A lesson that names a company or repeats a figure is refused |
-| A person approves | `approve` needs a name, and `versions/log.json` keeps it |
+| A person approves | `approve` needs a name, and `versions/log.json` keeps it. With `pr`, the person who merges approves. `release.py` |
+| Make every decision visible | `traces.py` shows each tool call, two versions side by side |
 | Keep testing after release | `monitor` compares the version with the one it came from |
 
 ## Limits
@@ -164,6 +175,16 @@ the simulated change, the static agent was the only one that got anything right.
 - The agent stops after five steps. v1 ran out of steps on one question twice and v8 once,
   and those count as wrong. The step limit is the same for every version, but it is not
   stored in the version file yet.
+- The gate asks for 10 points more right answers. Once the live version gets over 90%,
+  nothing can pass, not even a cheaper version that is just as good. A second kind of
+  gate, "no worse and cheaper", is missing.
+- The rules are checked when you run `approve` or `pr`. Nothing on GitHub checks them
+  again, so someone who edits `versions/log.json` by hand can get around them.
+- The traces hold tool calls, answers, cost and time per question. They leave out the full
+  prompt, token counts and time per call. Only test runs are recorded, since there is no
+  real traffic.
+- The improver reads tool output. In real work a document could carry text that tries to
+  steer its lesson. Here the tests and the person approving are the only protection.
 - `--seed` gives new companies' figures, not new kinds of question. A real project
   needs a steady supply of new questions.
 - `monitor` runs on a change we wrote ourselves. In real work you need fresh questions
