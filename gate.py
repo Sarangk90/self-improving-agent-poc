@@ -23,6 +23,19 @@ RULES = {
     "max_time": 1.5,  # median time per question, compared with the live version
 }
 
+# A good agent has no 10 points left to gain. A second goal lets it become cheaper instead.
+# The goal is chosen before the check, and a version keeps it, so it can't try both.
+CHEAPER = {
+    "max_loss": 0.02,  # right answers may fall by at most 2 points
+    "max_likely_loss": 0.06,  # and by less than 6 points in 95% of resamples; one lost try still fits
+    "confidence": 0.95,
+    "max_broken": 0,
+    "max_group_drop": 0.10,
+    "max_cost": 0.9,  # must cost at least 10% less, and cost less in 95% of resamples
+    "max_time": 1.1,
+}
+GOALS = {"better": RULES, "cheaper": CHEAPER}
+
 
 CHECK_CORRECTIONS = "after query_records, search_documents for corrections"
 
@@ -102,9 +115,9 @@ def summary(rows: list[dict]) -> dict:
     }
 
 
-def share_above_zero(old: list[dict], new: list[dict], draws: int = 4000) -> float:
-    """Resample the questions. In what share of the draws is the new version better?"""
-    gains = [mean(t["right"] for t in n["tries"]) - mean(t["right"] for t in o["tries"]) for o, n in zip(old, new)]
+def share_above(old: list[dict], new: list[dict], least: float = 0, of: str = "right", draws: int = 4000) -> float:
+    """Resample the questions. In what share of the draws does the new version gain more than `least`?"""
+    gains = [mean(t[of] for t in n["tries"]) - mean(t[of] for t in o["tries"]) - least for o, n in zip(old, new)]
     rng = random.Random(0)
     return mean(sum(rng.choices(gains, k=len(gains))) > 0 for _ in range(draws))
 
@@ -127,11 +140,22 @@ def judge(old_version: Version, new_version: Version, old: list[dict], new: list
     broken = [o["question"] for o, n in zip(old, new) if half(o) and not half(n)]
     drops = {g: a["groups"][g]["right"] / a["groups"][g]["tries"] - b["groups"][g]["right"] / b["groups"][g]["tries"] for g in a["groups"]}
     worst = max(drops, key=drops.get)
-    gain, sure = b["right"] - a["right"], share_above_zero(old, new)
+    gain, sure = b["right"] - a["right"], share_above(old, new)
     cost, seconds = b["usd_per_question"] / a["usd_per_question"], b["median_seconds"] / a["median_seconds"]
+    if "max_loss" in rules:
+        safe, saves = share_above(old, new, -rules["max_likely_loss"]), share_above(new, old, of="usd")
+        first = [
+            {"rule": "as many right answers", "passed": gain >= -rules["max_loss"], "found": f"{gain:+.1%}", "limit": f"{-rules['max_loss']:+.0%}"},
+            {"rule": "no hidden loss", "passed": safe >= rules["confidence"], "found": f"{safe:.0%}", "limit": f"{rules['confidence']:.0%}"},
+            {"rule": "saving is not luck", "passed": saves >= rules["confidence"], "found": f"{saves:.0%}", "limit": f"{rules['confidence']:.0%}"},
+        ]
+    else:
+        first = [
+            {"rule": "more right answers", "passed": gain >= rules["min_gain"], "found": f"{gain:+.0%}", "limit": f"{rules['min_gain']:+.0%}"},
+            {"rule": "gain is not luck", "passed": sure >= rules["confidence"], "found": f"{sure:.0%}", "limit": f"{rules['confidence']:.0%}"},
+        ]
     return [
-        {"rule": "more right answers", "passed": gain >= rules["min_gain"], "found": f"{gain:+.0%}", "limit": f"{rules['min_gain']:+.0%}"},
-        {"rule": "gain is not luck", "passed": sure >= rules["confidence"], "found": f"{sure:.0%}", "limit": f"{rules['confidence']:.0%}"},
+        *first,
         {"rule": "nothing broken", "passed": len(broken) <= rules["max_broken"], "found": f"{len(broken)} broken", "limit": f"{rules['max_broken']}", "questions": broken},
         {"rule": "no group got worse", "passed": drops[worst] <= rules["max_group_drop"], "found": f"{worst} {-drops[worst]:+.0%}", "limit": f"{-rules['max_group_drop']:+.0%}"},
         {"rule": "cost", "passed": cost <= rules["max_cost"], "found": f"{cost:.2f}x", "limit": f"{rules['max_cost']}x"},

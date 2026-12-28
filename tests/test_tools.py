@@ -9,6 +9,7 @@ import pytest
 
 import traces
 from release import open_pull_request
+from verify import verify
 from versions import Store
 
 ROOT = Path(__file__).parent.parent
@@ -77,3 +78,59 @@ def test_trace_page_has_every_run_and_right_answer():
         assert all(q["question"] in r["right"] for rows in r["runs"].values() for q in rows)
     html = traces.page({**data, "live": "</script>"})
     assert html.count("</script>") == 1 and json.loads(re.search(r"const D=(.*),\$=i=>", html)[1])["live"] == "</script>"
+
+
+def problems(since=None):
+    return " ".join(verify(Store(), Path("evidence"), since))
+
+
+def change(path, edit):
+    data = json.loads(Path(path).read_text())
+    edit(data)
+    Path(path).write_text(json.dumps(data, indent=1) + "\n")
+
+
+def commit(repo):
+    git("add", ".", cwd=repo)
+    git("commit", "-qm", "x", cwd=repo)
+
+
+def test_recorded_history_follows_the_rules():
+    assert verify(Store(ROOT / "versions"), ROOT / "evidence") == []
+
+
+def test_release_pull_request_passes_the_check(repo):
+    release("v7", "v1", [])
+    git("fetch", "-q", "origin", "release/v7", cwd=repo)
+    git("checkout", "-q", "FETCH_HEAD", cwd=repo)
+    assert Store().live() == "v7" and problems("main") == ""
+
+
+@pytest.mark.parametrize("name, why", [("v5", "failed a final"), ("v7", "not passed the check"), ("v8", "not passed the check")])
+def test_hand_written_approval_is_found(repo, name, why):
+    change("versions/log.json", lambda log: log.append({"action": "approve", "live": name, "by": "me", "reason": "", "at": "2027-01-01"}))
+    assert why in problems()
+
+
+def test_edited_results_are_found(repo):
+    def flip_verdict(e):
+        e["results"]["v5"]["passed"] = True
+
+    def flip_answer(e):
+        e["runs"]["v6"][0]["tries"][0]["right"] ^= True
+
+    change("evidence/05-final.json", flip_verdict)
+    assert "verdict on v5" in problems()
+    commit(repo)
+    assert "05-final.json was changed" in problems("HEAD~1")
+    change("evidence/09-final.json", flip_answer)
+    assert "scored wrongly" in problems()
+
+
+def test_live_version_cannot_change_together_with_code(repo):
+    release("v7", "v1", [])
+    git("fetch", "-q", "origin", "release/v7", cwd=repo)
+    git("checkout", "-q", "FETCH_HEAD", cwd=repo)
+    Path("gate.py").write_text("RULES = {}")
+    commit(repo)
+    assert "must come alone" in problems("main")

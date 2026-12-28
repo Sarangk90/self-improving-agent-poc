@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from versions import Store
+from versions import Store, passed_tests
 
 
 def run(*args: str, cwd: Path | None = None, stdin: str | None = None) -> str:
@@ -27,12 +27,14 @@ def describe(store: Store, name: str, base: str, old_live: str, evidence: list[d
     lines = [f"Makes **{name}** (`{record['hash']}`) the live version. The live version now is {old_live}.", "",
              f"Written by {record['author']}, starting from {record['parent']}. {record['reason']}", "",
              f"## Test results, compared with {base}", ""]
+    goal = passed_tests(evidence, "final", record["hash"], store.record(base)["hash"])[-1].get("goal", "better")
+    lines += ["The goal was to be as good as before and cheaper." if goal == "cheaper" else "The goal was to get more answers right.", ""]
     for stage in ("check", "final"):
-        e = [e for e in evidence if e["set"] == stage and e["baseline"]["version"] == base and e["results"].get(name, {}).get("passed")][-1]
+        e = passed_tests(evidence, stage, record["hash"], store.record(base)["hash"])[-1]
         old, new = e["baseline"]["summary"], e["results"][name]["summary"]
         live_now = {**e["results"], **e.get("references", {})}.get(old_live)
         also = f" {old_live}, live now, got {live_now['summary']['right']:.0%}." if live_now and old_live != base else ""
-        lines += [f"**{stage.capitalize()}:** {new['right']:.0%} right, up from {old['right']:.0%}.{also}", "",
+        lines += [f"**{stage.capitalize()}:** {new['right']:.0%} right. {base} got {old['right']:.0%}.{also}", "",
                   "| Rule | Found | Limit | |", "|---|---|---|---|",
                   *(f"| {r['rule']} | {r['found']} | {r['limit']} | {'passed' if r['passed'] else 'FAILED'} |" for r in e["results"][name]["rules"]), ""]
     if old_live != base:
