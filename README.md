@@ -32,6 +32,11 @@ improver writes a lesson from the failures, and the lesson is stored two ways:
 - as a **memory**, added only when a question looks similar to the kind the lesson
   is for
 
+Two other kinds of change can be candidates too: `propose --tools` lets the improver
+rewrite the tool descriptions, and `propose --workflow` makes code do the extra lookup
+every time. `propose`, `check` and `final` compare with the live version unless you
+name another with `--against`.
+
 ## What happened
 
 28 December 2026, agent on `gpt-6.1-terra`, improver on `gpt-6.3-astra`. Every
@@ -66,29 +71,78 @@ figure. The gate, the check questions and the improver's prompt stayed the same.
 | Final, cost compared with v1 | | 1.57x | 1.31x |
 | Final decision | | **rejected: over the 1.5x cost limit** | **passed** |
 
-The more accurate version lost on cost. Most of the extra cost is on the lookalikes,
-where the rule is always visible and the agent does more searching. The memory stayed
-out of those. But it was also not looked up for two of the six "order count" questions,
-which fell below the similarity threshold, and one of them needed it. We left the
-cost limit alone, because it was set before the first run.
+v5 went over the cost limit on this test. We left the limit alone, because it was set
+before the first run. Compared with v1, v5's extra cost was spread evenly over
+corrected figures, uncorrected figures and lookalikes. Compared with v6, most of the
+gap (83%) was on lookalikes, where v6 did not look the lesson up. But v6's lookup also
+missed two of the seven "order count" questions, and one of them needed the lesson.
 
-**Later, the world changed.** `monitor` asks questions from a time when the records
-team has started applying corrections itself. v1 gets 18/18, and v5 and v6 get 0/18.
-A lesson that passed every test became harmful without any change to the agent.
+A person approved v6, so it went live.
 
-Sarang approved v6 on 28 December 2026, so it is live. Nothing goes live by itself, and
-`rollback` returns to v1.
+**Round 3: a harder final test and two other kinds of change.** A review found that most
+final questions reused the practice wording with another metric. No question after
+practice asked for an originally filed figure, although the lesson covers that. So we
+wrote a second final set with new wording and new tasks: adding up quarters, yes or no
+questions, ranking three companies, and requests without a direct question. It was
+committed before the run. We also added v7, where the improver rewrote two tool
+descriptions, and v8, where code always looks for corrections.
+
+| Second final, 22 questions | v1 | v5 rule | v6 memory | v7 tool descriptions | v8 workflow |
+|---|---|---|---|---|---|
+| corrected figures | 0/24 | 24/24 | 21/24 | 24/24 | 24/24 |
+| figures never corrected | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 |
+| originally filed figures | 10/12 | 12/12 | 12/12 | 12/12 | 11/12 |
+| lookalikes | 9/9 | 9/9 | 9/9 | 9/9 | 9/9 |
+| unrelated | 9/9 | 9/9 | 9/9 | 9/9 | 9/9 |
+| all questions | 61% | 100% | 95% | 100% | 98% |
+| decision | | for comparison only | passed | **passed** | for comparison only |
+
+v5 had already failed a final test. v8 had failed the check on time, by 1.51x against
+a limit of 1.5x. Both were measured only to compare.
+
+**The simplest fix did as well as any.** Telling the agent what each tool really holds
+was enough. v6 is still live. Replacing it with v7 is a decision for a person.
+
+**Cost moved a lot from test to test.** No ranking of rule and memory on cost is safe
+from these tests alone:
+
+| Cost compared with v1 | v5 rule | v6 memory | v7 tool descriptions | v8 workflow |
+|---|---|---|---|---|
+| Check | 1.42x | 1.41x | | |
+| First final | **1.57x** | 1.31x | | |
+| Check, new figures | 1.37x | 1.23x | 1.33x | 1.45x |
+| Second final | 1.13x | 0.92x | 1.04x | 1.40x |
+
+**What if the world changes?** `monitor` asks questions from a simulated future in which
+the records team applies corrections itself. v1 gets 18/18. v5, v6, v7 and v8 all get
+0/18. A change that passed every test becomes harmful without anyone touching the
+agent. [docs/rollback-demo.txt](docs/rollback-demo.txt) shows the rollback, run in a
+copy of this repo.
+
+## Which kind of change?
+
+| What went wrong | Change | In this project |
+|---|---|---|
+| It happened once, or the agent already gets it right | None | On our first scenario the agent was right 3 times out of 3. `propose` refuses if fewer than two questions fail |
+| The agent doesn't know what a tool holds | Tool description | v7: 100% on the second final |
+| It needs the same guidance on most questions | Rule | v5: 98% and 100%, and it is paid for on every question |
+| It needs guidance only for some questions | Memory | v6: 94% and 95%. Each time, the lookup missed a question that needed it |
+| A step must never be skipped | Workflow, in code | v8: every corrected figure right, but the slowest |
+
+Keep the agent static when you can't check its answers, when the facts behind a lesson
+change faster than you can retest, or when the gain doesn't pay for the testing. After
+the simulated change, the static agent was the only one that got anything right.
 
 ## Practices, and where to find them
 
 | Practice | How it works here |
 |---|---|
-| Version everything that changes behaviour | One file holds the model, effort, instructions, tool descriptions, rules, memories and lookup threshold. `versions.py` |
+| Version everything that changes behaviour | One file holds the model, effort, instructions, tool descriptions, rules, memories, lookup threshold and workflow steps. `versions.py` |
 | Versions are never edited | A hash is stored with each version, and an edited file is refused |
 | Tie evidence to the exact version | Approval needs a passed check and final test with the same hash, measured against what is live now |
 | Keep the improver away from the tests | It sees practice questions only. `propose` in `loop.py` |
 | Split by kind of question | Practice, check and final use different companies and different kinds of figure. `questions.py` |
-| Open the final test once | A second try is refused. The check set also has a limit of six candidates |
+| Open the final test once | A second try is refused, and a version that fails a final test can never be approved, even on new questions. The check set has a limit of six candidates |
 | Set limits first | `RULES` in `gate.py` was committed before the first live run |
 | Check more than accuracy | Regressions, cost, time and a rollback drill all have to pass |
 | Keep case details out of lessons | A lesson that names a company or repeats a figure is refused |
@@ -101,11 +155,15 @@ Sarang approved v6 on 28 December 2026, so it is live. Nothing goes live by itse
   to provide that.
 - The scenario was picked because the agent fails it. It says nothing about how often
   agents fail.
-- The question sets are small. v5 missed the cost limit narrowly and had passed it on
-  the check questions (1.42x), so another run could go the other way.
-- We changed the practice questions after seeing round 1 fail on the check questions.
-  The improver never saw those questions, but we had. The final questions are the
-  cleaner evidence.
+- The question sets are small, and several decisions were narrow: v5 failed on cost by
+  0.07x and v8 on time by 0.01x. On another run either could pass.
+- We changed the practice questions after seeing round 1 fail, and wrote the second final
+  set after seeing the first. The improver never saw either, but we had.
+- v7's tool descriptions also say which source to prefer, so they carry part of the
+  lesson and not only facts about the tools.
+- The agent stops after five steps. v1 ran out of steps on one question twice and v8 once,
+  and those count as wrong. The step limit is the same for every version, but it is not
+  stored in the version file yet.
 - `--seed` gives new companies' figures, not new kinds of question. A real project
   needs a steady supply of new questions.
 - `monitor` runs on a change we wrote ourselves. In real work you need fresh questions
@@ -123,8 +181,7 @@ Sarang approved v6 on 28 December 2026, so it is live. Nothing goes live by itse
 - [Agentic Context Engineering](https://arxiv.org/html/2510.04618v3): add small
   separate lessons instead of rewriting the whole prompt.
 - [Writing tools for agents, Anthropic](https://anthropic.com/engineering/writing-tools-for-agents):
-  better tool descriptions are often the simplest fix for wrong tool choice. That
-  would probably work here too. We have not compared it.
+  better tool descriptions are often the simplest fix for wrong tool choice. v7 tests that.
 - [Self-Evolving Agents with Locally Verified Memory](https://arxiv.org/abs/2611.10382):
   test whether a memory really changes a decision before keeping it.
 
