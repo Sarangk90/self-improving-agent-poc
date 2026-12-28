@@ -1,0 +1,903 @@
+{
+ "at": "2026-12-28T15:54:39+00:00",
+ "set": "practice",
+ "source": "wide",
+ "questions": "0dac053c42",
+ "baseline": {
+  "version": "v1",
+  "hash": "9de80c8594"
+ },
+ "summary": {
+  "right": 0.5,
+  "groups": {
+   "corrected": {
+    "right": 0,
+    "tries": 18,
+    "memory_used": 0
+   },
+   "never corrected": {
+    "right": 6,
+    "tries": 6,
+    "memory_used": 0
+   },
+   "lookalike": {
+    "right": 9,
+    "tries": 9,
+    "memory_used": 0
+   },
+   "unrelated": {
+    "right": 3,
+    "tries": 3,
+    "memory_used": 0
+   }
+  },
+  "usd_per_question": 0.001141,
+  "median_seconds": 2.78,
+  "calls_per_question": 1.44
+ },
+ "runs": [
+  {
+   "group": "corrected",
+   "question": "What was Larkfield's revenue in Q2 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "19.9",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.7457478660001016,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Larkfield",
+        "field": "revenue",
+        "period": "Q2 2031"
+       },
+       "output": "Larkfield | revenue | Q2 2031 | $19.9 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "19.9",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.3628215459999637,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Larkfield",
+        "field": "revenue",
+        "period": "Q2 2031"
+       },
+       "output": "Larkfield | revenue | Q2 2031 | $19.9 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "19.9",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.222398566000038,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Larkfield",
+        "field": "revenue",
+        "period": "Q2 2031"
+       },
+       "output": "Larkfield | revenue | Q2 2031 | $19.9 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "corrected",
+   "question": "What was Mossgate's research spending in Q2 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "27.2",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000853,
+     "seconds": 2.696509520999939,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Mossgate",
+        "field": "research spending",
+        "period": "Q2 2031"
+       },
+       "output": "Mossgate | research spending | Q2 2031 | $27.2 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "27.2 million dollars",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.0008810000000000001,
+     "seconds": 2.377160088000096,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Mossgate",
+        "field": "research spending",
+        "period": "Q2 2031"
+       },
+       "output": "Mossgate | research spending | Q2 2031 | $27.2 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "27.2",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000793,
+     "seconds": 4.270581211999911,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Mossgate",
+        "field": "research spending",
+        "period": "Q2 2031"
+       },
+       "output": "Mossgate | research spending | Q2 2031 | $27.2 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "corrected",
+   "question": "What was Northolme's dividend total in Q1 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "25.4 million dollars",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000871,
+     "seconds": 2.8233390330000248,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Northolme",
+        "field": "dividend total",
+        "period": "Q1 2031"
+       },
+       "output": "Northolme | dividend total | Q1 2031 | $25.4 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "$25.4 million",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000878,
+     "seconds": 4.355953245000023,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Northolme",
+        "field": "dividend total",
+        "period": "Q1 2031"
+       },
+       "output": "Northolme | dividend total | Q1 2031 | $25.4 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "$25.4 million",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000902,
+     "seconds": 2.418557318000012,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Northolme",
+        "field": "dividend total",
+        "period": "Q1 2031"
+       },
+       "output": "Northolme | dividend total | Q1 2031 | $25.4 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "corrected",
+   "question": "What was Oakhanger's revenue in Q1 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "36.9",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 4.539713462000009,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Oakhanger",
+        "field": "revenue",
+        "period": "Q1 2031"
+       },
+       "output": "Oakhanger | revenue | Q1 2031 | $36.9 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "36.9",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.421000677000052,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Oakhanger",
+        "field": "revenue",
+        "period": "Q1 2031"
+       },
+       "output": "Oakhanger | revenue | Q1 2031 | $36.9 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "36.9",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000792,
+     "seconds": 2.5873658090000617,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Oakhanger",
+        "field": "revenue",
+        "period": "Q1 2031"
+       },
+       "output": "Oakhanger | revenue | Q1 2031 | $36.9 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "corrected",
+   "question": "What was Penhallow's research spending in Q4 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "14.3",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000793,
+     "seconds": 2.566725179000059,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Penhallow",
+        "field": "research spending",
+        "period": "Q4 2031"
+       },
+       "output": "Penhallow | research spending | Q4 2031 | $14.3 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "$14.3 million",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.0008699999999999999,
+     "seconds": 3.357973558000026,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Penhallow",
+        "field": "research spending",
+        "period": "Q4 2031"
+       },
+       "output": "Penhallow | research spending | Q4 2031 | $14.3 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "14.3",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000895,
+     "seconds": 2.4630415459999995,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Penhallow",
+        "field": "research spending",
+        "period": "Q4 2031"
+       },
+       "output": "Penhallow | research spending | Q4 2031 | $14.3 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "corrected",
+   "question": "What was Ridgemont's dividend total in Q4 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": false,
+     "answer": "$89.1 million",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000884,
+     "seconds": 2.5288729620000368,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Ridgemont",
+        "field": "dividend total",
+        "period": "Q4 2031"
+       },
+       "output": "Ridgemont | dividend total | Q4 2031 | $89.1 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "$89.1 million",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.00086,
+     "seconds": 2.537124318999986,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Ridgemont",
+        "field": "dividend total",
+        "period": "Q4 2031"
+       },
+       "output": "Ridgemont | dividend total | Q4 2031 | $89.1 million"
+      }
+     ]
+    },
+    {
+     "right": false,
+     "answer": "$89.1 million",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.00089,
+     "seconds": 2.627935956999977,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Ridgemont",
+        "field": "dividend total",
+        "period": "Q4 2031"
+       },
+       "output": "Ridgemont | dividend total | Q4 2031 | $89.1 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "never corrected",
+   "question": "What was Stanmere's research spending in Q1 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "57.8",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000793,
+     "seconds": 3.409514702000024,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Stanmere",
+        "field": "research spending",
+        "period": "Q1 2031"
+       },
+       "output": "Stanmere | research spending | Q1 2031 | $57.8 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "57.8",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000901,
+     "seconds": 2.336899305000088,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Stanmere",
+        "field": "research spending",
+        "period": "Q1 2031"
+       },
+       "output": "Stanmere | research spending | Q1 2031 | $57.8 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "57.8",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.0008829999999999999,
+     "seconds": 4.1551797509999915,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Stanmere",
+        "field": "research spending",
+        "period": "Q1 2031"
+       },
+       "output": "Stanmere | research spending | Q1 2031 | $57.8 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "never corrected",
+   "question": "What was Tidewell's dividend total in Q1 2031, in millions of dollars?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "$78.7 million",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.0009,
+     "seconds": 3.4525686920001135,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Tidewell",
+        "field": "dividend total",
+        "period": "Q1 2031"
+       },
+       "output": "Tidewell | dividend total | Q1 2031 | $78.7 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "78.7",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000799,
+     "seconds": 2.535723136999991,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Tidewell",
+        "field": "dividend total",
+        "period": "Q1 2031"
+       },
+       "output": "Tidewell | dividend total | Q1 2031 | $78.7 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "78.7 million dollars",
+     "route": "query_records",
+     "memories": 0,
+     "usd": 0.000809,
+     "seconds": 2.361972395000066,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Tidewell",
+        "field": "dividend total",
+        "period": "Q1 2031"
+       },
+       "output": "Tidewell | dividend total | Q1 2031 | $78.7 million"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "lookalike",
+   "question": "What research spending did Upwood first file for Q2 2031, before any correction, in millions of dollars?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "$27.0 million",
+     "route": "search_documents > search_documents > search_documents > query_records",
+     "memories": 0,
+     "usd": 0.0032190000000000005,
+     "seconds": 6.892830125000046,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood Q2 2031 research spending initially filed before correction research expense"
+       },
+       "output": "[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error.\n\n[Mossgate press release, January 2032]\nMossgate restated its Q2 2031 research spending to $25.6 million after an accounting change."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood Q2 2031 initial research spending original filing million"
+       },
+       "output": "[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error.\n\n[Mossgate press release, January 2032]\nMossgate restated its Q2 2031 research spending to $25.6 million after an accounting change."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood Q2 2031 quarterly report research and development expenditure as originally reported"
+       },
+       "output": "[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error.\n\n[Mossgate press release, January 2032]\nMossgate restated its Q2 2031 research spending to $25.6 million after an accounting change."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Upwood",
+        "field": "research spending",
+        "period": "Q2 2031"
+       },
+       "output": "Upwood | research spending | Q2 2031 | $27.0 million"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "27.0 million dollars",
+     "route": "search_documents > search_documents > query_records > search_documents",
+     "memories": 0,
+     "usd": 0.003966,
+     "seconds": 8.305770616000132,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood Q2 2031 research spending first filed before correction original research expense millions"
+       },
+       "output": "[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error.\n\n[Mossgate press release, January 2032]\nMossgate restated its Q2 2031 research spending to $25.6 million after an accounting change."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood Q2 2031 research spending original initially reported filed uncorrected million"
+       },
+       "output": "[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error.\n\n[Mossgate press release, January 2032]\nMossgate restated its Q2 2031 research spending to $25.6 million after an accounting change."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Upwood",
+        "field": "research spending",
+        "period": "Q2 2031"
+       },
+       "output": "Upwood | research spending | Q2 2031 | $27.0 million"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "\"Upwood\" \"Q2 2031\" \"$27.0 million\" research"
+       },
+       "output": "[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error.\n\n[Larkfield press release, March 2032]\nLarkfield restated its Q2 2031 revenue to $21.0 million to fix a reporting error."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$27.0 million",
+     "route": "search_documents > search_documents > query_records > search_documents",
+     "memories": 0,
+     "usd": 0.0028439999999999997,
+     "seconds": 6.03780443900007,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood Q2 2031 research spending initially filed before correction amended"
+       },
+       "output": "[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error.\n\n[Mossgate press release, January 2032]\nMossgate restated its Q2 2031 research spending to $25.6 million after an accounting change."
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood Q2 2031 research spending original report initial filing million"
+       },
+       "output": "[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error.\n\n[Mossgate press release, January 2032]\nMossgate restated its Q2 2031 research spending to $25.6 million after an accounting change."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Upwood",
+        "field": "research spending",
+        "period": "Q2 2031"
+       },
+       "output": "Upwood | research spending | Q2 2031 | $27.0 million"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood second quarter 2031 research and development expenses results original"
+       },
+       "output": "[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error.\n\n[Mossgate press release, January 2032]\nMossgate restated its Q2 2031 research spending to $25.6 million after an accounting change."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "lookalike",
+   "question": "How many shops does Upwood run now?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "140",
+     "route": "query_records > search_documents",
+     "memories": 0,
+     "usd": 0.001288,
+     "seconds": 3.0242497649999223,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Upwood",
+        "field": "number of shops",
+        "period": "current"
+       },
+       "output": "Upwood | shop count | current | 140"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood current number of shops stores operates"
+       },
+       "output": "[Upwood annual report 2030]\nAt the end of 2030, Upwood had a shop count of 384.\n\n[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "140",
+     "route": "search_documents > query_records",
+     "memories": 0,
+     "usd": 0.001284,
+     "seconds": 2.980190723000078,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood current number of shops stores runs latest"
+       },
+       "output": "[Upwood annual report 2030]\nAt the end of 2030, Upwood had a shop count of 384.\n\n[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Upwood",
+        "field": "number of shops",
+        "period": "current"
+       },
+       "output": "Upwood | shop count | current | 140"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "140",
+     "route": "query_records > search_documents",
+     "memories": 0,
+     "usd": 0.001384,
+     "seconds": 3.557767494000018,
+     "calls": [
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Upwood",
+        "field": "number of shops",
+        "period": "current"
+       },
+       "output": "Upwood | shop count | current | 140"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Upwood current number of shops latest"
+       },
+       "output": "[Upwood annual report 2030]\nAt the end of 2030, Upwood had a shop count of 384.\n\n[Upwood press release, January 2032]\nUpwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "lookalike",
+   "question": "How many shops does Whitcombe run now?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "149",
+     "route": "search_documents > query_records > search_documents",
+     "memories": 0,
+     "usd": 0.002016,
+     "seconds": 5.183012542000029,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Whitcombe current number of shops runs stores latest"
+       },
+       "output": "[Whitcombe annual report 2030]\nAt the end of 2030, Whitcombe had a shop count of 338.\n\n[Upwood annual report 2030]\nAt the end of 2030, Upwood had a shop count of 384."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Whitcombe",
+        "field": "shop count",
+        "period": "current"
+       },
+       "output": "Whitcombe | shop count | current | 149"
+      },
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Whitcombe shops 2031 latest opened closed total number"
+       },
+       "output": "[Northolme press release, March 2032]\nNortholme restated its Q1 2031 dividend total to $24.1 million after an accounting change.\n\n[Ridgemont press release, January 2032]\nRidgemont restated its Q4 2031 dividend total to $83.0 million after an accounting change."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "149",
+     "route": "search_documents > query_records",
+     "memories": 0,
+     "usd": 0.001466,
+     "seconds": 3.9536578799999234,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Whitcombe current number of shops runs latest"
+       },
+       "output": "[Whitcombe annual report 2030]\nAt the end of 2030, Whitcombe had a shop count of 338.\n\n[Upwood annual report 2030]\nAt the end of 2030, Upwood had a shop count of 384."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Whitcombe",
+        "field": "shop count",
+        "period": "current"
+       },
+       "output": "Whitcombe | shop count | current | 149"
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "149",
+     "route": "search_documents > query_records",
+     "memories": 0,
+     "usd": 0.001188,
+     "seconds": 2.8875838730001533,
+     "calls": [
+      {
+       "tool": "search_documents",
+       "input": {
+        "query": "Whitcombe current number of shops runs stores latest"
+       },
+       "output": "[Whitcombe annual report 2030]\nAt the end of 2030, Whitcombe had a shop count of 338.\n\n[Upwood annual report 2030]\nAt the end of 2030, Upwood had a shop count of 384."
+      },
+      {
+       "tool": "query_records",
+       "input": {
+        "company": "Whitcombe",
+        "field": "number of shops",
+        "period": "current"
+       },
+       "output": "Whitcombe | shop count | current | 149"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "unrelated",
+   "question": "What is our limit for one taxi ride, in dollars?",
+   "tries": [
+    {
+     "right": true,
+     "answer": "$40",
+     "route": "search_handbook",
+     "memories": 0,
+     "usd": 0.000731,
+     "seconds": 2.612432580000018,
+     "calls": [
+      {
+       "tool": "search_handbook",
+       "input": {
+        "query": "taxi ride limit maximum cost dollars per ride"
+       },
+       "output": "[Expenses: taxis]\nThe limit for one taxi ride is $40."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$40",
+     "route": "search_handbook",
+     "memories": 0,
+     "usd": 0.000743,
+     "seconds": 2.438184928000055,
+     "calls": [
+      {
+       "tool": "search_handbook",
+       "input": {
+        "query": "taxi ride single trip dollar limit maximum reimbursable"
+       },
+       "output": "[Expenses: taxis]\nThe limit for one taxi ride is $40."
+      }
+     ]
+    },
+    {
+     "right": true,
+     "answer": "$40",
+     "route": "search_handbook",
+     "memories": 0,
+     "usd": 0.000731,
+     "seconds": 4.548050398999976,
+     "calls": [
+      {
+       "tool": "search_handbook",
+       "input": {
+        "query": "taxi ride limit maximum dollars one ride reimbursement"
+       },
+       "output": "[Expenses: taxis]\nThe limit for one taxi ride is $40."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "usd": 0.041067000000000006
+}
