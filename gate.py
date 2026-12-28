@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from statistics import mean, median
 
 from grading import Check, is_right
-from research_agent import Model, Trace, World, answer
+from research_agent import Model, Trace, World, answer, run_tool
 from versions import Store, Version
 
 RULES = {
@@ -22,6 +22,20 @@ RULES = {
     "max_cost": 1.5,  # average cost per question, compared with the live version
     "max_time": 1.5,  # median time per question, compared with the live version
 }
+
+
+CHECK_CORRECTIONS = "after query_records, search_documents for corrections"
+
+
+def add_workflow(version: Version):
+    """Steps that code always takes, whatever the model decides."""
+    def run(name: str, args: dict, world: World) -> str:
+        output = run_tool(name, args, world)
+        if name == "query_records" and CHECK_CORRECTIONS in version.workflow and not output.startswith("No matching"):
+            found = run_tool("search_documents", {"query": f"{args['company']} {args['period']} {args['field']} restated"}, world)
+            output += f"\n\nThe records hold results as first filed. Documents that may correct this one:\n{found}"
+        return output
+    return run
 
 
 class Embedder:
@@ -46,7 +60,7 @@ def ask_version(model: Model, embedder: Embedder, version: Version, question: st
     if used:
         prompt = "Lessons from past work:\n" + "\n".join(f"- {m.lesson}" for m in used) + f"\n\nQuestion: {question}"
     rules = "\n".join([version.rules[0], *(f"- {r}" for r in version.rules[1:])])
-    return answer(model, Trace(question), version.instructions.format(rules=rules), prompt, world, version.tools), len(used)
+    return answer(model, Trace(question), version.instructions.format(rules=rules), prompt, world, version.tools, run=add_workflow(version)), len(used)
 
 
 def measure(client, budget, embedder: Embedder, versions: dict[str, Version], world: World, checks: list[Check], repeats: int) -> dict:
@@ -66,7 +80,7 @@ def measure(client, budget, embedder: Embedder, versions: dict[str, Version], wo
         done = list(pool.map(work, jobs))
     runs = {name: [{"group": c.group, "question": c.question, "tries": []} for c in checks] for name in versions}
     for (name, i), (trace, used) in zip(jobs, done):
-        runs[name][i]["tries"].append({"right": is_right(checks[i], trace), "answer": trace.answer, "route": trace.route,
+        runs[name][i]["tries"].append({"right": is_right(checks[i], trace), "answer": trace.answer, "status": trace.status, "route": trace.route,
                                        "memories": used, "usd": trace.usd, "seconds": trace.seconds, "calls": trace.calls})
     return runs
 

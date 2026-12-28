@@ -175,7 +175,7 @@ def ask(model: Model, question: str, lessons: list[str], max_steps: int = 5) -> 
 
 
 def answer(model: Model, trace: Trace, instructions: str, prompt: str, world: World | None = None,
-           descriptions: dict[str, str] | None = None, max_steps: int = 5) -> Trace:
+           descriptions: dict[str, str] | None = None, max_steps: int = 5, run=run_tool) -> Trace:
     """The tool loop: call the model, run the tools it asks for, repeat until it answers."""
     items = [{"role": "user", "content": prompt}]
     for _ in range(max_steps):
@@ -191,7 +191,7 @@ def answer(model: Model, trace: Trace, instructions: str, prompt: str, world: Wo
         items += reply.output  # includes the reasoning items, which must go back with the tool results
         for call in calls:
             args = json.loads(call.arguments)
-            output = run_tool(call.name, args, world)
+            output = run(call.name, args, world)
             trace.calls.append({"tool": call.name, "input": args, "output": output})
             items.append({"type": "function_call_output", "call_id": call.call_id, "output": output})
     return trace

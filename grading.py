@@ -22,4 +22,5 @@ def is_right(check: Check, trace: Trace) -> bool:
         numbers = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", answer)}
         numbers |= {n / 1e6 for n in numbers}
         return float(check.right) in numbers and not (check.wrong and float(check.wrong) in numbers)
-    return check.right.lower() in answer and not (check.wrong and check.wrong.lower() in answer)
+    says = lambda value: bool(value) and re.search(rf"\b{re.escape(value.lower())}\b", answer) is not None
+    return says(check.right) and not says(check.wrong)

@@ -4,17 +4,19 @@ The stand-in follows fixed rules, so nothing here says how a real model behaves.
 """
 import json
 import re
+from pathlib import Path
 from types import SimpleNamespace as NS
 
 import pytest
 
 import loop
 import questions
-from gate import judge
+from gate import CHECK_CORRECTIONS, add_workflow, judge
 from grading import is_right
-from research_agent import Trace, run_tool
+from research_agent import Trace
 from versions import Memory, Store, Version
 
+ROOT = Path(__file__).parent.parent
 GOOD = "GOOD: for past results search the documents for corrections"
 BROAD = "BROAD: always search the documents"
 WORLDS = {c.question: (w, c) for s in questions.COMPANIES for w, cs in [questions.build(s)] for c in cs}
@@ -26,27 +28,25 @@ class Scripted:
         self.embeddings, self.improver_saw = NS(create=self.embed), ""
 
     def embed(self, model, input):
-        past = lambda t: "past" in t or bool(re.search(r"in Q\d", t))
+        past = lambda t: "past" in t or bool(re.search(r"Q\d|quarters", t))
         return NS(data=[NS(embedding=[1.0, 0.0] if past(t) else [0.0, 1.0]) for t in input])
 
     def respond(self, **r):
         if "tools" not in r:
             self.improver_saw = r["input"]
-            return self.reply(r, json.dumps({"wrong_decision": "d", "likely_cause": "c", "lesson": self.lesson, "when": "past results"}))
-        prompt, text = r["input"][0]["content"], r["instructions"] + r["input"][0]["content"]
+            idea = {"wrong_decision": "d", "likely_cause": "c", "lesson": self.lesson, "when": "past results",
+                    "descriptions": [{"tool": "query_records", "description": "GOOD: figures as first filed"}]}
+            return self.reply(r, json.dumps(idea))
+        prompt = r["input"][0]["content"]
+        text = r["instructions"] + prompt + json.dumps(r["tools"])
         q = prompt.split("Question: ")[-1]
-        world, c = WORLDS[q]
-        names = [x for g in questions.COMPANIES.values() for x in g if x in q]
-        docs = [run_tool("search_documents", {"query": n}, world) for n in names]
-        lookalike = "first file" in q or " now?" in q
-        use_docs = "BROAD" in text or ("GOOD" in text and not lookalike)
-        if c.group in ("unrelated",):
-            answer = c.right
-        elif use_docs:
-            in_docs = " ".join(docs).replace(",", "")
-            answer = next((v for v in (c.wrong, c.right) if v and len(names) == 1 and v in in_docs), "" if "BROAD" in text else c.right)
+        _, c = WORLDS[q]
+        if "BROAD" in text:
+            answer = c.right if c.group in ("corrected", "unrelated") else c.wrong
+        elif "GOOD" in text:
+            answer = c.wrong if c.group == "corrected again" else c.right
         else:
-            answer = c.right if c.group in ("never corrected", "lookalike", "corrected again") else c.wrong
+            answer = c.wrong if c.group == "corrected" else c.right
         return self.reply(r, f"ANSWER: {answer or 'unknown'}")
 
     def reply(self, r, text):
@@ -96,13 +96,54 @@ def test_whole_loop(make):
         s.store.rollback("me", "too far")
 
 
+def test_a_failed_final_is_never_forgotten(make, monkeypatch):
+    s = make()
+    s.practice()
+    s.propose()
+    s.test("check", ["v2", "v3"])
+    monkeypatch.setitem(loop.RULES, "max_cost", 0.1)
+    s.test("final", ["v2"])
+    monkeypatch.setitem(loop.RULES, "max_cost", 1.5)
+    s.seed = 2
+    with pytest.raises(SystemExit, match="second try"):
+        s.test("final", ["v2"])
+    s.test("final", ["v3"], references=["v2"])
+    with pytest.raises(SystemExit, match="failed a final"):
+        s.store.approve("v2", "me", s.evidence())
+    s.store.approve("v3", "me", s.evidence())
+
+
+def test_other_kinds_of_change(make):
+    s = make()
+    s.practice()
+    assert s.propose_tools() == "v2" and s.propose_workflow("me") == "v3"
+    assert s.store.get("v2").tools["query_records"].startswith("GOOD") and s.store.get("v2").rules == s.store.get("v1").rules
+    assert s.test("check", ["v2", "v3"])["results"]["v2"]["passed"]
+    s.base = "v2"
+    assert s.propose_own("x", "me") == "v4" and s.store.record("v4")["parent"] == "v2"
+
+
+def test_workflow_step_shows_the_correction():
+    world, checks = questions.build("practice")
+    (company, field, period), filed = next(iter(world.records.items()))
+    args = {"company": company, "field": field, "period": period}
+    plain = add_workflow(Version())("query_records", args, world)
+    both = add_workflow(Version(workflow=(CHECK_CORRECTIONS,)))("query_records", args, world)
+    assert checks[0].right not in plain and checks[0].right in both and filed in both
+
+
+def test_versions_written_before_workflows_keep_their_hash():
+    store = Store(ROOT / "versions")
+    assert [store.record(n)["hash"] for n in ("v1", "v6")] == ["9de80c8594", "43d76cc3d0"]
+
+
 def test_improver_sees_practice_only(make):
     s = make()
     s.practice()
     s.propose()
     saw = s.client.improver_saw
     assert "Alderpoint" in saw
-    assert not any(c in saw for g in ("check", "final", "changed") for c in questions.COMPANIES[g])
+    assert not any(c in saw for g in ("check", "final", "final2", "changed") for c in questions.COMPANIES[g])
 
 
 def test_lesson_with_case_details_is_refused(make):
@@ -142,15 +183,25 @@ def test_edited_version_is_refused(tmp_path):
 
 def test_every_part_of_a_version_changes_its_hash():
     v = Version()
-    others = [Version(model="gpt-6-luna"), Version(effort="low"), Version(instructions="x"), Version(tools={}),
+    others = [Version(model="gpt-6-luna"), Version(effort="low"), Version(instructions="x"), Version(tools={}), Version(workflow=("x",)),
               v.add_rule("x"), v.add_memory(Memory("a", "b", 0.3)), v.add_memory(Memory("a", "b", 0.4))]
-    assert len({x.hash for x in [v, *others]}) == 8
+    assert len({x.hash for x in [v, *others]}) == 9
 
 
 def test_no_change_is_not_an_improvement():
     rows = [{"group": "g", "question": str(i), "tries": [{"right": i % 2 == 0, "usd": 1, "seconds": 1, "memories": 0, "calls": []}] * 3} for i in range(10)]
     failed = {r["rule"] for r in judge(Version(), Version(effort="low"), rows, rows) if not r["passed"]}
     assert failed == {"more right answers", "gain is not luck"}
+
+
+def test_no_correction_is_lost():
+    expected = {"practice": 6, "wide": 7, "check": 6, "final": 8, "final2": 12, "changed": 6}
+    for name, n in expected.items():
+        assert sum("restated" in t for t in questions.build(name)[0].documents.values()) == n
+    # The first four sets must stay exactly as they were when the recorded runs used them.
+    for path in sorted((ROOT / "evidence").glob("*.json")):
+        e = json.loads(path.read_text())
+        assert questions.fingerprint(questions.build(e.get("source", e["set"]), e.get("seed", 1))[1]) == e["questions"]
 
 
 def test_question_sets_do_not_overlap_and_answers_are_reachable():
@@ -163,5 +214,5 @@ def test_question_sets_do_not_overlap_and_answers_are_reachable():
         for c in checks:
             assert c.right != c.wrong
             assert is_right(c, Trace(c.question, reply=f"ANSWER: {c.right}", status="completed"))
-            if c.right[0].isdigit():
+            if c.right[0].isdigit() and "Add up" not in c.question:
                 assert c.right in everything and c.wrong in everything
