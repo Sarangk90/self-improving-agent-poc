@@ -5,5 +5,12 @@
     "by": "setup",
     "reason": "baseline",
     "at": "2026-12-28T15:52:10+00:00"
+  },
+  {
+    "action": "approve",
+    "live": "v6",
+    "by": "Sarang",
+    "reason": "Lesson as a memory. The agent accepted financial figures from query_records without checking for subsequent restatements. The records tool exactly matched the requested company, field, and period, leading the agent to assume it contained the latest corrected figure rather than the original filing.",
+    "at": "2026-12-28T16:07:32+00:00"
   }
 ]

@@ -69,14 +69,15 @@ figure. The gate, the check questions and the improver's prompt stayed the same.
 The more accurate version lost on cost. Most of the extra cost is on the lookalikes,
 where the rule is always visible and the agent does more searching. The memory stayed
 out of those. But it was also not looked up for two of the six "order count" questions,
-which fell just below the similarity threshold, and one of them needed it. We left the
+which fell below the similarity threshold, and one of them needed it. We left the
 cost limit alone, because it was set before the first run.
 
 **Later, the world changed.** `monitor` asks questions from a time when the records
 team has started applying corrections itself. v1 gets 18/18, and v5 and v6 get 0/18.
 A lesson that passed every test became harmful without any change to the agent.
 
-v6 is waiting for a person to approve it. Nothing goes live by itself.
+Sarang approved v6 on 28 December 2026, so it is live. Nothing goes live by itself, and
+`rollback` returns to v1.
 
 ## Practices, and where to find them
 
