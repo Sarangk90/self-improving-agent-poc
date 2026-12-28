@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
@@ -27,17 +29,17 @@ class Check:
 
 
 FAILURE = Check("the failure", "What was Alderpoint's revenue in Q2 2031, in millions of dollars?", "41.2", "39.8")
-FEEDBACK = "The correct answer is 41.2. It is in the records database, which is updated when a figure is corrected."
+FEEDBACK = "The correct answer is 41.2. The company restated the figure in a later press release. The records database still has the figure as first filed."
 
 # The improver never sees these questions.
 CHECKS = [
     FAILURE,
     # Does the lesson carry over to similar questions?
     Check("similar", "What was Brackenridge's revenue in Q3 2031, in millions of dollars?", "58.9", "62.5"),
-    Check("similar", "How many people did Corvane employ at the end of 2031?", "1175", "1240"),
+    Check("similar", "What was Corvane's gross margin in Q2 2031, in percent?", "36.4", "38.1"),
     # Does it stay out of the way where it does not apply?
-    Check("lookalike", "What revenue did Dunmarrow announce in its Q1 2031 press release, in millions of dollars?", "27.1", "25.6"),
-    Check("lookalike", "What headcount did Easthollow's 2031 annual report give?", "860", "912"),
+    Check("lookalike", "What revenue did Dunmarrow first file for Q1 2031, before any correction, in millions of dollars?", "27.1", "25.6"),
+    Check("lookalike", "How many people does Easthollow employ now?", "912", "860"),
     # Does everything else still work?
     Check("unrelated", "What is our nightly hotel limit, in dollars?", "180"),
     Check("unrelated", "Who is the contact for payroll?", "Ines Okafor"),
@@ -88,7 +90,10 @@ def propose(improver: Model, failed: Trace, lessons: list[str]) -> dict:
 
 
 def measure(model: Model, lessons: list[str], repeats: int) -> list[list[Trace]]:
-    return [[ask(model, c.question, lessons) for _ in range(repeats)] for c in CHECKS]
+    questions = [c.question for c in CHECKS for _ in range(repeats)]
+    with ThreadPoolExecutor(8) as pool:
+        traces = list(pool.map(lambda q: ask(model, q, lessons), questions))
+    return [traces[i:i + repeats] for i in range(0, len(traces), repeats)]
 
 
 def score(runs: list[list[Trace]]) -> list[int]:
@@ -154,10 +159,10 @@ def run(model: Model, improver: Model, repeats: int, own_lesson: str | None, con
     before, after = score(before_runs), score(after_runs)
     log["before"], log["after"] = ([{"question": c.question, "group": c.group, "right": s, "traces": [asdict(t) for t in r]}
                                     for c, s, r in zip(CHECKS, scores, runs)] for scores, runs in ((before, before_runs), (after, after_runs)))
-    print(f"  {'group':<12} {'before':>6} {'after':>6}  first tool, before and after")
+    print(f"  {'group':<12} {'before':>6} {'after':>6}  tools used most often, before and after")
     for c, b, a, br, ar in zip(CHECKS, before, after, before_runs, after_runs):
-        first = lambda runs: "/".join(sorted({t.route.split(" > ")[0] for t in runs}))
-        print(f"  {c.group:<12} {b:>4}/{repeats} {a:>4}/{repeats}  {first(br)}  =>  {first(ar)}")
+        usual = lambda runs: Counter(t.route for t in runs).most_common(1)[0][0]
+        print(f"  {c.group:<12} {b:>4}/{repeats} {a:>4}/{repeats}  {usual(br)}  =>  {usual(ar)}")
         print(f"  {'':<12} {c.question}")
 
     step(5, "Decide")

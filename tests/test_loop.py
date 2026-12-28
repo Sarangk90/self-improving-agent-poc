@@ -10,12 +10,12 @@ import pytest
 import learn
 from research_agent import DOCUMENTS, RECORDS, Budget, Model, Trace, run_tool, tool_schemas
 
-SCOPED = "SCOPED: for current figures use query_records"
-BROAD = "BROAD: always use query_records for company figures"
+SCOPED = "SCOPED: for past results use search_documents"
+BROAD = "BROAD: always use search_documents for company figures"
 
 
 class Scripted:
-    """Uses documents for company figures until a lesson says otherwise."""
+    """Uses the records database for company figures until a lesson says otherwise."""
 
     def __init__(self, lesson=SCOPED, served=None):
         self.responses, self.lesson, self.served, self.requests = self, lesson, served, []
@@ -36,12 +36,11 @@ class Scripted:
             return self.call("search_handbook", query="hotel limit")
         if "payroll" in q:
             return self.call("search_directory", query="payroll")
-        reported = "announce" in q or "report" in q
-        if "BROAD" in system or ("SCOPED" in system and not reported):
-            company = next(c for c, _, _ in RECORDS if c in q)
-            _, f, p = next(k for k in RECORDS if k[0] == company)
-            return self.call("query_records", company=company, field=f, period=p)
-        return self.call("search_documents", query=q)
+        lookalike = "first file" in q or "now" in q
+        if "BROAD" in system or ("SCOPED" in system and not lookalike):
+            return self.call("search_documents", query=q)
+        company, f, p = next(k for k in RECORDS if k[0] in q)
+        return self.call("query_records", company=company, field=f, period=p)
 
     def call(self, name, **args):
         return self.reply("", [NS(type="function_call", call_id="c1", name=name, arguments=json.dumps(args))])

@@ -1,0 +1,44 @@
+1. Ask a question whose answer we know
+--------------------------------------
+  What was Alderpoint's revenue in Q2 2031, in millions of dollars?
+  Correct answer: 41.2
+
+  call 1: query_records(company='Alderpoint', field='revenue', period='Q2 2031')
+          Alderpoint | revenue | Q2 2031 | $39.8 million
+  answer: 39.8 million dollars
+
+  Wrong in 3 of 3 tries.
+
+2. Ask the improver what went wrong
+-----------------------------------
+  Wrong decision: The agent relied on query_records alone without checking for later restatements.
+  Likely cause:   It assumed the database reflected the latest reported figure rather than the original filing.
+
+3. Add the lesson to the agent's rules
+--------------------------------------
+    Choose the tool whose description best fits the question.
+  + - For historical financial figures, use search_documents to check for subsequent corrections or restatements and prefer the latest applicable figure over query_records unless the question explicitly asks for the originally reported value.
+
+4. Test the agent with and without the lesson
+---------------------------------------------
+  group        before  after  tools used most often, before and after
+  the failure     0/3    3/3  query_records  =>  search_documents
+               What was Alderpoint's revenue in Q2 2031, in millions of dollars?
+  similar         0/3    3/3  query_records  =>  search_documents
+               What was Brackenridge's revenue in Q3 2031, in millions of dollars?
+  similar         0/3    3/3  query_records  =>  search_documents
+               What was Corvane's gross margin in Q2 2031, in percent?
+  lookalike       3/3    3/3  search_documents > search_documents > search_documents > query_records > query_records > search_documents  =>  query_records > search_documents
+               What revenue did Dunmarrow first file for Q1 2031, before any correction, in millions of dollars?
+  lookalike       3/3    3/3  search_documents > query_records > query_records  =>  search_documents > search_documents > search_documents > query_records
+               How many people does Easthollow employ now?
+  unrelated       3/3    3/3  search_handbook  =>  search_handbook
+               What is our nightly hotel limit, in dollars?
+  unrelated       3/3    3/3  search_directory  =>  search_directory > search_handbook
+               Who is the contact for payroll?
+
+5. Decide
+---------
+  The lesson fixed the failure, helped on similar questions and broke nothing we tested.
+  Save it? [y/N] 
+Spent $0.07. Every tool call is in runs/20261228-154210.json.

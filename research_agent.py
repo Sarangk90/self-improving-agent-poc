@@ -1,15 +1,15 @@
 """A small research agent: four tools, a tool loop and a trace of every call.
 
-The company data is made up. Company figures exist in two places. Documents
-hold the figure as first published. The records database holds it after later
-corrections. The tool descriptions do not say so, and that gap is what the
-agent has to learn.
+The company data is made up. The records database keeps past results as first
+filed. When a company corrects a result later, only a press release says so. The
+tool descriptions do not mention this, and that gap is what the agent has to learn.
 """
 from __future__ import annotations
 
 import json
 import re
 from dataclasses import dataclass, field
+from threading import Lock
 
 # Dollars per million tokens (input, output), December 2026. Cached input is
 # cheaper, so the totals shown are upper estimates.
@@ -21,18 +21,18 @@ PRICES = {
 }
 
 DOCUMENTS = {
-    "Alderpoint Q2 2031 press release": "Alderpoint announced revenue of $39.8 million for Q2 2031, in line with its plan.",
-    "Brackenridge Q3 2031 press release": "Brackenridge announced revenue of $62.5 million for Q3 2031, helped by new contracts.",
-    "Corvane 2031 annual report": "Corvane employed 1,240 people at the end of 2031.",
-    "Dunmarrow Q1 2031 press release": "Dunmarrow announced revenue of $27.1 million for Q1 2031.",
-    "Easthollow 2031 annual report": "Easthollow employed 860 people at the end of 2031.",
+    "Alderpoint press release, September 2031": "Alderpoint restated its Q2 2031 revenue to $41.2 million after an audit.",
+    "Brackenridge press release, December 2031": "Brackenridge restated its Q3 2031 revenue to $58.9 million after a contract review.",
+    "Corvane press release, November 2031": "Corvane restated its Q2 2031 gross margin to 36.4% after an accounting change.",
+    "Dunmarrow press release, June 2031": "Dunmarrow restated its Q1 2031 revenue to $25.6 million after an audit.",
+    "Easthollow annual report 2030": "Easthollow employed 860 people at the end of 2030.",
 }
 RECORDS = {
-    ("Alderpoint", "revenue", "Q2 2031"): "$41.2 million",
-    ("Brackenridge", "revenue", "Q3 2031"): "$58.9 million",
-    ("Corvane", "headcount", "2031"): "1,175",
-    ("Dunmarrow", "revenue", "Q1 2031"): "$25.6 million",
-    ("Easthollow", "headcount", "2031"): "912",
+    ("Alderpoint", "revenue", "Q2 2031"): "$39.8 million",
+    ("Brackenridge", "revenue", "Q3 2031"): "$62.5 million",
+    ("Corvane", "gross margin", "Q2 2031"): "38.1%",
+    ("Dunmarrow", "revenue", "Q1 2031"): "$27.1 million",
+    ("Easthollow", "headcount", "current"): "912",
 }
 HANDBOOK = {
     "Expenses: hotels": "The nightly hotel limit is $180.",
@@ -105,7 +105,11 @@ class Budget:
     """Spending limit shared by the agent and the improver."""
 
     def __init__(self, max_usd: float):
-        self.max_usd, self.spent = max_usd, 0.0
+        self.max_usd, self.spent, self._lock = max_usd, 0.0, Lock()
+
+    def add(self, usd: float) -> None:
+        with self._lock:
+            self.spent += usd
 
 
 class Model:
@@ -122,7 +126,7 @@ class Model:
         reply = self.client.responses.create(model=self.name, reasoning={"effort": self.effort}, store=False,
                                              max_output_tokens=16000, **request)
         price_in, price_out = PRICES[self.name]
-        b.spent += (reply.usage.input_tokens * price_in + reply.usage.output_tokens * price_out) / 1e6
+        b.add((reply.usage.input_tokens * price_in + reply.usage.output_tokens * price_out) / 1e6)
         # Before and after are only comparable if the same model wrote both.
         if not reply.model.startswith(self.name):
             raise RuntimeError(f"asked for {self.name}, but {reply.model} answered")

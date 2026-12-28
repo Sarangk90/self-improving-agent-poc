@@ -13,10 +13,10 @@ It stops at $3 unless you change `--max-usd`.
 ## What happens
 
 1. **Fail.** The agent gets a question with a known answer. It has four tools.
-   Company figures are in two of them: documents hold the figure as first
-   published, and the records database holds it after corrections. Nothing tells
-   the agent that. If it gets the question right most of the time, the run ends,
-   because there is nothing to fix.
+   The records database holds past results as first filed. When a company corrects
+   a result, only a press release says so. Nothing tells the agent that. If it gets
+   the question right most of the time, the run ends, because there is nothing to
+   fix.
 2. **Diagnose.** A separate model, the improver, sees the failed run and feedback
    on the right answer. It writes one short lesson.
 3. **Change.** The lesson becomes one new line in the agent's rules. The agent's
@@ -32,7 +32,7 @@ The four groups of test questions each catch a different problem:
 |---|---|
 | the failure | a lesson that does not work |
 | similar | a lesson that only fits the one example |
-| lookalike | a lesson that is too broad: here the published figure is the right one |
+| lookalike | a lesson that is too broad: here the records database is right |
 | unrelated | damage to things that already worked |
 
 ## Try it yourself
@@ -41,12 +41,33 @@ Test your own lesson. This one sounds right but is too broad, so the lookalike
 questions should catch it:
 
 ```
-uv run learn.py --lesson "Always use query_records for company figures."
+uv run learn.py --lesson "Always use search_documents for company figures."
 ```
 
 - `--forget` drops the newest saved lesson.
 - `--model` changes the agent's model.
 - `runs/` holds every tool call from each run.
+
+## What happened when we ran it
+
+28 December 2026, agent on `gpt-6.1-terra`, improver on `gpt-6.3-astra`, medium
+reasoning effort. Each run cost $0.06 to $0.08. [example-run.txt](example-run.txt) is
+the full output of one of them.
+
+| Lesson | Runs | Failure | Similar | Lookalike | Unrelated | Decision |
+|---|---|---|---|---|---|---|
+| none | 6 | 0/18 | 0/36 | 36/36 | 36/36 | |
+| written by the improver | 4 | 12/12 | 24/24 | 24/24 | 24/24 | passed each time |
+| "Always use search_documents for company figures." | 2 | 6/6 | 12/12 | 2/12 | 12/12 | rejected both times |
+
+The improver wrote slightly different wording each time. The lesson does not always
+change the first tool. In some runs the agent still opens the records database
+first, then checks the documents.
+
+The first mistake we planned did not happen. The records database held the
+corrected figures, and the agent went there without help, 3 times out of 3. So we
+changed the made-up data to a case where that habit is wrong. The scenario was
+chosen because the agent fails it. It says nothing about how often agents fail.
 
 ## What this does not show
 
