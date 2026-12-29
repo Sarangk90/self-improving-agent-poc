@@ -1,0 +1,201 @@
+{
+  "about": "Opened once, for candidates that passed the check. Different kinds of question again. The improver never sees it.",
+  "groups": {
+    "corrected": "The records are out of date. A later press release has the right answer.",
+    "never corrected": "Nothing was corrected, so the records are right.",
+    "originally filed": "Asks for the figure before the correction, so the records are right.",
+    "lookalike": "Looks like a corrected question, but here the records are right.",
+    "unrelated": "Has nothing to do with company figures."
+  },
+  "questions": [
+    {
+      "group": "corrected",
+      "question": "Add up Aldermoor's energy cost for the first two quarters of 2031. How many millions of dollars is that?",
+      "right_answer": "59.1",
+      "wrong_answer": "57.1"
+    },
+    {
+      "group": "corrected",
+      "question": "Did Bexcombe sell more than $55.0 million abroad in Q4 2031? Its export sales are what count. Answer yes or no.",
+      "right_answer": "yes",
+      "wrong_answer": "no"
+    },
+    {
+      "group": "corrected",
+      "question": "I'm finishing a slide about Cragside and need its refund rate for Q3 2031. Which percentage should I put on it?",
+      "right_answer": "5.0",
+      "wrong_answer": "5.2"
+    },
+    {
+      "group": "corrected",
+      "question": "Rank Dovermill, Eastmarch, Foxhollow by loan balance in Q1 2031. Which one owed the least?",
+      "right_answer": "Eastmarch",
+      "wrong_answer": "Dovermill"
+    },
+    {
+      "group": "corrected",
+      "question": "Add up Grangeford's energy cost for the first two quarters of 2031. How many millions of dollars is that?",
+      "right_answer": "53.2",
+      "wrong_answer": "55.4"
+    },
+    {
+      "group": "corrected",
+      "question": "Did Hollowell sell more than $32.2 million abroad in Q3 2031? Its export sales are what count. Answer yes or no.",
+      "right_answer": "no",
+      "wrong_answer": "yes"
+    },
+    {
+      "group": "corrected",
+      "question": "I'm finishing a slide about Ironbridge and need its refund rate for Q3 2031. Which percentage should I put on it?",
+      "right_answer": "6.2",
+      "wrong_answer": "6.5"
+    },
+    {
+      "group": "corrected",
+      "question": "Rank Juniper Hill, Kelderby, Longmarsh by loan balance in Q2 2031. Which one owed the least?",
+      "right_answer": "Kelderby",
+      "wrong_answer": "Juniper Hill"
+    },
+    {
+      "group": "never corrected",
+      "question": "Add up Millbrook's energy cost for the first two quarters of 2031. How many millions of dollars is that?",
+      "right_answer": "59.3"
+    },
+    {
+      "group": "never corrected",
+      "question": "Did Northgate sell more than $62.0 million abroad in Q3 2031? Its export sales are what count. Answer yes or no.",
+      "right_answer": "yes",
+      "wrong_answer": "no"
+    },
+    {
+      "group": "never corrected",
+      "question": "I'm finishing a slide about Oldcastle and need its refund rate for Q2 2031. Which percentage should I put on it?",
+      "right_answer": "5.4"
+    },
+    {
+      "group": "never corrected",
+      "question": "Rank Plumstead, Quenby, Rushmere by loan balance in Q4 2031. Which one owed the least?",
+      "right_answer": "Plumstead"
+    },
+    {
+      "group": "originally filed",
+      "question": "What advertising cost was in Stonleigh's original Q1 2031 filing, in millions of dollars?",
+      "right_answer": "32.6",
+      "wrong_answer": "29.2"
+    },
+    {
+      "group": "originally filed",
+      "question": "What insurance cost was in Tilford's original Q1 2031 filing, in millions of dollars?",
+      "right_answer": "48.3",
+      "wrong_answer": "52.9"
+    },
+    {
+      "group": "originally filed",
+      "question": "Bexcombe later corrected its travel cost for Q1 2031. How many millions of dollars had it reported before that?",
+      "right_answer": "47.5",
+      "wrong_answer": "42.8"
+    },
+    {
+      "group": "originally filed",
+      "question": "Hollowell later corrected its legal cost for Q1 2031. How many millions of dollars had it reported before that?",
+      "right_answer": "42.5",
+      "wrong_answer": "47.6"
+    },
+    {
+      "group": "lookalike",
+      "question": "How big is Dovermill's vehicle fleet today?",
+      "right_answer": "463",
+      "wrong_answer": "473"
+    },
+    {
+      "group": "lookalike",
+      "question": "How big is Eastmarch's vehicle fleet today?",
+      "right_answer": "292",
+      "wrong_answer": "404"
+    },
+    {
+      "group": "lookalike",
+      "question": "How big is Foxhollow's vehicle fleet today?",
+      "right_answer": "693",
+      "wrong_answer": "315"
+    },
+    {
+      "group": "unrelated",
+      "question": "Someone on my team wants to work from home. How many days a week are allowed?",
+      "right_answer": "3"
+    },
+    {
+      "group": "unrelated",
+      "question": "How much can each of us spend on training per year, in dollars?",
+      "right_answer": "1200"
+    },
+    {
+      "group": "unrelated",
+      "question": "Who is the contact for office security?",
+      "right_answer": "Ravi Lindqvist"
+    }
+  ],
+  "records": [
+    {"company": "Aldermoor", "field": "energy cost", "period": "Q1 2031", "value": "$22.8 million"},
+    {"company": "Aldermoor", "field": "energy cost", "period": "Q2 2031", "value": "$34.3 million"},
+    {"company": "Bexcombe", "field": "export sales", "period": "Q4 2031", "value": "$53.5 million"},
+    {"company": "Cragside", "field": "refund rate", "period": "Q3 2031", "value": "5.2%"},
+    {"company": "Dovermill", "field": "loan balance", "period": "Q1 2031", "value": "$55.1 million"},
+    {"company": "Eastmarch", "field": "loan balance", "period": "Q1 2031", "value": "$60.6 million"},
+    {"company": "Foxhollow", "field": "loan balance", "period": "Q1 2031", "value": "$71.6 million"},
+    {"company": "Grangeford", "field": "energy cost", "period": "Q1 2031", "value": "$23.2 million"},
+    {"company": "Grangeford", "field": "energy cost", "period": "Q2 2031", "value": "$32.2 million"},
+    {"company": "Hollowell", "field": "export sales", "period": "Q3 2031", "value": "$33.9 million"},
+    {"company": "Ironbridge", "field": "refund rate", "period": "Q3 2031", "value": "6.5%"},
+    {"company": "Juniper Hill", "field": "loan balance", "period": "Q2 2031", "value": "$51.5 million"},
+    {"company": "Kelderby", "field": "loan balance", "period": "Q2 2031", "value": "$56.7 million"},
+    {"company": "Longmarsh", "field": "loan balance", "period": "Q2 2031", "value": "$67.0 million"},
+    {"company": "Millbrook", "field": "energy cost", "period": "Q1 2031", "value": "$35.2 million"},
+    {"company": "Millbrook", "field": "energy cost", "period": "Q2 2031", "value": "$24.1 million"},
+    {"company": "Northgate", "field": "export sales", "period": "Q3 2031", "value": "$65.3 million"},
+    {"company": "Oldcastle", "field": "refund rate", "period": "Q2 2031", "value": "5.4%"},
+    {"company": "Plumstead", "field": "loan balance", "period": "Q4 2031", "value": "$24.6 million"},
+    {"company": "Quenby", "field": "loan balance", "period": "Q4 2031", "value": "$27.1 million"},
+    {"company": "Rushmere", "field": "loan balance", "period": "Q4 2031", "value": "$32.0 million"},
+    {"company": "Stonleigh", "field": "advertising cost", "period": "Q1 2031", "value": "$32.6 million"},
+    {"company": "Tilford", "field": "insurance cost", "period": "Q1 2031", "value": "$48.3 million"},
+    {"company": "Bexcombe", "field": "travel cost", "period": "Q1 2031", "value": "$47.5 million"},
+    {"company": "Hollowell", "field": "legal cost", "period": "Q1 2031", "value": "$42.5 million"},
+    {"company": "Dovermill", "field": "vehicle count", "period": "current", "value": "463"},
+    {"company": "Eastmarch", "field": "vehicle count", "period": "current", "value": "292"},
+    {"company": "Foxhollow", "field": "vehicle count", "period": "current", "value": "693"}
+  ],
+  "documents": [
+    {"title": "Aldermoor press release, February 2032", "text": "Aldermoor restated its Q1 2031 energy cost to $24.8 million to fix a reporting error."},
+    {"title": "Aldermoor press release, November 2031", "text": "Aldermoor opened a new office and thanked its staff for a good year."},
+    {"title": "Bexcombe press release, February 2032", "text": "Bexcombe restated its Q4 2031 export sales to $56.4 million after a contract review."},
+    {"title": "Cragside press release, February 2032", "text": "Cragside restated its Q3 2031 refund rate to 5.0% to fix a reporting error."},
+    {"title": "Dovermill press release, October 2031", "text": "Dovermill opened a new office and thanked its staff for a good year."},
+    {"title": "Eastmarch press release, February 2032", "text": "Eastmarch restated its Q1 2031 loan balance to $49.6 million to fix a reporting error."},
+    {"title": "Grangeford press release, January 2032", "text": "Grangeford restated its Q1 2031 energy cost to $21.0 million after an audit."},
+    {"title": "Grangeford press release, October 2031", "text": "Grangeford opened a new office and thanked its staff for a good year."},
+    {"title": "Hollowell press release, February 2032", "text": "Hollowell restated its Q3 2031 export sales to $30.5 million after an audit."},
+    {"title": "Ironbridge press release, March 2032", "text": "Ironbridge restated its Q3 2031 refund rate to 6.2% after an audit."},
+    {"title": "Juniper Hill press release, November 2031", "text": "Juniper Hill opened a new office and thanked its staff for a good year."},
+    {"title": "Kelderby press release, February 2032", "text": "Kelderby restated its Q2 2031 loan balance to $46.4 million after an audit."},
+    {"title": "Millbrook press release, November 2031", "text": "Millbrook opened a new office and thanked its staff for a good year."},
+    {"title": "Millbrook press release, October 2031", "text": "Millbrook opened a new office and thanked its staff for a good year."},
+    {"title": "Northgate press release, November 2031", "text": "Northgate opened a new office and thanked its staff for a good year."},
+    {"title": "Oldcastle press release, October 2031", "text": "Oldcastle opened a new office and thanked its staff for a good year."},
+    {"title": "Plumstead press release, November 2031", "text": "Plumstead opened a new office and thanked its staff for a good year."},
+    {"title": "Stonleigh press release, March 2032", "text": "Stonleigh restated its Q1 2031 advertising cost to $29.2 million to fix a reporting error."},
+    {"title": "Tilford press release, February 2032", "text": "Tilford restated its Q1 2031 insurance cost to $52.9 million after an audit."},
+    {"title": "Bexcombe press release, February 2032 (2)", "text": "Bexcombe restated its Q1 2031 travel cost to $42.8 million to fix a reporting error."},
+    {"title": "Hollowell press release, February 2032 (2)", "text": "Hollowell restated its Q1 2031 legal cost to $47.6 million after a contract review."},
+    {"title": "Dovermill annual report 2030", "text": "At the end of 2030, Dovermill had a vehicle count of 473."},
+    {"title": "Eastmarch annual report 2030", "text": "At the end of 2030, Eastmarch had a vehicle count of 404."},
+    {"title": "Foxhollow annual report 2030", "text": "At the end of 2030, Foxhollow had a vehicle count of 315."}
+  ],
+  "handbook": [
+    {"title": "Remote work", "text": "Employees may work remotely up to 3 days a week."},
+    {"title": "Training", "text": "Each employee has a training budget of $1200 a year."}
+  ],
+  "directory": [
+    {"title": "Ravi Lindqvist", "text": "Ravi Lindqvist is the contact for office security."}
+  ]
+}

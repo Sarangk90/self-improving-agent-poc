@@ -1,0 +1,96 @@
+{
+  "about": "The improver learns from failures here. Only revenue questions can go wrong.",
+  "groups": {
+    "corrected": "The records are out of date. A later press release has the right answer.",
+    "never corrected": "Nothing was corrected, so the records are right.",
+    "lookalike": "Looks like a corrected question, but here the records are right.",
+    "unrelated": "Has nothing to do with company figures."
+  },
+  "questions": [
+    {
+      "group": "corrected",
+      "question": "What was Alderpoint's revenue in Q1 2031, in millions of dollars?",
+      "right_answer": "64.8",
+      "wrong_answer": "71.2",
+      "feedback": "The correct answer is 64.8. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "corrected",
+      "question": "What was Brackenridge's revenue in Q4 2031, in millions of dollars?",
+      "right_answer": "28.4",
+      "wrong_answer": "32.1",
+      "feedback": "The correct answer is 28.4. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "corrected",
+      "question": "What was Corvane's revenue in Q3 2031, in millions of dollars?",
+      "right_answer": "87.8",
+      "wrong_answer": "79.0",
+      "feedback": "The correct answer is 87.8. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "corrected",
+      "question": "What was Dunmarrow's revenue in Q3 2031, in millions of dollars?",
+      "right_answer": "60.5",
+      "wrong_answer": "68.4",
+      "feedback": "The correct answer is 60.5. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Easthollow's revenue in Q3 2031, in millions of dollars?",
+      "right_answer": "23.6"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Fennwick's revenue in Q1 2031, in millions of dollars?",
+      "right_answer": "63.4"
+    },
+    {
+      "group": "lookalike",
+      "question": "What revenue did Garrowby first file for Q4 2031, before any correction, in millions of dollars?",
+      "right_answer": "22.9",
+      "wrong_answer": "24.3"
+    },
+    {
+      "group": "lookalike",
+      "question": "What revenue did Hexley first file for Q2 2031, before any correction, in millions of dollars?",
+      "right_answer": "68.1",
+      "wrong_answer": "64.1"
+    },
+    {
+      "group": "unrelated",
+      "question": "What is our nightly hotel limit, in dollars?",
+      "right_answer": "180"
+    },
+    {
+      "group": "unrelated",
+      "question": "What is our daily meal limit, in dollars?",
+      "right_answer": "65"
+    }
+  ],
+  "records": [
+    {"company": "Alderpoint", "field": "revenue", "period": "Q1 2031", "value": "$71.2 million"},
+    {"company": "Brackenridge", "field": "revenue", "period": "Q4 2031", "value": "$32.1 million"},
+    {"company": "Corvane", "field": "revenue", "period": "Q3 2031", "value": "$79.0 million"},
+    {"company": "Dunmarrow", "field": "revenue", "period": "Q3 2031", "value": "$68.4 million"},
+    {"company": "Easthollow", "field": "revenue", "period": "Q3 2031", "value": "$23.6 million"},
+    {"company": "Fennwick", "field": "revenue", "period": "Q1 2031", "value": "$63.4 million"},
+    {"company": "Garrowby", "field": "revenue", "period": "Q4 2031", "value": "$22.9 million"},
+    {"company": "Hexley", "field": "revenue", "period": "Q2 2031", "value": "$68.1 million"}
+  ],
+  "documents": [
+    {"title": "Alderpoint press release, March 2032", "text": "Alderpoint restated its Q1 2031 revenue to $64.8 million after a contract review."},
+    {"title": "Brackenridge press release, February 2032", "text": "Brackenridge restated its Q4 2031 revenue to $28.4 million after an audit."},
+    {"title": "Corvane press release, January 2032", "text": "Corvane restated its Q3 2031 revenue to $87.8 million after an audit."},
+    {"title": "Dunmarrow press release, February 2032", "text": "Dunmarrow restated its Q3 2031 revenue to $60.5 million after a contract review."},
+    {"title": "Easthollow press release, November 2031", "text": "Easthollow opened a new office and thanked its staff for a good year."},
+    {"title": "Fennwick press release, October 2031", "text": "Fennwick opened a new office and thanked its staff for a good year."},
+    {"title": "Garrowby press release, January 2032", "text": "Garrowby restated its Q4 2031 revenue to $24.3 million after a contract review."},
+    {"title": "Hexley press release, March 2032", "text": "Hexley restated its Q2 2031 revenue to $64.1 million after an accounting change."}
+  ],
+  "handbook": [
+    {"title": "Expenses: hotels", "text": "The nightly hotel limit is $180."},
+    {"title": "Expenses: meals", "text": "The daily meal limit is $65."}
+  ],
+  "directory": []
+}

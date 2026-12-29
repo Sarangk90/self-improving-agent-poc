@@ -5,11 +5,22 @@ requires-python = ">=3.11"
 dependencies = ["openai>=3.76,<4"]
 
 [dependency-groups]
-dev = ["pytest>=9"]
+dev = ["pytest>=9", "ruff>=0.15"]
 
 [tool.uv]
 package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "C4", "SIM", "UP", "N", "RET"]
+ignore = ["B905"]  # zip() is only used on lists that belong together
+
+[tool.ruff.lint.per-file-ignores]
+"agent/prompt.py" = ["E501"]  # prompts keep their own line breaks
+"improve/improver.py" = ["E501"]

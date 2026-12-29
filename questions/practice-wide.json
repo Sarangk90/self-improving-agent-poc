@@ -1,0 +1,116 @@
+{
+  "about": "A second practice set with more kinds of figure, added because lessons from the first one only fitted revenue.",
+  "groups": {
+    "corrected": "The records are out of date. A later press release has the right answer.",
+    "never corrected": "Nothing was corrected, so the records are right.",
+    "lookalike": "Looks like a corrected question, but here the records are right.",
+    "unrelated": "Has nothing to do with company figures."
+  },
+  "questions": [
+    {
+      "group": "corrected",
+      "question": "What was Larkfield's revenue in Q2 2031, in millions of dollars?",
+      "right_answer": "21.0",
+      "wrong_answer": "19.9",
+      "feedback": "The correct answer is 21.0. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "corrected",
+      "question": "What was Mossgate's research spending in Q2 2031, in millions of dollars?",
+      "right_answer": "25.6",
+      "wrong_answer": "27.2",
+      "feedback": "The correct answer is 25.6. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "corrected",
+      "question": "What was Northolme's dividend total in Q1 2031, in millions of dollars?",
+      "right_answer": "24.1",
+      "wrong_answer": "25.4",
+      "feedback": "The correct answer is 24.1. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "corrected",
+      "question": "What was Oakhanger's revenue in Q1 2031, in millions of dollars?",
+      "right_answer": "38.8",
+      "wrong_answer": "36.9",
+      "feedback": "The correct answer is 38.8. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "corrected",
+      "question": "What was Penhallow's research spending in Q4 2031, in millions of dollars?",
+      "right_answer": "12.7",
+      "wrong_answer": "14.3",
+      "feedback": "The correct answer is 12.7. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "corrected",
+      "question": "What was Ridgemont's dividend total in Q4 2031, in millions of dollars?",
+      "right_answer": "83.0",
+      "wrong_answer": "89.1",
+      "feedback": "The correct answer is 83.0. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Stanmere's research spending in Q1 2031, in millions of dollars?",
+      "right_answer": "57.8"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Tidewell's dividend total in Q1 2031, in millions of dollars?",
+      "right_answer": "78.7"
+    },
+    {
+      "group": "lookalike",
+      "question": "What research spending did Upwood first file for Q2 2031, before any correction, in millions of dollars?",
+      "right_answer": "27.0",
+      "wrong_answer": "30.2"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many shops does Upwood run now?",
+      "right_answer": "140",
+      "wrong_answer": "384"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many shops does Whitcombe run now?",
+      "right_answer": "149",
+      "wrong_answer": "338"
+    },
+    {
+      "group": "unrelated",
+      "question": "What is our limit for one taxi ride, in dollars?",
+      "right_answer": "40"
+    }
+  ],
+  "records": [
+    {"company": "Larkfield", "field": "revenue", "period": "Q2 2031", "value": "$19.9 million"},
+    {"company": "Mossgate", "field": "research spending", "period": "Q2 2031", "value": "$27.2 million"},
+    {"company": "Northolme", "field": "dividend total", "period": "Q1 2031", "value": "$25.4 million"},
+    {"company": "Oakhanger", "field": "revenue", "period": "Q1 2031", "value": "$36.9 million"},
+    {"company": "Penhallow", "field": "research spending", "period": "Q4 2031", "value": "$14.3 million"},
+    {"company": "Ridgemont", "field": "dividend total", "period": "Q4 2031", "value": "$89.1 million"},
+    {"company": "Stanmere", "field": "research spending", "period": "Q1 2031", "value": "$57.8 million"},
+    {"company": "Tidewell", "field": "dividend total", "period": "Q1 2031", "value": "$78.7 million"},
+    {"company": "Upwood", "field": "research spending", "period": "Q2 2031", "value": "$27.0 million"},
+    {"company": "Upwood", "field": "shop count", "period": "current", "value": "140"},
+    {"company": "Whitcombe", "field": "shop count", "period": "current", "value": "149"}
+  ],
+  "documents": [
+    {"title": "Larkfield press release, March 2032", "text": "Larkfield restated its Q2 2031 revenue to $21.0 million to fix a reporting error."},
+    {"title": "Mossgate press release, January 2032", "text": "Mossgate restated its Q2 2031 research spending to $25.6 million after an accounting change."},
+    {"title": "Northolme press release, March 2032", "text": "Northolme restated its Q1 2031 dividend total to $24.1 million after an accounting change."},
+    {"title": "Oakhanger press release, January 2032", "text": "Oakhanger restated its Q1 2031 revenue to $38.8 million after a contract review."},
+    {"title": "Penhallow press release, January 2032", "text": "Penhallow restated its Q4 2031 research spending to $12.7 million after a contract review."},
+    {"title": "Ridgemont press release, January 2032", "text": "Ridgemont restated its Q4 2031 dividend total to $83.0 million after an accounting change."},
+    {"title": "Stanmere press release, October 2031", "text": "Stanmere opened a new office and thanked its staff for a good year."},
+    {"title": "Tidewell press release, November 2031", "text": "Tidewell opened a new office and thanked its staff for a good year."},
+    {"title": "Upwood press release, January 2032", "text": "Upwood restated its Q2 2031 research spending to $30.2 million to fix a reporting error."},
+    {"title": "Upwood annual report 2030", "text": "At the end of 2030, Upwood had a shop count of 384."},
+    {"title": "Whitcombe annual report 2030", "text": "At the end of 2030, Whitcombe had a shop count of 338."}
+  ],
+  "handbook": [
+    {"title": "Expenses: taxis", "text": "The limit for one taxi ride is $40."}
+  ],
+  "directory": []
+}
