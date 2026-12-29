@@ -17,11 +17,11 @@ GOOD = "GOOD: for past results search the documents for corrections"
 BROAD = "BROAD: always search the documents"
 
 HELPED_BY_LESSON = ("the failure", "similar", "corrected")
-QUESTIONS = {
-    question.text: question
+ALL_QUESTIONS = [
+    question
     for path in QUESTIONS_FOLDER.glob("*.json")
     for question in load_question_set(path.stem).questions
-}
+]
 
 
 class FakeOpenAI:
@@ -38,7 +38,7 @@ class FakeOpenAI:
             return reply(request, json.dumps(self.improver_idea()))
         first_message = request["input"][0]["content"]
         seen = request["instructions"] + first_message + json.dumps(request["tools"])
-        question = QUESTIONS[first_message.split("Question: ")[-1]]
+        question = first_message.split("Question: ")[-1]
         tokens = self.tokens_with_lesson if "GOOD" in request["instructions"] else 1000
         return reply(request, f"ANSWER: {pick_answer(question, seen)}", tokens)
 
@@ -56,15 +56,22 @@ class FakeOpenAI:
         return SimpleNamespace(data=rows)
 
 
-def pick_answer(question, seen: str) -> str:
-    helped = question.group in HELPED_BY_LESSON
+def pick_answer(question: str, seen: str) -> str:
+    # The same question can be in several sets, with other figures. The fake can't tell which
+    # set it is in, so its right answer names the figure from each of them.
+    same_question = [q for q in ALL_QUESTIONS if q.text == question]
+    if knows_answer(same_question[0].group, seen):
+        return " or ".join(q.right_answer for q in same_question)
+    return "unknown"
+
+
+def knows_answer(group: str, seen: str) -> bool:
+    helped = group in HELPED_BY_LESSON
     if "BROAD" in seen:
-        right = helped or question.group == "unrelated"
-    elif "GOOD" in seen:
-        right = question.group != "corrected again"
-    else:
-        right = not helped
-    return question.right_answer if right else question.wrong_answer or "unknown"
+        return helped or group == "unrelated"
+    if "GOOD" in seen:
+        return group != "corrected again"
+    return not helped
 
 
 def is_past(text: str) -> bool:
