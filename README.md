@@ -19,9 +19,12 @@ uv run loop.py propose          turn the failures into candidate versions
 uv run loop.py check v2 v3      test the candidates against the live version
 uv run loop.py final v3         last test, on questions that open only once
 uv run loop.py approve v3 --by NAME
+uv run loop.py pr v3            or open a pull request, and merging it approves v3
 uv run loop.py monitor v3       has the world changed under this version?
 uv run loop.py rollback --by NAME --reason "..."
 uv run loop.py history          also: diff v1 v3
+uv run verify.py                replay every approval from the saved results
+uv run traces.py                write traces.html, a page of every recorded tool call
 ```
 
 The agent's records database keeps company results as first filed. Later
@@ -36,6 +39,14 @@ Two other kinds of change can be candidates too: `propose --tools` lets the impr
 rewrite the tool descriptions, and `propose --workflow` makes code do the extra lookup
 every time. `propose`, `check` and `final` compare with the live version unless you
 name another with `--against`.
+
+Every step runs only when you start it. The improver can write a new version file, and
+that is all it can do. It has no tool to test, approve, commit or merge.
+
+`pr` opens a pull request that changes the live version. It refuses a version that has
+not passed the check and the final test. The change is made on a separate branch, so
+your own files stay as they are. It needs the GitHub command line tool, signed in. Try
+it with `--dry-run` first. `approve` does the same without GitHub.
 
 ## What happened
 
@@ -119,6 +130,23 @@ the records team applies corrections itself. v1 gets 18/18. v5, v6, v7 and v8 al
 agent. [docs/rollback-demo.txt](docs/rollback-demo.txt) shows the rollback, run in a
 copy of this repo.
 
+**Round 4: a good agent that can still improve.** The first goal asks for 10 points more
+right answers, so nothing can pass once the live version is over 90%. We added a second
+goal, `--goal cheaper`: right answers may fall by at most 2 points, and the cost must
+fall by at least 10%. The limits were committed before the first run that used them. A
+version keeps the goal of its first test, so it can't try both.
+
+v9 is v7 with low reasoning effort instead of medium.
+
+| v9 compared with v7 | Right answers | Cost | Time | Decision |
+|---|---|---|---|---|
+| Check, new figures | 100%, v7 100% | 0.899x | 0.86x | passed |
+| Second final questions, new figures | 100%, v7 100% | 0.898x | 0.85x | passed |
+
+The cost limit is 0.9x, so v9 only just passed and might fail on another run. The final
+used new figures, but the same kinds of question as round 3. v9 was tested against v7,
+so it can go live only after v7 does.
+
 ## Which kind of change?
 
 | What went wrong | Change | In this project |
@@ -143,10 +171,12 @@ the simulated change, the static agent was the only one that got anything right.
 | Keep the improver away from the tests | It sees practice questions only. `propose` in `loop.py` |
 | Split by kind of question | Practice, check and final use different companies and different kinds of figure. `questions.py` |
 | Open the final test once | A second try is refused, and a version that fails a final test can never be approved, even on new questions. The check set has a limit of six candidates |
-| Set limits first | `RULES` in `gate.py` was committed before the first live run |
+| Set limits first | Both sets of limits in `gate.py` were committed before the first run that used them |
 | Check more than accuracy | Regressions, cost, time and a rollback drill all have to pass |
 | Keep case details out of lessons | A lesson that names a company or repeats a figure is refused |
-| A person approves | `approve` needs a name, and `versions/log.json` keeps it |
+| A person approves | `approve` needs a name, and `versions/log.json` keeps it. With `pr`, the person who merges approves. `release.py` |
+| Check the rules again before a merge | GitHub scores every saved answer again, applies the limits again and replays the log. A change of the live version must come alone, so it can't loosen the rules it needs. `verify.py` |
+| Make every decision visible | `traces.py` shows each tool call, two versions side by side |
 | Keep testing after release | `monitor` compares the version with the one it came from |
 
 ## Limits
@@ -164,6 +194,16 @@ the simulated change, the static agent was the only one that got anything right.
 - The agent stops after five steps. v1 ran out of steps on one question twice and v8 once,
   and those count as wrong. The step limit is the same for every version, but it is not
   stored in the version file yet.
+- The cheaper goal allows a small loss each time. Many such steps in a row could add up,
+  and nothing measures that yet.
+- GitHub runs `verify.py` on every pull request. It can only stop a merge if the check
+  `release-rules` is made required in the repository's settings. It can't tell whether
+  recorded answers really came from the model.
+- The traces hold tool calls, answers, cost and time per question. They leave out the full
+  prompt, token counts and time per call. Only test runs are recorded, since there is no
+  real traffic.
+- The improver reads tool output. In real work a document could carry text that tries to
+  steer its lesson. Here the tests and the person approving are the only protection.
 - `--seed` gives new companies' figures, not new kinds of question. A real project
   needs a steady supply of new questions.
 - `monitor` runs on a change we wrote ourselves. In real work you need fresh questions

@@ -116,9 +116,7 @@ class Store:
         if failed_final(evidence, record["hash"]):
             raise SystemExit(f"{name} has failed a final test, so it can't be approved. Make a new version instead.")
         for stage in ("check", "final"):
-            passed = [e for e in evidence if e["set"] == stage and e["baseline"]["hash"] == self.record(live)["hash"]
-                      and e["results"].get(name, {}).get("hash") == record["hash"] and e["results"][name]["passed"]]
-            if not passed:
+            if not passed_tests(evidence, stage, record["hash"], self.record(live)["hash"]):
                 raise SystemExit(f"{name} has not passed the {stage} test against {live}, which is live now.")
         self._append("approve", name, by, record["reason"])
 
@@ -141,6 +139,11 @@ class Store:
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(data, indent=2) + "\n")
         tmp.replace(path)
+
+
+def passed_tests(evidence: list[dict], stage: str, version_hash: str, base_hash: str) -> list[dict]:
+    return [e for e in evidence if e["set"] == stage and e["baseline"]["hash"] == base_hash
+            and any(r["hash"] == version_hash and r["passed"] for r in e["results"].values())]
 
 
 def failed_final(evidence: list[dict], version_hash: str) -> bool:
