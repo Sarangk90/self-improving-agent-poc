@@ -1,13 +1,14 @@
 import pytest
 from fake_openai import BROAD, GOOD
 
-from agent.version import Version
-from errors import NotAllowedError
-from improve.candidates import propose_own_rule
-from release import testing
-from release.gate import BETTER, CHEAPER, judge
-from release.monitoring import monitor
-from release.testing import run_test_stage
+from outer_loop.improver.candidates import propose_own_rule
+from outer_loop.release import testing
+from outer_loop.release.approval import approve, rollback
+from outer_loop.release.gate import BETTER, CHEAPER, judge
+from outer_loop.release.monitoring import monitor
+from outer_loop.release.testing import run_test_stage
+from research_agent.errors import NotAllowedError
+from research_agent.version import Version
 
 
 def failed_rules(result: dict, name: str) -> set[str]:
@@ -22,17 +23,17 @@ def test_from_candidate_to_live_and_back(make_workspace):
         run_test_stage(work, "final", ["v2"], "v1")
     assert run_test_stage(work, "check", ["v2"], "v1")["results"]["v2"]["passed"]
     with pytest.raises(NotAllowedError, match="not passed the final"):
-        work.store.approve("v2", "me", work.results.all())
+        approve(work.store, "v2", "me", work.traces.all())
     assert run_test_stage(work, "final", ["v2"], "v1")["results"]["v2"]["passed"]
     with pytest.raises(NotAllowedError, match="--by"):
-        work.store.approve("v2", " ", work.results.all())
+        approve(work.store, "v2", " ", work.traces.all())
 
-    work.store.approve("v2", "me", work.results.all())
+    approve(work.store, "v2", "me", work.traces.all())
     assert work.store.live() == "v2"
     assert monitor(work, "v2")["results"]["v2"]["stale"]
-    assert work.store.rollback("me", "stale") == "v1" == work.store.live()
+    assert rollback(work.store, "me", "stale") == "v1" == work.store.live()
     with pytest.raises(NotAllowedError, match="nothing to roll back"):
-        work.store.rollback("me", "too far")
+        rollback(work.store, "me", "too far")
 
 
 def test_a_broad_lesson_is_rejected(make_workspace):
@@ -58,7 +59,7 @@ def test_a_failed_final_counts_for_good(make_workspace, monkeypatch):
     with pytest.raises(NotAllowedError, match="second try"):
         run_test_stage(work, "final", ["v2"], "v1")
     with pytest.raises(NotAllowedError, match="failed a final"):
-        work.store.approve("v2", "me", work.results.all())
+        approve(work.store, "v2", "me", work.traces.all())
 
 
 def test_a_version_keeps_its_goal(make_workspace):
@@ -69,14 +70,14 @@ def test_a_version_keeps_its_goal(make_workspace):
         run_test_stage(work, "check", ["v2"], "v1", goal="cheaper")
 
 
-def test_question_sets_wear_out(make_workspace, monkeypatch):
+def test_datasets_wear_out(make_workspace, monkeypatch):
     monkeypatch.setattr(testing, "MAX_CANDIDATES_PER_CHECK_SET", 1)
     work = make_workspace()
     for lesson in (GOOD, GOOD + " twice"):
         propose_own_rule(work, "v1", lesson, "me")
     for number, name in enumerate(["v2", "v3"], 1):
-        assert run_test_stage(work, "check", [name], "v1")["question_set"] == f"check-{number}"
-        assert run_test_stage(work, "final", [name], "v1")["question_set"] == f"final-{number}"
+        assert run_test_stage(work, "check", [name], "v1")["dataset"] == f"check-{number}"
+        assert run_test_stage(work, "final", [name], "v1")["dataset"] == f"final-{number}"
 
 
 def test_an_edited_version_is_refused(make_workspace):

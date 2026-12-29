@@ -1,7 +1,7 @@
 """The improvement loop, one command per step.
 
 Add --play to any command to start again from version 1 in your own playground/ folder.
-Without it, a command works on the recorded history in versions/ and evidence/.
+Without it, a command works on the recorded versions and traces.
 
     uv run loop.py --play ask         see the prompt, the tools and one answer
     uv run loop.py --play practice    find out what the agent gets wrong
@@ -19,20 +19,21 @@ import argparse
 import sys
 from pathlib import Path
 
-from agent.agent import Agent
-from errors import NotAllowedError
-from evals.grading import is_right
-from evals.question_set import load_question_set
-from evals.run_eval import summarize
-from improve import candidates
-from release.gate import GOALS
-from release.monitoring import monitor
-from release.pull_request import open_release, preview_release
-from release.testing import run_test_stage
-from release.verify import find_problems
-from viewer import terminal
-from viewer.web_page import write_page
-from workspace import Workspace
+from outer_loop.evals.dataset import load_dataset
+from outer_loop.evals.grading import is_right
+from outer_loop.evals.runner import summarize
+from outer_loop.improver import candidates
+from outer_loop.release import approval
+from outer_loop.release.gate import GOALS
+from outer_loop.release.monitoring import monitor
+from outer_loop.release.pull_request import open_release, preview_release
+from outer_loop.release.testing import run_test_stage
+from outer_loop.release.verify import find_problems
+from outer_loop.viewer import terminal
+from outer_loop.viewer.web_page import write_page
+from outer_loop.workspace import Workspace
+from research_agent.agent import Agent
+from research_agent.errors import NotAllowedError
 
 PLAYGROUND = Path("playground")
 
@@ -41,13 +42,13 @@ PLAYGROUND = Path("playground")
 
 def ask(work: Workspace, args) -> None:
     """ask one question, and show the prompt, the tools and every call"""
-    question_set = load_question_set(args.questions)
-    question = question_set.questions[args.number - 1]
+    dataset = load_dataset(args.dataset)
+    question = dataset.questions[args.number - 1]
     name = args.version or work.store.live()
     version = work.store.get(name)
-    agent = Agent(version, question_set.data, work.client, work.budget, work.memory)
+    agent = Agent(version, dataset.data, work.client, work.budget, work.memory)
 
-    print(f"Version {name}, question {args.number} of questions/{question_set.name}.json")
+    print(f"Version {name}, question {args.number} of {dataset.name}.json")
     terminal.show_version(version)
     terminal.heading("Question")
     print(question.text)
@@ -60,20 +61,20 @@ def ask(work: Workspace, args) -> None:
 def practice(work: Workspace, args) -> None:
     """ask every practice question, and save what happened"""
     name = args.against or work.store.live()
-    question_set = load_question_set(args.questions)
-    runs = work.run_eval([name], question_set)
-    path = work.results.save(
+    dataset = load_dataset(args.dataset)
+    runs = work.run_eval([name], dataset)
+    path = work.traces.save(
         {
             "set": "practice",
-            "question_set": question_set.name,
-            "questions": question_set.fingerprint,
+            "dataset": dataset.name,
+            "questions": dataset.fingerprint,
             "baseline": {"version": name, "hash": work.store.entry(name).hash},
             "summary": summarize(runs[name]),
             "runs": runs,
             "usd": work.budget.spent_usd,
         }
     )
-    terminal.heading(f"{name} on questions/{question_set.name}.json")
+    terminal.heading(f"{name} on {dataset.name}.json")
     terminal.show_scores(runs[name])
     print(f"\nEvery tool call is in {path}")
 
@@ -110,12 +111,12 @@ def run_test(work: Workspace, stage: str, args) -> None:
     baseline = args.against or work.store.live()
     result = run_test_stage(work, stage, args.versions, baseline, args.goal, tuple(args.reference))
     terminal.show_test(result)
-    print(f"\nEvery tool call is in {work.results.paths()[-1]}")
+    print(f"\nEvery tool call is in {work.traces.paths()[-1]}")
 
 
 def approve(work: Workspace, args) -> None:
     """make a tested version live"""
-    work.store.approve(args.version, args.by, work.results.all())
+    approval.approve(work.store, args.version, args.by, work.traces.all())
     print(f"{args.version} is live. To undo it, use rollback.")
 
 
@@ -123,9 +124,9 @@ def pr(work: Workspace, args) -> None:
     """open a pull request that makes a tested version live when it is merged"""
     baseline = args.against or work.store.live()
     if args.dry_run:
-        print(preview_release(work.store, work.results, args.version, baseline))
+        print(preview_release(work.store, work.traces, args.version, baseline))
     else:
-        print(open_release(work.store, work.results, args.version, baseline, args.note))
+        print(open_release(work.store, work.traces, args.version, baseline, args.note))
 
 
 # After the release
@@ -147,7 +148,7 @@ def watch(work: Workspace, args) -> None:
 
 def rollback(work: Workspace, args) -> None:
     """go back to the version that was live before"""
-    print(f"{work.store.rollback(args.by, args.reason)} is live again.")
+    print(f"{approval.rollback(work.store, args.by, args.reason)} is live again.")
 
 
 # Looking around
@@ -165,12 +166,12 @@ def diff(work: Workspace, args) -> None:
 
 def traces(work: Workspace, args) -> None:
     """write a web page with every saved tool call"""
-    print(f"Open {write_page(work.store, work.results)} in a browser.")
+    print(f"Open {write_page(work.store, work.traces)} in a browser.")
 
 
 def verify(work: Workspace, args) -> None:
     """check that every live version got there by the rules"""
-    problems = find_problems(work.store, work.results, args.since)
+    problems = find_problems(work.store, work.traces, args.since)
     if problems:
         raise NotAllowedError("\n".join(problems))
     print(f"All good. {work.store.live()} is live, and every step to it follows the rules.")
@@ -195,12 +196,12 @@ def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
         )
 
     p = command(ask)
-    p.add_argument("--questions", default="practice", help="a file in questions/")
+    p.add_argument("--dataset", default="practice", help="a file in outer_loop/evals/datasets/")
     p.add_argument("--number", type=int, default=1, help="which question in the file")
     p.add_argument("--version", help="which version answers (default: the live one)")
 
     p = command(practice)
-    p.add_argument("--questions", default="practice", choices=["practice", "practice-wide"])
+    p.add_argument("--dataset", default="practice", choices=["practice", "practice-wide"])
     add_against(p)
 
     p = command(propose)
@@ -248,7 +249,10 @@ def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
 
 def main() -> None:
     args = read_arguments()
-    work = Workspace(PLAYGROUND if args.play else ".", args.max_usd)
+    if args.play:
+        work = Workspace.playground(PLAYGROUND, args.max_usd)
+    else:
+        work = Workspace.recorded(args.max_usd)
     args.run(work, args)
     if work.budget.spent_usd:
         print(f"Spent ${work.budget.spent_usd:.3f}.")

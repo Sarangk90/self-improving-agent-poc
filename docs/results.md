@@ -1,10 +1,10 @@
 # What happened in the recorded runs
 
-The versions and results behind this are in `versions/` and `evidence/`. For how the code
-works, start with the [README](../README.md).
+The versions and traces behind this are in `research_agent/versions/` and
+`outer_loop/evals/traces/`. For how the code works, start with the [README](../README.md).
 
 28 December 2026, agent on `gpt-6.1-terra`, improver on `gpt-6.3-astra`. Every
-question was tried three times. All traces and scores are in [evidence/](../evidence).
+question was tried three times.
 
 **Round 1: everything was rejected.** All the practice failures were about revenue,
 so the improver wrote a lesson about "company revenue questions". The check
@@ -119,16 +119,16 @@ the simulated change, the static agent was the only one that got anything right.
 
 | Practice | How it works here |
 |---|---|
-| Version everything that changes behaviour | One file holds the model, effort, instructions, tool descriptions, rules, memories, lookup threshold and workflow steps. `agent/version.py` |
+| Version everything that changes behaviour | One file holds the model, effort, instructions, tool descriptions, rules, memories, lookup threshold and workflow steps. `research_agent/version.py` |
 | Versions are never edited | A hash is stored with each version, and an edited file is refused |
 | Tie evidence to the exact version | Approval needs a passed check and final test with the same hash, measured against what is live now |
-| Keep the improver away from the tests | It sees practice questions only. `improve/improver.py` |
-| Split by kind of question | Practice, check and final use different companies and different kinds of figure. `questions/` |
+| Keep the improver away from the tests | It sees practice questions only. `outer_loop/improver/agent.py` |
+| Split by kind of question | Practice, check and final use different companies and different kinds of figure. `outer_loop/evals/datasets/` |
 | Open the final test once | A second try is refused, and a version that fails a final test can never be approved, even on new questions. The check set has a limit of six candidates |
-| Set limits first | Both sets of limits in `release/gate.py` were committed before the first run that used them |
+| Set limits first | Both sets of limits in `outer_loop/release/gate.py` were committed before the first run that used them |
 | Check more than accuracy | Regressions, cost, time and a rollback drill all have to pass |
 | Keep case details out of lessons | A lesson that names a company or repeats a figure is refused |
-| A person approves | `approve` needs a name, and `versions/log.json` keeps it. With `pr`, the person who merges approves. `release/pull_request.py` |
+| A person approves | `approve` needs a name, and `research_agent/versions/log.json` keeps it. With `pr`, the person who merges approves. `outer_loop/release/pull_request.py` |
 | Check the rules again before a merge | GitHub scores every saved answer again, applies the limits again and replays the log. A change of the live version must come alone, so it can't loosen the rules it needs. `loop.py verify` |
 | Make every decision visible | `loop.py traces` shows each tool call, two versions side by side |
 | Keep testing after release | `monitor` compares the version with the one it came from |
@@ -158,7 +158,7 @@ the simulated change, the static agent was the only one that got anything right.
   real traffic.
 - The improver reads tool output. In real work a document could carry text that tries to
   steer its lesson. Here the tests and the person approving are the only protection.
-- The spare sets in `questions/` have new figures, not new kinds of question. A real project
+- The spare sets in `outer_loop/evals/datasets/` have new figures, not new kinds of question. A real project
   needs a steady supply of new questions.
 - `monitor` runs on a change we wrote ourselves. In real work you need fresh questions
   with known answers to notice one.

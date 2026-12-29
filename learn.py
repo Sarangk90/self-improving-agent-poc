@@ -12,14 +12,15 @@ import argparse
 import sys
 from dataclasses import replace
 
-from agent.memory import MemorySearch
-from agent.model import Budget, Model, connect
-from agent.version import Version
-from errors import NotAllowedError
-from evals.question_set import load_question_set
-from evals.run_eval import mostly_wrong, run_eval
-from improve.improver import IMPROVER_EFFORT, IMPROVER_MODEL, feedback_on, write_lesson
-from viewer.terminal import heading, show_calls, show_scores, show_version
+from outer_loop.evals.dataset import load_dataset
+from outer_loop.evals.runner import mostly_wrong, run_eval
+from outer_loop.improver.agent import IMPROVER_EFFORT, IMPROVER_MODEL, write_lesson
+from outer_loop.improver.analysis import feedback_on
+from outer_loop.viewer.terminal import heading, show_calls, show_scores, show_version
+from research_agent.errors import NotAllowedError
+from research_agent.memory import MemorySearch
+from research_agent.model import Budget, Model, connect
+from research_agent.version import Version
 
 MAX_USD = 1.0
 
@@ -33,7 +34,7 @@ def main() -> None:
 
     client, budget = connect(), Budget(MAX_USD)
     memory = MemorySearch(client)
-    questions = load_question_set("first-mistake")
+    questions = load_dataset("first-mistake")
 
     heading("1. The agent")
     agent = Version()

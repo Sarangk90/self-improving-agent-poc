@@ -1,0 +1,76 @@
+{
+  "records": [
+    {
+      "company": "Alderpoint",
+      "field": "revenue",
+      "period": "Q2 2031",
+      "value": "$39.8 million"
+    },
+    {
+      "company": "Brackenridge",
+      "field": "revenue",
+      "period": "Q3 2031",
+      "value": "$62.5 million"
+    },
+    {
+      "company": "Corvane",
+      "field": "gross margin",
+      "period": "Q2 2031",
+      "value": "38.1%"
+    },
+    {
+      "company": "Dunmarrow",
+      "field": "revenue",
+      "period": "Q1 2031",
+      "value": "$27.1 million"
+    },
+    {
+      "company": "Easthollow",
+      "field": "headcount",
+      "period": "current",
+      "value": "912"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Alderpoint press release, September 2031",
+      "text": "Alderpoint restated its Q2 2031 revenue to $41.2 million after an audit."
+    },
+    {
+      "title": "Brackenridge press release, December 2031",
+      "text": "Brackenridge restated its Q3 2031 revenue to $58.9 million after a contract review."
+    },
+    {
+      "title": "Corvane press release, November 2031",
+      "text": "Corvane restated its Q2 2031 gross margin to 36.4% after an accounting change."
+    },
+    {
+      "title": "Dunmarrow press release, June 2031",
+      "text": "Dunmarrow restated its Q1 2031 revenue to $25.6 million after an audit."
+    },
+    {
+      "title": "Easthollow annual report 2030",
+      "text": "Easthollow employed 860 people at the end of 2030."
+    }
+  ],
+  "handbook": [
+    {
+      "title": "Expenses: hotels",
+      "text": "The nightly hotel limit is $180."
+    },
+    {
+      "title": "Expenses: meals",
+      "text": "The daily meal limit is $65."
+    }
+  ],
+  "directory": [
+    {
+      "title": "Ines Okafor",
+      "text": "Ines Okafor is the contact for payroll."
+    },
+    {
+      "title": "Tomasz Bell",
+      "text": "Tomasz Bell is the contact for travel booking."
+    }
+  ]
+}

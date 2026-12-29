@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from types import SimpleNamespace
 
-from evals.question_set import QUESTIONS_FOLDER, load_question_set
+from outer_loop.evals.dataset import DATASETS_FOLDER, load_dataset
 
 GOOD = "GOOD: for past results search the documents for corrections"
 BROAD = "BROAD: always search the documents"
@@ -19,8 +19,8 @@ BROAD = "BROAD: always search the documents"
 HELPED_BY_LESSON = ("the failure", "similar", "corrected")
 ALL_QUESTIONS = [
     question
-    for path in QUESTIONS_FOLDER.glob("*.json")
-    for question in load_question_set(path.stem).questions
+    for path in DATASETS_FOLDER.glob("*.json")
+    for question in load_dataset(path.stem).questions
 ]
 
 

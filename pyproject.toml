@@ -22,5 +22,5 @@ select = ["E", "F", "I", "B", "C4", "SIM", "UP", "N", "RET"]
 ignore = ["B905"]  # zip() is only used on lists that belong together
 
 [tool.ruff.lint.per-file-ignores]
-"agent/prompt.py" = ["E501"]  # prompts keep their own line breaks
-"improve/improver.py" = ["E501"]
+"research_agent/prompt.py" = ["E501"]  # prompts keep their own line breaks
+"outer_loop/improver/prompt.py" = ["E501"]

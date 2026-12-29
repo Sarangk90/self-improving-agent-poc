@@ -2,17 +2,17 @@ from pathlib import Path
 
 import pytest
 
-from evals.grading import is_right
-from evals.question_set import (
-    QUESTIONS_FOLDER,
+from outer_loop.evals.dataset import (
+    DATASETS_FOLDER,
     Question,
-    load_question_set,
-    question_set_names,
+    dataset_names,
+    load_dataset,
 )
-from evals.results import Results
+from outer_loop.evals.grading import is_right
+from outer_loop.evals.trace_store import TraceStore
 
-ALL_SETS = sorted(path.stem for path in QUESTIONS_FOLDER.glob("*.json"))
-RECORDED = Results(Path(__file__).parent.parent / "evidence")
+ALL_SETS = sorted(path.stem for path in DATASETS_FOLDER.glob("*.json"))
+RECORDED = TraceStore(Path(__file__).parent.parent / "outer_loop" / "evals" / "traces")
 
 
 @pytest.mark.parametrize(
@@ -39,21 +39,21 @@ def test_grading_words(answer, expected):
 
 
 @pytest.mark.parametrize("name", ALL_SETS)
-def test_question_sets_are_labelled_correctly(name):
-    for question in load_question_set(name).questions:
+def test_datasets_are_labelled_correctly(name):
+    for question in load_dataset(name).questions:
         assert is_right(question, question.right_answer)
         assert not question.wrong_answer or not is_right(question, question.wrong_answer)
 
 
 def test_practice_and_test_sets_share_no_company():
     def companies(name: str) -> set[str]:
-        return {record.company for record in load_question_set(name).data.records}
+        return {record.company for record in load_dataset(name).data.records}
 
     practice = companies("practice") | companies("practice-wide")
-    for name in question_set_names("check") + question_set_names("final"):
+    for name in dataset_names("check") + dataset_names("final"):
         assert not practice & companies(name)
 
 
 def test_recorded_questions_have_not_changed():
     for result in RECORDED.all():
-        assert load_question_set(result["question_set"]).fingerprint == result["questions"]
+        assert load_dataset(result["dataset"]).fingerprint == result["questions"]

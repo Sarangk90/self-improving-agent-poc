@@ -3,54 +3,83 @@
 A research agent keeps trusting the wrong source. This repo turns that mistake into a
 better version of the agent, and tests it before it goes live. The company data is made up.
 
-## Start here
+## Two circles
+
+```
+┌─ outer_loop/ ─ watches the application and improves it ───────────┐
+│                                                                   │
+│   evals/ ──────── traces ───────▶ improver/                       │
+│     ▲                               │ new version                 │
+│     │ asks questions                ▼                             │
+│   ┌─ research_agent/ ─────────┐   release/                        │
+│   │  the application          │◀─── tests it, a person approves   │
+│   └───────────────────────────┘                                   │
+└───────────────────────────────────────────────────────────────────┘
+```
+
+**[research_agent/](research_agent)** is the application. It runs on its own and imports
+nothing from the outer loop.
+
+```
+agent.py          the loop: ask the model, run its tools, repeat
+prompt.py         the instructions
+tools.py          the four tools and their descriptions
+version.py        everything about the agent that the outer loop may change
+versions/         every version so far, and the log of which one is live
+data/             the company data the tools search
+```
+
+**[outer_loop/](outer_loop)** looks at the application from outside.
+
+```
+evals/
+  datasets/       questions with the right answers
+  runner.py       asks the questions
+  grading.py      scores the answers
+  traces/         every eval run: each tool call, answer and score
+improver/
+  analysis.py     finds what keeps failing in the traces
+  agent.py        the second agent, which suggests one change
+  candidates.py   saves the change as a new version
+release/
+  gate.py         the limits a new version must meet
+  approval.py     the only way a version goes live, and the way back
+viewer/           shows traces in the terminal and as a web page
+```
+
+The improver can't reach the release rules, so it never judges its own work.
+[A test](tests/test_structure.py) keeps these parts from importing each other.
+
+## Run it
 
 You need [uv](https://docs.astral.sh/uv/) and an OpenAI key.
 
 ```
 export OPENAI_API_KEY=...
+uv run python -m research_agent "What was Alderpoint's revenue in Q2 2031?"
 uv run learn.py
 ```
 
-[learn.py](learn.py) is the whole idea in one short script. It costs about $0.08.
+The first command is only the application. [learn.py](learn.py) is the whole loop in one short
+script, for about $0.08.
 
-## Run the loop by hand
+To run the loop one step at a time, use [loop.py](loop.py). `--play` starts from version 1 in
+your own `playground/` folder. Delete the folder to start again. All the steps together cost
+about $0.50.
 
-`--play` starts from version 1 in your own `playground/` folder. Delete the folder to start
-again. All the steps together cost about $0.50.
+| Step | Command |
+|---|---|
+| 1. See the prompt, the tools and one wrong answer | `uv run loop.py --play ask` |
+| 2. Run the practice dataset and save the traces | `uv run loop.py --play practice --dataset practice-wide` |
+| 3. Let the improver read the traces | `uv run loop.py --play propose` |
+| 4. Test the new versions against version 1 | `uv run loop.py --play check v2 v3` |
+| 5. Test again on unseen questions | `uv run loop.py --play final v3` |
+| 6. Make it live | `uv run loop.py --play approve v3 --by NAME` |
 
-| Step | Command | Code to read |
-|---|---|---|
-| 1. See the prompt, the tools and one wrong answer | `uv run loop.py --play ask` | [agent/](agent) |
-| 2. Ask all practice questions | `uv run loop.py --play practice` | [questions/practice.json](questions/practice.json), [evals/](evals) |
-| 3. Turn the failures into new versions | `uv run loop.py --play propose` | [improve/](improve) |
-| 4. Test them against version 1 | `uv run loop.py --play check v2 v3` | [release/gate.py](release/gate.py) |
-| 5. Test again on unseen questions | `uv run loop.py --play final v3` | [release/testing.py](release/testing.py) |
-| 6. Make it live | `uv run loop.py --play approve v3 --by NAME` | [release/version_store.py](release/version_store.py) |
+Results differ a little each time, because the model does. In step 5, use a version that
+passed step 4.
 
-Version numbers and results differ a little each time, because the model does. If both new
-versions are rejected in step 4, the lesson was too narrow. Go back to step 2 with
-`practice --questions practice-wide`, which has more kinds of question.
-
-## Where things are
-
-```
-learn.py        the whole idea in one script
-loop.py         the commands, one function each
-workspace.py    what every command works with
-
-agent/          the agent: prompt.py, tools.py, and the loop in agent.py
-questions/      the questions, their right answers, and the data the tools search
-evals/          asks the questions, grades the answers, saves the results
-improve/        the second model, which reads failures and suggests a change
-release/        the tests a new version must pass, and how it goes live
-viewer/         prints results, and builds the trace page
-
-versions/       every recorded version, and the log of which one was live
-evidence/       every recorded test, with each tool call and answer
-```
-
-`uv run loop.py traces` builds a page for browsing the recorded tool calls.
+`uv run loop.py traces` builds a page for browsing the recorded traces.
 [docs/results.md](docs/results.md) says what we found and what the tests can't show.
 
 To check a change to the code: `uv run pytest` and `uv run ruff check .`. The tests use a
