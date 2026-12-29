@@ -1,17 +1,20 @@
-"""A version is everything that decides how the agent behaves.
+"""The agent's config: everything that decides how it behaves, in one file.
 
-If any of this could change outside a version, a test result could not be tied to the
-agent that is running. Improving the agent always means making a new version.
+config.toml is what is live. Git keeps its history, so a change is a pull request and
+undoing it is a revert. The outer loop improves the agent only by suggesting another config.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import asdict, dataclass, field, replace
+import tomllib
+from dataclasses import asdict, dataclass, replace
+from pathlib import Path
 
-from research_agent.prompt import FIRST_RULE, INSTRUCTIONS
-from research_agent.tools import TOOL_DESCRIPTIONS
+import tomli_w
+
+LIVE_CONFIG = Path(__file__).parent / "config.toml"
 
 # A workflow step is something code always does, whatever the model decides.
 LOOK_FOR_CORRECTIONS = "after query_records, search_documents for corrections"
@@ -27,33 +30,31 @@ class Memory:
 
 
 @dataclass(frozen=True)
-class Version:
-    """The defaults are version 1."""
-
-    model: str = "gpt-6.1-terra"
-    effort: str = "medium"
-    instructions: str = INSTRUCTIONS
-    tools: dict[str, str] = field(default_factory=lambda: dict(TOOL_DESCRIPTIONS))
-    rules: tuple[str, ...] = (FIRST_RULE,)
-    memories: tuple[Memory, ...] = ()
-    embedding_model: str = "text-embedding-3-small"
+class AgentConfig:
+    model: str
+    effort: str
+    instructions: str
+    tools: dict[str, str]  # tool name -> the description the model reads
+    rules: tuple[str, ...]
+    memories: tuple[Memory, ...]
+    embedding_model: str
     workflow: tuple[str, ...] = ()
 
-    # Each of these returns a new version. A version itself never changes.
+    # Each of these returns a new config. A config itself never changes.
 
-    def with_rule(self, rule: str) -> Version:
+    def with_rule(self, rule: str) -> AgentConfig:
         return replace(self, rules=(*self.rules, rule))
 
-    def with_memory(self, memory: Memory) -> Version:
+    def with_memory(self, memory: Memory) -> AgentConfig:
         return replace(self, memories=(*self.memories, memory))
 
-    def with_tool_descriptions(self, descriptions: dict[str, str]) -> Version:
+    def with_tool_descriptions(self, descriptions: dict[str, str]) -> AgentConfig:
         return replace(self, tools={**self.tools, **descriptions})
 
-    def with_workflow_step(self, step: str) -> Version:
+    def with_workflow_step(self, step: str) -> AgentConfig:
         return replace(self, workflow=(*self.workflow, step))
 
-    def with_effort(self, effort: str) -> Version:
+    def with_effort(self, effort: str) -> AgentConfig:
         return replace(self, effort=effort)
 
     def system_prompt(self) -> str:
@@ -62,7 +63,7 @@ class Version:
 
     @property
     def hash(self) -> str:
-        """A fingerprint. It changes if anything in the version changes."""
+        """A fingerprint. It changes if anything in the config changes."""
         text = json.dumps(self.to_dict(), sort_keys=True)
         return hashlib.sha256(text.encode()).hexdigest()[:10]
 
@@ -70,12 +71,12 @@ class Version:
         data = asdict(self)
         if not self.workflow:
             # Workflow steps were added after v6. Leaving out an empty list keeps the
-            # fingerprints of the older versions the same.
+            # fingerprints of the older configs the same.
             del data["workflow"]
         return data
 
     @classmethod
-    def from_dict(cls, data: dict) -> Version:
+    def from_dict(cls, data: dict) -> AgentConfig:
         return cls(
             **{
                 **data,
@@ -84,6 +85,17 @@ class Version:
                 "workflow": tuple(data.get("workflow", ())),
             }
         )
+
+    def to_toml(self) -> str:
+        return tomli_w.dumps(self.to_dict(), multiline_strings=True)
+
+    @classmethod
+    def from_toml(cls, text: str) -> AgentConfig:
+        return cls.from_dict(tomllib.loads(text))
+
+
+def load_config(path: Path = LIVE_CONFIG) -> AgentConfig:
+    return AgentConfig.from_toml(path.read_text())
 
 
 def bullets(lines) -> list[str]:

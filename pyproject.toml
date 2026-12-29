@@ -2,7 +2,10 @@
 name = "self-improving-agent"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["openai>=3.76,<4"]
+dependencies = [
+    "openai>=3.76,<4",
+    "tomli-w>=1.2",
+]
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.15"]

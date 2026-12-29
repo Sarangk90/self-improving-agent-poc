@@ -8,15 +8,15 @@ from __future__ import annotations
 from outer_loop.evals.dataset import Dataset, Question, load_dataset
 from outer_loop.evals.runner import mostly_wrong
 from outer_loop.workspace import Workspace
+from research_agent.config import AgentConfig
 from research_agent.errors import NotAllowedError
-from research_agent.version import Version
 
 MIN_FAILING_QUESTIONS = 2
 
 
 def latest_failures(work: Workspace, parent: str) -> tuple[list[dict], Dataset]:
     """The newest practice run of this version. Refuses if there is no pattern to learn from."""
-    parent_hash = work.store.entry(parent).hash
+    parent_hash = work.experiments.get(parent).hash
     practice_runs = [
         result
         for result in work.traces.all()
@@ -34,7 +34,7 @@ def latest_failures(work: Workspace, parent: str) -> tuple[list[dict], Dataset]:
     return rows, load_dataset(newest["dataset"])
 
 
-def analyze_traces(version: Version, rows: list[dict], practice: Dataset) -> dict:
+def analyze_traces(config: AgentConfig, rows: list[dict], practice: Dataset) -> dict:
     """What the improver reads: one wrong try for each failing question, with feedback, and one
     right try for each solid question."""
     questions = {question.text: question for question in practice.questions}
@@ -44,8 +44,8 @@ def analyze_traces(version: Version, rows: list[dict], practice: Dataset) -> dic
     ]
     solid_rows = [row for row in rows if all(t["right"] for t in row["tries"])]
     return {
-        "tools": version.tools,
-        "current_rules": version.rules,
+        "tools": config.tools,
+        "current_rules": config.rules,
         "failed_runs": failed_runs,
         "successful_runs": [show_try(row, right=True) for row in solid_rows],
     }

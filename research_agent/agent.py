@@ -7,10 +7,10 @@ import re
 import time
 from dataclasses import dataclass, field
 
+from research_agent.config import LOOK_FOR_CORRECTIONS, AgentConfig
 from research_agent.memory import MemorySearch, add_memories
 from research_agent.model import Budget, Model
 from research_agent.tools import CompanyData, run_tool, tool_schemas
-from research_agent.version import LOOK_FOR_CORRECTIONS, Version
 
 MAX_STEPS = 5
 
@@ -42,18 +42,18 @@ class Trace:
 
 
 class Agent:
-    """One version of the agent, ready to answer questions about one set of company data."""
+    """The agent with one config, ready to answer questions about one set of company data."""
 
     def __init__(
-        self, version: Version, data: CompanyData, client, budget: Budget, memory: MemorySearch
+        self, config: AgentConfig, data: CompanyData, client, budget: Budget, memory: MemorySearch
     ):
-        self.version = version
+        self.config = config
         self.data = data
-        self.model = Model(client, version.model, version.effort, budget)
+        self.model = Model(client, config.model, config.effort, budget)
         self.memory = memory
 
     def ask(self, question: str) -> Trace:
-        memories = self.memory.find(self.version, question)
+        memories = self.memory.find(self.config, question)
         trace = Trace(question, memories=len(memories))
         messages = [{"role": "user", "content": add_memories(question, memories)}]
 
@@ -70,9 +70,9 @@ class Agent:
     def call_model(self, messages: list, trace: Trace):
         start = time.monotonic()
         reply = self.model.call(
-            instructions=self.version.system_prompt(),
+            instructions=self.config.system_prompt(),
             input=messages,
-            tools=tool_schemas(self.version.tools),
+            tools=tool_schemas(self.config.tools),
         )
         trace.seconds += time.monotonic() - start
         trace.usd += self.model.cost(reply)
@@ -82,7 +82,7 @@ class Agent:
     def call_tool(self, call, trace: Trace) -> dict:
         arguments = json.loads(call.arguments)
         output = run_tool(call.name, arguments, self.data)
-        if call.name == "query_records" and LOOK_FOR_CORRECTIONS in self.version.workflow:
+        if call.name == "query_records" and LOOK_FOR_CORRECTIONS in self.config.workflow:
             output = self.look_for_corrections(arguments, output)
         trace.calls.append({"tool": call.name, "input": arguments, "output": output})
         return {"type": "function_call_output", "call_id": call.call_id, "output": output}

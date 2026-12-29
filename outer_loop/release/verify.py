@@ -1,4 +1,4 @@
-"""Checks that every version that was ever live got there by the rules. Calls no model.
+"""Checks that the live config got there by the rules. Calls no model.
 
 The saved verdicts are not trusted. Every answer is scored again and every rule is applied
 again. What this can't see is whether the saved answers really came from the model.
@@ -6,43 +6,46 @@ again. What this can't see is whether the saved answers really came from the mod
 
 from __future__ import annotations
 
-import json
-import shutil
-import subprocess
-import tempfile
 from pathlib import Path
 
 from outer_loop.evals.dataset import Dataset, load_dataset
 from outer_loop.evals.grading import is_right
 from outer_loop.evals.runner import TRIES_PER_QUESTION, summarize
-from outer_loop.evals.trace_store import TraceStore, read_run
-from outer_loop.release.approval import approve, rollback, start
+from outer_loop.evals.trace_store import read_run
+from outer_loop.experiments.store import ExperimentStore
+from outer_loop.git import commits_that_changed, file_at, git
+from outer_loop.release.approval import refuse_untested
 from outer_loop.release.gate import GOALS, judge
+from outer_loop.workspace import CONFIG, EXPERIMENTS, TRACES, Workspace
+from research_agent.config import AgentConfig
 from research_agent.errors import NotAllowedError
-from research_agent.version_store import VersionStore
 
-DATASETS_FOLDER = Path("outer_loop/evals/datasets")
+DATASETS = Path("outer_loop/evals/datasets")
+RECORDS = tuple(f"{folder}/" for folder in (EXPERIMENTS, TRACES, DATASETS))
 
 
-def find_problems(store: VersionStore, traces: TraceStore, since: str | None = None) -> list[str]:
+def find_problems(work: Workspace, since: str | None = None) -> list[str]:
     """Return every broken rule. `since` is a branch or commit to compare the files with."""
     problems = []
     try:
-        for path in traces.paths():
-            for problem in check_test(read_run(path), store):
+        for path in work.traces.paths():
+            for problem in check_test(read_run(path), work.experiments):
                 problems.append(f"{path}: {problem}")
-        problems += replay_log(store, traces.all())
-    except NotAllowedError as refusal:  # for example, a version file that was edited
+        check_live(work)
+        if since:
+            start = git("merge-base", since, "HEAD", cwd=work.root)
+            changes = changed_files(work, start)
+            problems += check_records(changes)
+            problems += check_config_change(work, start, changes)
+    except NotAllowedError as refusal:
         problems.append(str(refusal))
-    if since:
-        problems += check_changes(since, store, traces)
     return problems
 
 
 # Part 1: does each saved test add up?
 
 
-def check_test(test: dict, store: VersionStore) -> list[str]:
+def check_test(test: dict, experiments: ExperimentStore) -> list[str]:
     dataset = load_dataset(test["dataset"])
     if dataset.fingerprint != test["questions"]:
         return [f"the questions are not the ones in {dataset.name}.json"]
@@ -55,9 +58,9 @@ def check_test(test: dict, store: VersionStore) -> list[str]:
     problems = []
     for name, rows in test["runs"].items():
         problems += check_answers(name, rows, dataset)
-        problems += check_saved_version(name, saved[name], rows, store)
+        problems += check_saved_version(name, saved[name], rows, experiments)
     if not problems and test["set"] in ("check", "final"):
-        problems += check_verdicts(test, store)
+        problems += check_verdicts(test, experiments)
     return problems
 
 
@@ -77,22 +80,24 @@ def check_answers(name: str, rows: list[dict], dataset: Dataset) -> list[str]:
     return problems
 
 
-def check_saved_version(name: str, saved: dict, rows: list[dict], store: VersionStore) -> list[str]:
+def check_saved_version(
+    name: str, saved: dict, rows: list[dict], experiments: ExperimentStore
+) -> list[str]:
     problems = []
-    if store.entry(name).hash != saved["hash"]:
-        problems.append(f"the hash of {name} is not the one in {store.folder}/")
+    if experiments.get(name).hash != saved["hash"]:
+        problems.append(f"the hash of {name} is not the one in {experiments.folder}/")
     if "summary" in saved and saved["summary"] != summarize(rows):
         problems.append(f"the summary of {name} does not match its answers")
     return problems
 
 
-def check_verdicts(test: dict, store: VersionStore) -> list[str]:
+def check_verdicts(test: dict, experiments: ExperimentStore) -> list[str]:
     baseline = test["baseline"]["version"]
     problems = []
     for name, result in test["results"].items():
         rules = judge(
-            store.get(baseline),
-            store.get(name),
+            experiments.config(baseline),
+            experiments.config(name),
             test["runs"][baseline],
             test["runs"][name],
             test["limits"],
@@ -103,98 +108,75 @@ def check_verdicts(test: dict, store: VersionStore) -> list[str]:
     return problems
 
 
-# Part 2: was every change of the live version allowed?
+# Part 2: did the live config pass its tests?
 
 
-def replay_log(store: VersionStore, tests: list[dict]) -> list[str]:
-    """Make every change again. `approve` and `rollback` refuse what the rules don't allow."""
-    with tempfile.TemporaryDirectory() as folder:
-        replayed = VersionStore(folder)
-        for name in store.names():
-            shutil.copy(store.folder / f"{name}.json", folder)
-        for number, entry in enumerate(store.log(), 1):
-            try:
-                replay_entry(replayed, entry, tests)
-            except NotAllowedError as refusal:
-                return [f"log entry {number} is not allowed: {refusal}"]
-            if replayed.live() != entry["live"]:
-                return [
-                    f"log entry {number} says {entry['live']} is live, "
-                    f"but the rules give {replayed.live()}"
-                ]
-    return []
+def check_live(work: Workspace) -> None:
+    live = work.experiments.get(work.live())
+    if live.parent:
+        refuse_untested(work.experiments, work.traces.all(), live.name, live.parent)
 
 
-def replay_entry(store: VersionStore, entry: dict, tests: list[dict]) -> None:
-    action = entry["action"]
-    if action == "start":
-        start(store, entry["live"])
-    elif action == "approve":
-        known_then = [test for test in tests if test["at"] <= entry["at"]]
-        approve(store, entry["live"], entry["by"], known_then)
-    elif action == "rollback":
-        rollback(store, entry["by"], entry["reason"])
-    else:
-        raise NotAllowedError(f"{action} is not a known action")
+# Part 3: does a pull request follow the rules?
 
 
-# Part 3: does a pull request only add to the history?
-
-
-def check_changes(since: str, store: VersionStore, traces: TraceStore) -> list[str]:
-    start = git("merge-base", since, "HEAD").strip()
-    log = str(store.log_path)
-    folders = tuple(f"{f}/" for f in (store.folder, traces.folder, DATASETS_FOLDER))
+def changed_files(work: Workspace, start: str) -> list[tuple[str, str]]:
+    """The status and path of each change. Leaves out records that only moved."""
     options = ("--find-renames=100%", "--name-status")
-    lines = [line.split("\t") for line in git("diff", *options, start, "HEAD").splitlines()]
-    changes = [
+    lines = git("diff", *options, start, "HEAD", cwd=work.root).splitlines()
+    return [
         (status[0], path)
-        for status, *paths in lines
-        if not only_moved(paths, folders)
+        for status, *paths in (line.split("\t") for line in lines)
+        if not only_moved(paths)
         for path in paths
     ]
-    problems = [
-        f"{path} was changed or removed after it was saved"
-        for status, path in changes
-        if path.startswith(folders) and path != log and status != "A"
-    ]
-    changed_paths = [path for _, path in changes]
-    if log in changed_paths:
-        other_paths = [path for path in changed_paths if not path.startswith(folders)]
-        old_log = json.loads(git("show", f"{start}:{log}"))
-        problems += check_release(old_log, other_paths, store, traces)
-    return problems
 
 
-def only_moved(paths: list[str], folders: tuple[str, ...]) -> bool:
-    """The history may move as a whole, if every file keeps its name and content."""
+def only_moved(paths: list[str]) -> bool:
+    """The records may move as a whole, if every file keeps its name and content."""
     if len(paths) == 1:
         return False
     old, new = paths
-    return new.startswith(folders) and Path(old).name == Path(new).name
+    return new.startswith(RECORDS) and Path(old).name == Path(new).name
 
 
-def check_release(
-    old_log: list[dict], other_paths: list[str], store: VersionStore, traces: TraceStore
-) -> list[str]:
-    """A change of the live version comes alone, so it can't loosen the limits it needs."""
+def check_records(changes: list[tuple[str, str]]) -> list[str]:
+    """Experiments, traces and datasets are only ever added."""
+    return [
+        f"{path} was changed or removed after it was saved"
+        for status, path in changes
+        if path.startswith(RECORDS) and status != "A"
+    ]
+
+
+def check_config_change(work: Workspace, start: str, changes: list[tuple[str, str]]) -> list[str]:
+    old_text = file_at(start, CONFIG, cwd=work.root)
+    if old_text is None or old_text == work.config_path.read_text():
+        return []
     problems = []
-    if store.log()[: len(old_log)] != old_log:
-        problems.append("old entries in the log were changed")
-    if other_paths:
-        problems.append(
-            "a change of the live version must come alone, "
-            f"but this also changes {', '.join(other_paths)}"
-        )
-    new_entries = store.log()[len(old_log) :]
-    approved = {entry["live"] for entry in new_entries if entry["action"] == "approve"}
-    for path in traces.paths():
-        test = read_run(path)
-        passed = {name for name, r in test["results"].items() if r.get("passed")}
-        if passed & approved and test["limits"] != GOALS[test["goal"]]:
-            problems.append(f"{path} used other limits than outer_loop/release/gate.py has now")
+    # It comes alone, so that it can't loosen the limits it needs.
+    others = [path for _, path in changes if path != str(CONFIG) and not path.startswith(RECORDS)]
+    if others:
+        problems.append(f"a new live config must come alone, but {', '.join(others)} changed too")
+    if not was_live_before(work, start):
+        old_live = work.experiments.name_of(AgentConfig.from_toml(old_text))
+        refuse_untested(work.experiments, work.traces.all(), work.live(), old_live)
+        problems += check_limits(work)
     return problems
 
 
-def git(*arguments: str) -> str:
-    return subprocess.run(["git", *arguments], check=True, capture_output=True, text=True).stdout
+def was_live_before(work: Workspace, start: str) -> bool:
+    """Then this is a rollback, which needs no new tests."""
+    live = work.config_path.read_text()
+    commits = commits_that_changed(CONFIG, until=start, cwd=work.root)
+    return any(file_at(commit, CONFIG, cwd=work.root) == live for commit in commits)
+
+
+def check_limits(work: Workspace) -> list[str]:
+    live = work.live()
+    return [
+        f"{path} used other limits than outer_loop/release/gate.py has now"
+        for path in work.traces.paths()
+        for test in [read_run(path)]
+        if test["results"].get(live, {}).get("passed") and test["limits"] != GOALS[test["goal"]]
+    ]

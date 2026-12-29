@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from outer_loop.evals.runner import TRIES_PER_QUESTION
+from outer_loop.git import git
+from outer_loop.workspace import CONFIG, Workspace
 from research_agent.agent import Trace
-from research_agent.version import Version
-from research_agent.version_store import VersionStore
+from research_agent.config import AgentConfig
 
 COLUMN = 18
 
@@ -14,12 +15,12 @@ def heading(text: str) -> None:
     print(f"\n{text}\n{'-' * len(text)}")
 
 
-def show_version(version: Version) -> None:
+def show_config(config: AgentConfig) -> None:
     """What the model gets before the question."""
     heading("Prompt")
-    print(version.system_prompt())
+    print(config.system_prompt())
     heading("Tools")
-    for name, description in version.tools.items():
+    for name, description in config.tools.items():
         print(f"{name}\n    {description}")
 
 
@@ -78,13 +79,13 @@ def show_verdict(name: str, result: dict) -> None:
             print(f"         {question}")
 
 
-def show_history(store: VersionStore) -> None:
-    heading("Versions")
-    for name in store.names():
-        entry = store.entry(name)
-        mark = "*" if name == store.live() else " "
-        print(f"{mark} {name}  from {entry.parent or '-':<3} by {entry.author}: {entry.reason}")
+def show_history(work: Workspace) -> None:
+    heading("Experiments")
+    live = work.live()
+    for name in work.experiments.names():
+        experiment = work.experiments.get(name)
+        mark, parent = "*" if name == live else " ", experiment.parent or "-"
+        print(f"{mark} {name}  from {parent:<3} by {experiment.author}: {experiment.reason}")
     print("\n* is live")
-    heading("Changes of the live version")
-    for change in store.log():
-        print(f"{change['at']}  {change['action']:<8} {change['live']}  by {change['by']}")
+    heading(f"Changes of {CONFIG}, from Git")
+    print(git("log", "--format=%h  %as  %an: %s", "--", str(CONFIG), cwd=work.root))

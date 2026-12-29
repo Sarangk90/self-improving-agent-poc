@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 from outer_loop.evals.dataset import load_dataset
-from outer_loop.evals.trace_store import TraceStore, read_run
-from research_agent.version_store import VersionStore
+from outer_loop.evals.trace_store import read_run
+from outer_loop.workspace import Workspace
 
 TEMPLATE = Path(__file__).with_name("web_page.html")
 OUTPUT = Path("traces.html")
@@ -19,8 +19,8 @@ TITLES = {
 }
 
 
-def write_page(store: VersionStore, traces: TraceStore) -> Path:
-    OUTPUT.write_text(build_page(collect(store, traces)))
+def write_page(work: Workspace) -> Path:
+    OUTPUT.write_text(build_page(collect(work)))
     return OUTPUT
 
 
@@ -30,20 +30,20 @@ def build_page(data: dict) -> str:
     return TEMPLATE.read_text().replace("/*DATA*/ null", text)
 
 
-def collect(store: VersionStore, traces: TraceStore) -> dict:
+def collect(work: Workspace) -> dict:
     return {
-        "live": store.live(),
-        "versions": {name: describe_version(store, name) for name in store.names()},
-        "runs": [describe_run(path) for path in traces.paths()],
+        "live": work.live(),
+        "versions": {name: describe_version(work, name) for name in work.experiments.names()},
+        "runs": [describe_run(path) for path in work.traces.paths()],
     }
 
 
-def describe_version(store: VersionStore, name: str) -> dict:
-    entry = store.entry(name)
+def describe_version(work: Workspace, name: str) -> dict:
+    experiment = work.experiments.get(name)
     return {
-        "parent": entry.parent,
-        "reason": entry.reason,
-        "diff": store.diff(entry.parent, name) if entry.parent else "",
+        "parent": experiment.parent,
+        "reason": experiment.reason,
+        "diff": work.experiments.diff(experiment.parent, name) if experiment.parent else "",
     }
 
 

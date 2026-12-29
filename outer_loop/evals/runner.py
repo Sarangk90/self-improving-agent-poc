@@ -9,34 +9,34 @@ from statistics import mean, median
 from outer_loop.evals.dataset import Dataset, Question
 from outer_loop.evals.grading import is_right
 from research_agent.agent import Agent, Trace
+from research_agent.config import AgentConfig
 from research_agent.memory import MemorySearch
 from research_agent.model import Budget
-from research_agent.version import Version
 
 TRIES_PER_QUESTION = 3  # the model doesn't always answer the same way
 PARALLEL_QUESTIONS = 12
 
 
 def run_eval(
-    versions: dict[str, Version],
+    configs: dict[str, AgentConfig],
     dataset: Dataset,
     client,
     budget: Budget,
     memory: MemorySearch,
 ) -> dict[str, list[dict]]:
     """Return, for each version, one row per question with every try."""
-    load_embeddings(versions, dataset, memory)
+    load_embeddings(configs, dataset, memory)
     agents = {
-        name: Agent(version, dataset.data, client, budget, memory)
-        for name, version in versions.items()
+        name: Agent(config, dataset.data, client, budget, memory)
+        for name, config in configs.items()
     }
     rows = {
         name: [{"group": q.group, "question": q.text, "tries": []} for q in dataset.questions]
-        for name in versions
+        for name in configs
     }
     jobs = [
         (name, index)
-        for name in versions
+        for name in configs
         for index in range(len(dataset.questions))
         for _ in range(TRIES_PER_QUESTION)
     ]
@@ -55,12 +55,12 @@ def run_eval(
     return rows
 
 
-def load_embeddings(versions, dataset: Dataset, memory: MemorySearch) -> None:
+def load_embeddings(configs, dataset: Dataset, memory: MemorySearch) -> None:
     """Fetch them up front, so that parallel questions don't each ask for the same ones."""
-    for version in versions.values():
-        if version.memories:
-            texts = [m.when for m in version.memories] + [q.text for q in dataset.questions]
-            memory.load(version.embedding_model, texts)
+    for config in configs.values():
+        if config.memories:
+            texts = [m.when for m in config.memories] + [q.text for q in dataset.questions]
+            memory.load(config.embedding_model, texts)
 
 
 def score(question: Question, trace: Trace) -> dict:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from research_agent.version import Memory, Version, bullets
+from research_agent.config import AgentConfig, Memory, bullets
 
 
 class MemorySearch:
@@ -10,11 +10,11 @@ class MemorySearch:
         self.client = client
         self.embeddings: dict[tuple[str, str], list[float]] = {}
 
-    def find(self, version: Version, question: str) -> list[Memory]:
+    def find(self, config: AgentConfig, question: str) -> list[Memory]:
         return [
             memory
-            for memory in version.memories
-            if self.similarity(version.embedding_model, memory.when, question)
+            for memory in config.memories
+            if self.similarity(config.embedding_model, memory.when, question)
             >= memory.min_similarity
         ]
 

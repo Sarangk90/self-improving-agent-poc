@@ -54,17 +54,17 @@ def run_test_stage(
 
 
 def describe(work: Workspace, name: str, runs: dict) -> dict:
-    return {"hash": work.store.entry(name).hash, "summary": summarize(runs[name])}
+    return {"hash": work.experiments.get(name).hash, "summary": summarize(runs[name])}
 
 
 def verdict(work: Workspace, baseline: str, name: str, runs: dict, goal: str) -> dict:
-    old, new = work.store.get(baseline), work.store.get(name)
+    old, new = work.experiments.config(baseline), work.experiments.config(name)
     rules = judge(old, new, runs[baseline], runs[name], GOALS[goal])
     return {"passed": all(rule["passed"] for rule in rules), "rules": rules}
 
 
 def refuse_second_chance(work: Workspace, stage: str, name: str, baseline: str, goal: str) -> None:
-    results, candidate_hash = work.traces.all(), work.store.entry(name).hash
+    results, candidate_hash = work.traces.all(), work.experiments.get(name).hash
     for result in results:
         tested = {r["hash"] for r in result["results"].values()}
         is_test = result["set"] in ("check", "final")
@@ -80,13 +80,13 @@ def refuse_second_chance(work: Workspace, stage: str, name: str, baseline: str, 
             f"{name} has failed a final test. New questions don't give it a second try. "
             "Make a new version instead."
         )
-    if not passed_tests(results, "check", candidate_hash, work.store.entry(baseline).hash):
+    if not passed_tests(results, "check", candidate_hash, work.experiments.get(baseline).hash):
         raise NotAllowedError(f"{name} has not passed the check against {baseline}.")
 
 
 def pick_dataset(work: Workspace, stage: str, names: list[str]) -> str:
     """The first set of this kind that is still fresh enough."""
-    candidates = {work.store.entry(name).hash for name in names}
+    candidates = {work.experiments.get(name).hash for name in names}
     for set_name in dataset_names(stage):
         past = [r for r in work.traces.all() if r["dataset"] == set_name]
         tested = {r["hash"] for result in past for r in result["results"].values()}

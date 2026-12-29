@@ -1,4 +1,4 @@
-"""What the improvement loop works on: the agent's versions, the traces and the OpenAI client."""
+"""What the outer loop works on: the live config, the experiments, the traces and OpenAI."""
 
 from __future__ import annotations
 
@@ -8,36 +8,44 @@ from pathlib import Path
 from outer_loop.evals.dataset import Dataset
 from outer_loop.evals.runner import run_eval
 from outer_loop.evals.trace_store import TraceStore
+from outer_loop.experiments.store import ExperimentStore
+from outer_loop.git import git
+from research_agent.config import load_config
+from research_agent.errors import NotAllowedError
 from research_agent.memory import MemorySearch
 from research_agent.model import Budget, Model, connect
-from research_agent.version import Version
-from research_agent.version_store import VersionStore
 
-RECORDED_VERSIONS = Path("research_agent/versions")
-RECORDED_TRACES = Path("outer_loop/evals/traces")
+CONFIG = Path("research_agent/config.toml")
+EXPERIMENTS = Path("outer_loop/experiments/versions")
+TRACES = Path("outer_loop/evals/traces")
+FIRST_VERSION = "v1"
 
 
 class Workspace:
-    def __init__(self, versions: Path, traces: Path, max_usd: float, client=None):
-        self.store = VersionStore(versions)
-        self.traces = TraceStore(traces)
+    """A Git repository with the files above in it.
+
+    That is either this repository, or a playground: a small one of your own that starts
+    with version 1.
+    """
+
+    def __init__(self, root: Path = Path("."), max_usd: float = 3.0, client=None):
+        self.root = root
+        self.experiments = ExperimentStore(root / EXPERIMENTS)
+        self.traces = TraceStore(root / TRACES)
         self.budget = Budget(max_usd)
         if client:
             self.client = client
 
-    @classmethod
-    def recorded(cls, max_usd: float) -> Workspace:
-        """The real history, kept in git."""
-        return cls(RECORDED_VERSIONS, RECORDED_TRACES, max_usd)
+    @property
+    def config_path(self) -> Path:
+        return self.root / CONFIG
 
-    @classmethod
-    def playground(cls, folder: Path, max_usd: float, client=None) -> Workspace:
-        """A separate history that starts with version 1."""
-        work = cls(folder / "versions", folder / "traces", max_usd, client)
-        if not work.store.log():
-            first = work.store.add(Version(), None, "setup", "Baseline.")
-            work.store.add_to_log("start", first, "setup", "baseline")
-        return work
+    def live(self) -> str:
+        """The name of the experiment that is live."""
+        name = self.experiments.name_of(load_config(self.config_path))
+        if not name:
+            raise NotAllowedError(f"{CONFIG} is not one of the versions in {EXPERIMENTS}/.")
+        return name
 
     @cached_property
     def client(self):
@@ -52,5 +60,23 @@ class Workspace:
         return Model(self.client, name, effort, self.budget)
 
     def run_eval(self, names: list[str], dataset: Dataset) -> dict[str, list[dict]]:
-        versions = {name: self.store.get(name) for name in names}
-        return run_eval(versions, dataset, self.client, self.budget, self.memory)
+        configs = {name: self.experiments.config(name) for name in names}
+        return run_eval(configs, dataset, self.client, self.budget, self.memory)
+
+
+def open_playground(root: Path, max_usd: float, client=None) -> Workspace:
+    work = Workspace(root, max_usd, client)
+    if not work.config_path.exists():
+        first = Workspace().experiments.config(FIRST_VERSION)
+        work.experiments.add(first, None, "setup", "Baseline.")
+        work.config_path.parent.mkdir(parents=True)
+        work.config_path.write_text(first.to_toml())
+        git("init", "-q", "-b", "main", cwd=root)
+        commit_everything(root, "Start with v1", "setup")
+    return work
+
+
+def commit_everything(root: Path, message: str, author: str) -> None:
+    identity = ("-c", f"user.name={author}", "-c", "user.email=playground@example.com")
+    git("add", "--all", cwd=root)
+    git(*identity, "-c", "commit.gpgsign=false", "commit", "-q", "-m", message, cwd=root)

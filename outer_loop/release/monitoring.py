@@ -15,7 +15,7 @@ DATASET = "records-fixed"
 
 
 def monitor(work: Workspace, name: str) -> dict:
-    parent = work.store.entry(name).parent
+    parent = work.experiments.get(name).parent
     if not parent:
         raise NotAllowedError(f"{name} has no parent to compare with.")
     dataset = load_dataset(DATASET)
@@ -27,12 +27,12 @@ def monitor(work: Workspace, name: str) -> dict:
         "questions": dataset.fingerprint,
         "baseline": {
             "version": parent,
-            "hash": work.store.entry(parent).hash,
+            "hash": work.experiments.get(parent).hash,
             "summary": before,
         },
         "results": {
             name: {
-                "hash": work.store.entry(name).hash,
+                "hash": work.experiments.get(name).hash,
                 "stale": now["right"] < before["right"],
                 "summary": now,
             }

@@ -8,7 +8,7 @@ Without it, a command works on the recorded versions and traces.
     uv run loop.py --play propose     let the improver turn the failures into new versions
     uv run loop.py --play check v2    test a new version against the live one
     uv run loop.py --play final v2    test it once more, on questions that open only once
-    uv run loop.py --play approve v2 --by NAME
+    uv run loop.py --play release v2 --by NAME
 
 Use `uv run loop.py COMMAND --help` for the options of a command.
 """
@@ -23,15 +23,15 @@ from outer_loop.evals.dataset import load_dataset
 from outer_loop.evals.grading import is_right
 from outer_loop.evals.runner import summarize
 from outer_loop.improver import candidates
-from outer_loop.release import approval
 from outer_loop.release.gate import GOALS
+from outer_loop.release.live_config import Change, commit_change, plan_release, plan_rollback
 from outer_loop.release.monitoring import monitor
-from outer_loop.release.pull_request import open_release, preview_release
+from outer_loop.release.pull_request import open_pull_request
 from outer_loop.release.testing import run_test_stage
 from outer_loop.release.verify import find_problems
 from outer_loop.viewer import terminal
 from outer_loop.viewer.web_page import write_page
-from outer_loop.workspace import Workspace
+from outer_loop.workspace import Workspace, open_playground
 from research_agent.agent import Agent
 from research_agent.errors import NotAllowedError
 
@@ -44,12 +44,12 @@ def ask(work: Workspace, args) -> None:
     """ask one question, and show the prompt, the tools and every call"""
     dataset = load_dataset(args.dataset)
     question = dataset.questions[args.number - 1]
-    name = args.version or work.store.live()
-    version = work.store.get(name)
-    agent = Agent(version, dataset.data, work.client, work.budget, work.memory)
+    name = args.version or work.live()
+    config = work.experiments.config(name)
+    agent = Agent(config, dataset.data, work.client, work.budget, work.memory)
 
     print(f"Version {name}, question {args.number} of {dataset.name}.json")
-    terminal.show_version(version)
+    terminal.show_config(config)
     terminal.heading("Question")
     print(question.text)
     trace = agent.ask(question.text)
@@ -60,7 +60,7 @@ def ask(work: Workspace, args) -> None:
 
 def practice(work: Workspace, args) -> None:
     """ask every practice question, and save what happened"""
-    name = args.against or work.store.live()
+    name = args.against or work.live()
     dataset = load_dataset(args.dataset)
     runs = work.run_eval([name], dataset)
     path = work.traces.save(
@@ -68,7 +68,7 @@ def practice(work: Workspace, args) -> None:
             "set": "practice",
             "dataset": dataset.name,
             "questions": dataset.fingerprint,
-            "baseline": {"version": name, "hash": work.store.entry(name).hash},
+            "baseline": {"version": name, "hash": work.experiments.get(name).hash},
             "summary": summarize(runs[name]),
             "runs": runs,
             "usd": work.budget.spent_usd,
@@ -81,7 +81,7 @@ def practice(work: Workspace, args) -> None:
 
 def propose(work: Workspace, args) -> None:
     """make new versions from the last practice run, or from your own idea"""
-    parent = args.against or work.store.live()
+    parent = args.against or work.live()
     if args.rule:
         names = candidates.propose_own_rule(work, parent, args.rule, args.by)
     elif args.effort:
@@ -94,7 +94,7 @@ def propose(work: Workspace, args) -> None:
         names = candidates.propose_lesson(work, parent)
     for name in names:
         terminal.heading(f"{name}, made from {parent}")
-        print(f"{work.store.entry(name).reason}\n\n{work.store.diff(parent, name)}")
+        print(f"{work.experiments.get(name).reason}\n\n{work.experiments.diff(parent, name)}")
 
 
 def check(work: Workspace, args) -> None:
@@ -108,25 +108,25 @@ def final(work: Workspace, args) -> None:
 
 
 def run_test(work: Workspace, stage: str, args) -> None:
-    baseline = args.against or work.store.live()
+    baseline = args.against or work.live()
     result = run_test_stage(work, stage, args.versions, baseline, args.goal, tuple(args.reference))
     terminal.show_test(result)
     print(f"\nEvery tool call is in {work.traces.paths()[-1]}")
 
 
-def approve(work: Workspace, args) -> None:
-    """make a tested version live"""
-    approval.approve(work.store, args.version, args.by, work.traces.all())
-    print(f"{args.version} is live. To undo it, use rollback.")
+def release(work: Workspace, args) -> None:
+    """make a tested version live, with a pull request that a person merges"""
+    make_live(work, plan_release(work, args.version), args)
 
 
-def pr(work: Workspace, args) -> None:
-    """open a pull request that makes a tested version live when it is merged"""
-    baseline = args.against or work.store.live()
+def make_live(work: Workspace, change: Change, args) -> None:
     if args.dry_run:
-        print(preview_release(work.store, work.traces, args.version, baseline))
+        print(f"{change.title}\n\n{change.body}")
+    elif args.play:
+        commit_change(work, change, args.by)
+        print(f"{work.live()} is live now. A playground needs no pull request.")
     else:
-        print(open_release(work.store, work.traces, args.version, baseline, args.note))
+        print(open_pull_request(change, args.note))
 
 
 # After the release
@@ -147,34 +147,34 @@ def watch(work: Workspace, args) -> None:
 
 
 def rollback(work: Workspace, args) -> None:
-    """go back to the version that was live before"""
-    print(f"{approval.rollback(work.store, args.by, args.reason)} is live again.")
+    """go back to the config that was live before, in the same way as a release"""
+    make_live(work, plan_rollback(work, args.reason), args)
 
 
 # Looking around
 
 
 def history(work: Workspace, args) -> None:
-    """list every version, and every change of the live one"""
-    terminal.show_history(work.store)
+    """list every version that was tried, and every change of the live config"""
+    terminal.show_history(work)
 
 
 def diff(work: Workspace, args) -> None:
     """show exactly what changed between two versions"""
-    print(work.store.diff(args.old, args.new))
+    print(work.experiments.diff(args.old, args.new))
 
 
 def traces(work: Workspace, args) -> None:
     """write a web page with every saved tool call"""
-    print(f"Open {write_page(work.store, work.traces)} in a browser.")
+    print(f"Open {write_page(work)} in a browser.")
 
 
 def verify(work: Workspace, args) -> None:
-    """check that every live version got there by the rules"""
-    problems = find_problems(work.store, work.traces, args.since)
+    """check that the live config got there by the rules"""
+    problems = find_problems(work, args.since)
     if problems:
         raise NotAllowedError("\n".join(problems))
-    print(f"All good. {work.store.live()} is live, and every step to it follows the rules.")
+    print(f"All good. {work.live()} is live, and it got there by the rules.")
 
 
 def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
@@ -220,22 +220,21 @@ def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
         p.add_argument("--reference", nargs="*", default=[], help="versions to measure only")
         add_against(p)
 
-    p = command(approve)
-    p.add_argument("version")
-    p.add_argument("--by", required=True, help="your name")
+    def add_how(subparser: argparse.ArgumentParser) -> None:
+        subparser.add_argument("--dry-run", action="store_true", help="only print the change")
+        subparser.add_argument("--by", default="", help="your name (only with --play)")
+        subparser.add_argument("--note", default="", help="text to add to the pull request")
 
-    p = command(pr)
+    p = command(release)
     p.add_argument("version")
-    p.add_argument("--dry-run", action="store_true", help="only print the pull request")
-    p.add_argument("--note", default="", help="text to add to the commit and the pull request")
-    add_against(p)
+    add_how(p)
 
     p = command(watch, "monitor")
     p.add_argument("version")
 
     p = command(rollback)
-    p.add_argument("--by", required=True, help="your name")
     p.add_argument("--reason", required=True)
+    add_how(p)
 
     command(history)
     p = command(diff)
@@ -250,9 +249,9 @@ def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
 def main() -> None:
     args = read_arguments()
     if args.play:
-        work = Workspace.playground(PLAYGROUND, args.max_usd)
+        work = open_playground(PLAYGROUND, args.max_usd)
     else:
-        work = Workspace.recorded(args.max_usd)
+        work = Workspace(max_usd=args.max_usd)
     args.run(work, args)
     if work.budget.spent_usd:
         print(f"Spent ${work.budget.spent_usd:.3f}.")

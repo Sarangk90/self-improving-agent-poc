@@ -11,10 +11,12 @@ import pytest
 
 ROOT = Path(__file__).parent.parent
 MAY_IMPORT = {
+    "outer_loop.experiments": set(),
     "outer_loop.evals": set(),
-    "outer_loop.improver": {"outer_loop.evals"},  # and not the rules that judge its work
-    "outer_loop.release": {"outer_loop.evals"},
-    "outer_loop.viewer": {"outer_loop.evals"},
+    # The improver can't reach the release rules that judge its work.
+    "outer_loop.improver": {"outer_loop.experiments", "outer_loop.evals"},
+    "outer_loop.release": {"outer_loop.experiments", "outer_loop.evals"},
+    "outer_loop.viewer": {"outer_loop.experiments", "outer_loop.evals"},
 }
 
 

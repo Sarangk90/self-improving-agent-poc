@@ -1,16 +1,19 @@
 import json
+from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
 
 from outer_loop.evals.dataset import load_dataset
+from outer_loop.workspace import FIRST_VERSION, Workspace
 from research_agent.agent import MAX_STEPS, Agent, Trace
+from research_agent.config import LOOK_FOR_CORRECTIONS, AgentConfig, Memory
 from research_agent.errors import NotAllowedError
 from research_agent.memory import MemorySearch
 from research_agent.model import Budget
 from research_agent.tools import run_tool, tool_schemas
-from research_agent.version import LOOK_FOR_CORRECTIONS, Memory, Version
 
+BASELINE = Workspace().experiments.config(FIRST_VERSION)
 DATA = load_dataset("first-mistake").data
 LOOK_UP = {"company": "Alderpoint", "field": "revenue", "period": "Q2 2031"}
 
@@ -38,9 +41,8 @@ class ToolCallingOpenAI:
         )
 
 
-def ask(client, version: Version | None = None, limit_usd: float = 1.0) -> Trace:
-    version = version or Version()
-    agent = Agent(version, DATA, client, Budget(limit_usd), MemorySearch(client))
+def ask(client, config: AgentConfig = BASELINE, limit_usd: float = 1.0) -> Trace:
+    agent = Agent(config, DATA, client, Budget(limit_usd), MemorySearch(client))
     return agent.ask("What was the revenue?")
 
 
@@ -71,7 +73,7 @@ def test_agent_refuses_an_answer_from_another_model():
 
 
 def test_workflow_step_adds_the_correction_to_the_record():
-    version = Version().with_workflow_step(LOOK_FOR_CORRECTIONS)
+    version = BASELINE.with_workflow_step(LOOK_FOR_CORRECTIONS)
     output = ask(ToolCallingOpenAI(tool_calls=1), version).calls[0]["output"]
     assert "$39.8 million" in output
     assert "$41.2 million" in output
@@ -92,20 +94,20 @@ def test_tools(tool, arguments, expected):
     assert expected in run_tool(tool, arguments, DATA)
 
 
-def test_a_version_decides_what_the_model_sees():
-    version = Version().with_rule("Check twice.").with_tool_descriptions({"query_records": "Old."})
-    assert "- Check twice." in version.system_prompt()
-    descriptions = {tool["name"]: tool["description"] for tool in tool_schemas(version.tools)}
+def test_the_config_decides_what_the_model_sees():
+    config = BASELINE.with_rule("Check twice.").with_tool_descriptions({"query_records": "Old."})
+    assert "- Check twice." in config.system_prompt()
+    descriptions = {tool["name"]: tool["description"] for tool in tool_schemas(config.tools)}
     assert descriptions["query_records"] == "Old."
-    assert descriptions["search_handbook"] == Version().tools["search_handbook"]
+    assert descriptions["search_handbook"] == BASELINE.tools["search_handbook"]
 
 
-def test_every_part_of_a_version_changes_its_hash():
-    first = Version()
-    versions = [
+def test_every_part_of_a_config_changes_its_hash():
+    first = BASELINE
+    configs = [
         first,
-        Version(model="other"),
-        Version(instructions="other"),
+        replace(BASELINE, model="other"),
+        replace(BASELINE, instructions="other"),
         first.with_effort("low"),
         first.with_tool_descriptions({"query_records": "other"}),
         first.with_workflow_step("other"),
@@ -113,4 +115,9 @@ def test_every_part_of_a_version_changes_its_hash():
         first.with_memory(Memory("when", "lesson", 0.3)),
         first.with_memory(Memory("when", "lesson", 0.4)),
     ]
-    assert len({version.hash for version in versions}) == len(versions)
+    assert len({config.hash for config in configs}) == len(configs)
+
+
+def test_a_config_survives_its_file():
+    config = BASELINE.with_memory(Memory("when", 'a "quoted"\nlesson', 0.276))
+    assert AgentConfig.from_toml(config.to_toml()) == config

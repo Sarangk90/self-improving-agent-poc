@@ -16,11 +16,11 @@ from outer_loop.evals.dataset import load_dataset
 from outer_loop.evals.runner import mostly_wrong, run_eval
 from outer_loop.improver.agent import IMPROVER_EFFORT, IMPROVER_MODEL, write_lesson
 from outer_loop.improver.analysis import feedback_on
-from outer_loop.viewer.terminal import heading, show_calls, show_scores, show_version
+from outer_loop.viewer.terminal import heading, show_calls, show_config, show_scores
+from outer_loop.workspace import FIRST_VERSION, Workspace
 from research_agent.errors import NotAllowedError
 from research_agent.memory import MemorySearch
 from research_agent.model import Budget, Model, connect
-from research_agent.version import Version
 
 MAX_USD = 1.0
 
@@ -37,8 +37,8 @@ def main() -> None:
     questions = load_dataset("first-mistake")
 
     heading("1. The agent")
-    agent = Version()
-    show_version(agent)
+    agent = Workspace().experiments.config(FIRST_VERSION)
+    show_config(agent)
 
     heading("2. Ask it seven questions, three times each")
     before = run_eval({"before": agent}, questions, client, budget, memory)["before"]

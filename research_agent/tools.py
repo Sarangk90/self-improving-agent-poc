@@ -1,8 +1,7 @@
 """The four tools the agent can call.
 
 The records database keeps past results as they were first filed. When a company
-corrects a result later, only a press release says so. The descriptions below don't
-mention that, and this gap is what makes the agent fail.
+corrects a result later, only a press release says so.
 """
 
 from __future__ import annotations
@@ -11,14 +10,7 @@ import re
 
 from research_agent.company_data import CompanyData, Record
 
-# What the model sees in version 1. A later version can change these descriptions.
-TOOL_DESCRIPTIONS = {
-    "search_documents": "Search published reports and press releases.",
-    "query_records": "Look up one field for one company and period in the records database.",
-    "search_handbook": "Search the employee handbook.",
-    "search_directory": "Search the staff directory for people and their roles.",
-}
-
+# How to call each tool. What the model reads about a tool is in config.toml.
 TOOL_PARAMETERS = {
     "search_documents": {"query": "Search terms"},
     "query_records": {

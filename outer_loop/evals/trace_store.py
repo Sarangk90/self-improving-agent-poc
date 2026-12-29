@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from research_agent.version_store import now
+from outer_loop.clock import now
 
 # The first runs were saved before each dataset had its own file.
 OLD_DATASETS = {

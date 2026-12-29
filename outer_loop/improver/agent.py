@@ -12,10 +12,10 @@ from dataclasses import dataclass
 from outer_loop.evals.dataset import Dataset
 from outer_loop.improver.analysis import analyze_traces
 from outer_loop.improver.prompt import REWRITE_TOOLS, WRITE_LESSON
+from research_agent.config import AgentConfig
 from research_agent.errors import NotAllowedError
 from research_agent.model import Model
-from research_agent.tools import TOOL_DESCRIPTIONS
-from research_agent.version import Version
+from research_agent.tools import TOOL_PARAMETERS
 
 IMPROVER_MODEL = "gpt-6.3-astra"
 IMPROVER_EFFORT = "medium"
@@ -34,7 +34,7 @@ TOOL_FIELDS = {
         "items": {
             "type": "object",
             "properties": {
-                "tool": {"type": "string", "enum": list(TOOL_DESCRIPTIONS)},
+                "tool": {"type": "string", "enum": list(TOOL_PARAMETERS)},
                 "description": {"type": "string"},
             },
             "required": ["tool", "description"],
@@ -66,16 +66,18 @@ class ToolRewrite:
     descriptions: dict[str, str]
 
 
-def write_lesson(improver: Model, version: Version, rows: list[dict], practice: Dataset) -> Lesson:
-    idea = ask_improver(improver, WRITE_LESSON, LESSON_FIELDS, version, rows, practice)
+def write_lesson(
+    improver: Model, config: AgentConfig, rows: list[dict], practice: Dataset
+) -> Lesson:
+    idea = ask_improver(improver, WRITE_LESSON, LESSON_FIELDS, config, rows, practice)
     refuse_case_details(idea["lesson"] + idea["when"], practice)
     return Lesson(read_diagnosis(idea), idea["lesson"], idea["when"])
 
 
 def rewrite_tools(
-    improver: Model, version: Version, rows: list[dict], practice: Dataset
+    improver: Model, config: AgentConfig, rows: list[dict], practice: Dataset
 ) -> ToolRewrite:
-    idea = ask_improver(improver, REWRITE_TOOLS, TOOL_FIELDS, version, rows, practice)
+    idea = ask_improver(improver, REWRITE_TOOLS, TOOL_FIELDS, config, rows, practice)
     descriptions = {row["tool"]: row["description"] for row in idea["descriptions"]}
     refuse_case_details(" ".join(descriptions.values()), practice)
     return ToolRewrite(read_diagnosis(idea), descriptions)
@@ -85,7 +87,7 @@ def ask_improver(
     improver: Model,
     instructions: str,
     fields: dict,
-    version: Version,
+    config: AgentConfig,
     rows: list[dict],
     practice: Dataset,
 ) -> dict:
@@ -97,7 +99,7 @@ def ask_improver(
     }
     reply = improver.call(
         instructions=instructions,
-        input=json.dumps(analyze_traces(version, rows, practice), indent=1),
+        input=json.dumps(analyze_traces(config, rows, practice), indent=1),
         text={"format": {"type": "json_schema", "name": "idea", "strict": True, "schema": schema}},
     )
     if reply.status != "completed" or not reply.output_text:

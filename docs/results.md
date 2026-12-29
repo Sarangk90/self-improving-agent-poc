@@ -1,7 +1,7 @@
 # What happened in the recorded runs
 
-The versions and traces behind this are in `research_agent/versions/` and
-`outer_loop/evals/traces/`. For how the code works, start with the [README](../README.md).
+The versions and traces behind this are in `outer_loop/experiments/versions/`
+and `outer_loop/evals/traces/`. For how the code works, start with the [README](../README.md).
 
 28 December 2026, agent on `gpt-6.1-terra`, improver on `gpt-6.3-astra`. Every
 question was tried three times.
@@ -41,7 +41,7 @@ corrected figures, uncorrected figures and lookalikes. Compared with v6, most of
 gap (83%) was on lookalikes, where v6 did not look the lesson up. But v6's lookup also
 missed two of the seven "order count" questions, and one of them needed the lesson.
 
-A person approved v6, so it went live.
+Sarang approved v6, so it went live.
 
 **Round 3: a harder final test and two other kinds of change.** A review found that most
 final questions reused the practice wording with another metric. No question after
@@ -65,7 +65,7 @@ v5 had already failed a final test. v8 had failed the check on time, by 1.51x ag
 a limit of 1.5x. Both were measured only to compare.
 
 **The simplest fix did as well as any.** Telling the agent what each tool really holds
-was enough. The `pr` step opened [a pull request](https://github.com/Sarangk90/self-improving-agent-poc/pull/2)
+was enough. The release step opened [a pull request](https://github.com/Sarangk90/self-improving-agent-poc/pull/2)
 to release v7, GitHub replayed the tests, and a person merged it. **v7 is live now.**
 
 **Cost moved a lot from test to test.** No ranking of rule and memory on cost is safe
@@ -81,8 +81,7 @@ from these tests alone:
 **What if the world changes?** `monitor` asks questions from a simulated future in which
 the records team applies corrections itself. v1 gets 18/18. v5, v6, v7 and v8 all get
 0/18. A change that passed every test becomes harmful without anyone touching the
-agent. [rollback-demo.txt](rollback-demo.txt) shows the rollback, run in a
-copy of this repo.
+agent. Steps 7 and 8 in the [README](../README.md) let you try that and the rollback yourself.
 
 **Round 4: a good agent that can still improve.** The first goal asks for 10 points more
 right answers, so nothing can pass once the live version is over 90%. We added a second
@@ -119,8 +118,8 @@ the simulated change, the static agent was the only one that got anything right.
 
 | Practice | How it works here |
 |---|---|
-| Version everything that changes behaviour | One file holds the model, effort, instructions, tool descriptions, rules, memories, lookup threshold and workflow steps. `research_agent/version.py` |
-| Versions are never edited | A hash is stored with each version, and an edited file is refused |
+| Version everything that changes behaviour | One file holds the model, effort, instructions, tool descriptions, rules, memories, lookup threshold and workflow steps. `research_agent/config.toml` |
+| Versions are never edited | A hash is stored with each version, and an edited file is refused. `outer_loop/experiments/` |
 | Tie evidence to the exact version | Approval needs a passed check and final test with the same hash, measured against what is live now |
 | Keep the improver away from the tests | It sees practice questions only. `outer_loop/improver/agent.py` |
 | Split by kind of question | Practice, check and final use different companies and different kinds of figure. `outer_loop/evals/datasets/` |
@@ -128,8 +127,9 @@ the simulated change, the static agent was the only one that got anything right.
 | Set limits first | Both sets of limits in `outer_loop/release/gate.py` were committed before the first run that used them |
 | Check more than accuracy | Regressions, cost, time and a rollback drill all have to pass |
 | Keep case details out of lessons | A lesson that names a company or repeats a figure is refused |
-| A person approves | `approve` needs a name, and `research_agent/versions/log.json` keeps it. With `pr`, the person who merges approves. `outer_loop/release/pull_request.py` |
-| Check the rules again before a merge | GitHub scores every saved answer again, applies the limits again and replays the log. A change of the live version must come alone, so it can't loosen the rules it needs. `loop.py verify` |
+| A person approves | A release is a pull request that changes `config.toml`. The person who merges it approves, and Git keeps the record. `outer_loop/release/pull_request.py` |
+| Rolling back is quick | It restores the config that was live before, and needs no new tests. `outer_loop/release/live_config.py` |
+| Check the rules again before a merge | GitHub scores every saved answer again, and applies the limits again. A new live config must come alone, so it can't loosen the rules it needs. `loop.py verify` |
 | Make every decision visible | `loop.py traces` shows each tool call, two versions side by side |
 | Keep testing after release | `monitor` compares the version with the one it came from |
 

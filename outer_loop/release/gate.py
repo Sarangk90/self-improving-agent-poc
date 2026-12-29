@@ -8,12 +8,11 @@ from __future__ import annotations
 
 import random
 import tempfile
+from pathlib import Path
 from statistics import mean
 
 from outer_loop.evals.runner import mostly_right, share_right, summarize
-from outer_loop.release.approval import rollback, start
-from research_agent.version import Version
-from research_agent.version_store import VersionStore
+from research_agent.config import AgentConfig, load_config
 
 # The normal goal: get more answers right.
 BETTER = {
@@ -42,8 +41,8 @@ RESAMPLES = 4000
 
 
 def judge(
-    old_version: Version,
-    new_version: Version,
+    old_config: AgentConfig,
+    new_config: AgentConfig,
     old_rows: list[dict],
     new_rows: list[dict],
     limits: dict,
@@ -62,7 +61,7 @@ def judge(
         judge_ratio("time", old["median_seconds"], new["median_seconds"], limits["max_time"]),
         rule(
             "rollback works",
-            rollback_works(old_version, new_version),
+            rollback_works(old_config, new_config),
             "tested",
             "same version back",
         ),
@@ -152,13 +151,12 @@ def share_of_resamples_above(least: float, changes: list[float]) -> float:
     return mean(above)
 
 
-def rollback_works(old: Version, new: Version) -> bool:
-    """Practise the rollback in a temporary folder: does it bring back exactly the old version?"""
+def rollback_works(old: AgentConfig, new: AgentConfig) -> bool:
+    """Practise it on a file of our own: does writing the old config bring back exactly that?"""
     with tempfile.TemporaryDirectory() as folder:
-        store = VersionStore(folder)
-        old_name = store.add(old, None, "drill", "old")
-        start(store, old_name)
-        new_name = store.add(new, old_name, "drill", "new")
-        store.add_to_log("approve", new_name, "drill", "new")
-        restored = rollback(store, "drill", "drill")
-        return restored == store.live() == old_name and store.get(restored).hash == old.hash
+        path = Path(folder) / "config.toml"
+        for config in (new, old):
+            path.write_text(config.to_toml())
+            if load_config(path).hash != config.hash:
+                return False
+    return True
