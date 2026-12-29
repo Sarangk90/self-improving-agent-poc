@@ -61,7 +61,7 @@ def test_agent_stops_after_the_last_step():
 
 
 def test_agent_stops_at_the_spending_limit():
-    with pytest.raises(NotAllowedError, match="Stopped"):
+    with pytest.raises(NotAllowedError, match="the limit is"):
         ask(ToolCallingOpenAI(tool_calls=2), limit_usd=0.001)
 
 
