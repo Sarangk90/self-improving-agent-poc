@@ -112,7 +112,8 @@ v5 had already failed a final test. v8 had failed the check on time, by 1.51x ag
 a limit of 1.5x. Both were measured only to compare.
 
 **The simplest fix did as well as any.** Telling the agent what each tool really holds
-was enough. v6 is still live. Replacing it with v7 is a decision for a person.
+was enough. The `pr` step opened [a pull request](https://github.com/Sarangk90/self-improving-agent-poc/pull/2)
+to release v7, GitHub replayed the tests, and a person merged it. **v7 is live now.**
 
 **Cost moved a lot from test to test.** No ranking of rule and memory on cost is safe
 from these tests alone:
@@ -145,7 +146,7 @@ v9 is v7 with low reasoning effort instead of medium.
 
 The cost limit is 0.9x, so v9 only just passed and might fail on another run. The final
 used new figures, but the same kinds of question as round 3. v9 was tested against v7,
-so it can go live only after v7 does.
+which is live now, so it can be released next if a person decides to.
 
 ## Which kind of change?
 

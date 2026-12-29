@@ -1,8 +1,8 @@
-$ uv run loop.py monitor v6
+$ uv run loop.py monitor v7
   v1: 100% right
-  v6: 0% right
+  v7: 0% right
 
-$ uv run loop.py rollback --by Demo --reason "The records now include corrections, so the lesson is stale"
+$ uv run loop.py rollback --by Demo --reason "The records now include corrections, so the change is stale"
 v1 is live again.
 
 $ uv run loop.py history
@@ -14,9 +14,12 @@ $ uv run loop.py history
   v6  43d76cc3d0  from v1   by gpt-6.3-astra: Lesson as a memory. The agent accepted financial figures from query_records without checking for subsequ
   v7  e0c4171910  from v1   by gpt-6.3-astra: New tool descriptions. The agent treated historical financial figures from query_records as definitive w
   v8  337214014c  from v1   by Claude: Hand-written workflow step: code always looks for corrections.
+  v9  238118b2dc  from v7   by Claude: Same agent with low reasoning effort.
 
 Changes of the live version:
   2026-12-28T15:52:10+00:00  start    v1  by setup: baseline
   2026-12-28T16:07:32+00:00  approve  v6  by Sarang: Lesson as a memory. The agent accepted financial figures from query_records without checking for 
-  2026-12-28T16:35:33+00:00  rollback v1  by Demo: The records now include corrections, so the lesson is stale
+  2026-12-28T17:13:31+00:00  rollback v1  by merge of release/v7: Makes room for v7, which was tested against v1.
+  2026-12-28T17:13:31+00:00  approve  v7  by merge of release/v7: New tool descriptions. The agent treated historical financial figures from query_rec
+  2026-12-29T03:34:14+00:00  rollback v1  by Demo: The records now include corrections, so the change is stale
 
