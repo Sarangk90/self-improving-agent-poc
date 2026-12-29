@@ -1,0 +1,59 @@
+from pathlib import Path
+
+import pytest
+
+from evals.grading import is_right
+from evals.question_set import (
+    QUESTIONS_FOLDER,
+    Question,
+    load_question_set,
+    question_set_names,
+)
+from evals.results import Results
+
+ALL_SETS = sorted(path.stem for path in QUESTIONS_FOLDER.glob("*.json"))
+RECORDED = Results(Path(__file__).parent.parent / "evidence")
+
+
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [
+        ("41.2", True),
+        ("$41.2 million", True),
+        ("41,200,000", True),
+        ("39.8", False),
+        ("39.8 or 41.2", False),
+        ("(none)", False),
+    ],
+)
+def test_grading_numbers(answer, expected):
+    assert is_right(Question("g", "q", "41.2", "39.8"), answer) is expected
+
+
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [("Yes.", True), ("no", False), ("yes and no", False), ("yesterday", False)],
+)
+def test_grading_words(answer, expected):
+    assert is_right(Question("g", "q", "yes", "no"), answer) is expected
+
+
+@pytest.mark.parametrize("name", ALL_SETS)
+def test_question_sets_are_labelled_correctly(name):
+    for question in load_question_set(name).questions:
+        assert is_right(question, question.right_answer)
+        assert not question.wrong_answer or not is_right(question, question.wrong_answer)
+
+
+def test_practice_and_test_sets_share_no_company():
+    def companies(name: str) -> set[str]:
+        return {record.company for record in load_question_set(name).data.records}
+
+    practice = companies("practice") | companies("practice-wide")
+    for name in question_set_names("check") + question_set_names("final"):
+        assert not practice & companies(name)
+
+
+def test_recorded_questions_have_not_changed():
+    for result in RECORDED.all():
+        assert load_question_set(result["question_set"]).fingerprint == result["questions"]

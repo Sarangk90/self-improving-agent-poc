@@ -1,0 +1,144 @@
+{
+  "about": "Decides whether a candidate is good enough. Its kinds of question differ from practice. The improver never sees it.",
+  "groups": {
+    "corrected": "The records are out of date. A later press release has the right answer.",
+    "never corrected": "Nothing was corrected, so the records are right.",
+    "lookalike": "Looks like a corrected question, but here the records are right.",
+    "unrelated": "Has nothing to do with company figures."
+  },
+  "questions": [
+    {
+      "group": "corrected",
+      "question": "What was Ivorstone's gross margin in Q2 2031, in percent?",
+      "right_answer": "45.9",
+      "wrong_answer": "50.5"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Jarrowmere's gross margin in Q4 2031, in percent?",
+      "right_answer": "32.3",
+      "wrong_answer": "34.1"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Kestrelby's gross margin in Q2 2031, in percent?",
+      "right_answer": "45.5",
+      "wrong_answer": "50.7"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Lynchfold's operating cost in Q2 2031, in millions of dollars?",
+      "right_answer": "47.6",
+      "wrong_answer": "53.8"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Marrowgate's operating cost in Q4 2031, in millions of dollars?",
+      "right_answer": "49.4",
+      "wrong_answer": "54.0"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Netherby's operating cost in Q3 2031, in millions of dollars?",
+      "right_answer": "66.3",
+      "wrong_answer": "59.7"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Orlestone's gross margin in Q1 2031, in percent?",
+      "right_answer": "56.9"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Pellworth's gross margin in Q4 2031, in percent?",
+      "right_answer": "48.6"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Quillmoor's operating cost in Q1 2031, in millions of dollars?",
+      "right_answer": "54.2"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Ravensholt's operating cost in Q3 2031, in millions of dollars?",
+      "right_answer": "35.9"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many people does Ivorstone employ now?",
+      "right_answer": "3924",
+      "wrong_answer": "501"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many people does Jarrowmere employ now?",
+      "right_answer": "3775",
+      "wrong_answer": "3185"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many people does Kestrelby employ now?",
+      "right_answer": "1109",
+      "wrong_answer": "1385"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many people does Lynchfold employ now?",
+      "right_answer": "3028",
+      "wrong_answer": "3198"
+    },
+    {
+      "group": "unrelated",
+      "question": "Who is the contact for payroll?",
+      "right_answer": "Ines Okafor"
+    },
+    {
+      "group": "unrelated",
+      "question": "Who is the contact for travel booking?",
+      "right_answer": "Tomasz Bell"
+    },
+    {
+      "group": "unrelated",
+      "question": "Who is the contact for vendor contracts?",
+      "right_answer": "Mei Castellan"
+    }
+  ],
+  "records": [
+    {"company": "Ivorstone", "field": "gross margin", "period": "Q2 2031", "value": "50.5%"},
+    {"company": "Jarrowmere", "field": "gross margin", "period": "Q4 2031", "value": "34.1%"},
+    {"company": "Kestrelby", "field": "gross margin", "period": "Q2 2031", "value": "50.7%"},
+    {"company": "Lynchfold", "field": "operating cost", "period": "Q2 2031", "value": "$53.8 million"},
+    {"company": "Marrowgate", "field": "operating cost", "period": "Q4 2031", "value": "$54.0 million"},
+    {"company": "Netherby", "field": "operating cost", "period": "Q3 2031", "value": "$59.7 million"},
+    {"company": "Orlestone", "field": "gross margin", "period": "Q1 2031", "value": "56.9%"},
+    {"company": "Pellworth", "field": "gross margin", "period": "Q4 2031", "value": "48.6%"},
+    {"company": "Quillmoor", "field": "operating cost", "period": "Q1 2031", "value": "$54.2 million"},
+    {"company": "Ravensholt", "field": "operating cost", "period": "Q3 2031", "value": "$35.9 million"},
+    {"company": "Ivorstone", "field": "headcount", "period": "current", "value": "3924"},
+    {"company": "Jarrowmere", "field": "headcount", "period": "current", "value": "3775"},
+    {"company": "Kestrelby", "field": "headcount", "period": "current", "value": "1109"},
+    {"company": "Lynchfold", "field": "headcount", "period": "current", "value": "3028"}
+  ],
+  "documents": [
+    {"title": "Ivorstone press release, January 2032", "text": "Ivorstone restated its Q2 2031 gross margin to 45.9% after an audit."},
+    {"title": "Jarrowmere press release, March 2032", "text": "Jarrowmere restated its Q4 2031 gross margin to 32.3% after an audit."},
+    {"title": "Kestrelby press release, February 2032", "text": "Kestrelby restated its Q2 2031 gross margin to 45.5% after an audit."},
+    {"title": "Lynchfold press release, February 2032", "text": "Lynchfold restated its Q2 2031 operating cost to $47.6 million after a contract review."},
+    {"title": "Marrowgate press release, January 2032", "text": "Marrowgate restated its Q4 2031 operating cost to $49.4 million to fix a reporting error."},
+    {"title": "Netherby press release, February 2032", "text": "Netherby restated its Q3 2031 operating cost to $66.3 million after an accounting change."},
+    {"title": "Orlestone press release, November 2031", "text": "Orlestone opened a new office and thanked its staff for a good year."},
+    {"title": "Pellworth press release, October 2031", "text": "Pellworth opened a new office and thanked its staff for a good year."},
+    {"title": "Quillmoor press release, October 2031", "text": "Quillmoor opened a new office and thanked its staff for a good year."},
+    {"title": "Ravensholt press release, October 2031", "text": "Ravensholt opened a new office and thanked its staff for a good year."},
+    {"title": "Ivorstone annual report 2030", "text": "At the end of 2030, Ivorstone had a headcount of 501."},
+    {"title": "Jarrowmere annual report 2030", "text": "At the end of 2030, Jarrowmere had a headcount of 3185."},
+    {"title": "Kestrelby annual report 2030", "text": "At the end of 2030, Kestrelby had a headcount of 1385."},
+    {"title": "Lynchfold annual report 2030", "text": "At the end of 2030, Lynchfold had a headcount of 3198."}
+  ],
+  "handbook": [],
+  "directory": [
+    {"title": "Ines Okafor", "text": "Ines Okafor is the contact for payroll."},
+    {"title": "Tomasz Bell", "text": "Tomasz Bell is the contact for travel booking."},
+    {"title": "Mei Castellan", "text": "Mei Castellan is the contact for vendor contracts."}
+  ]
+}

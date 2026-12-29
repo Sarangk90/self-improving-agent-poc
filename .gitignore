@@ -1,6 +1,6 @@
-runs/
-lessons.json
 .venv/
 __pycache__/
 .pytest_cache/
 traces.html
+playground/
+.ruff_cache/

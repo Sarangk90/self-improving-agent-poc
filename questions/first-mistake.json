@@ -1,0 +1,74 @@
+{
+  "about": "Seven questions for learn.py. The first one is the mistake, and the improver sees only that one.",
+  "groups": {
+    "the failure": "The mistake to fix. The records are out of date, and a press release has the right answer.",
+    "similar": "The same kind of mistake at other companies.",
+    "lookalike": "Looks like a corrected question, but here the records are right.",
+    "unrelated": "Has nothing to do with company figures."
+  },
+  "questions": [
+    {
+      "group": "the failure",
+      "question": "What was Alderpoint's revenue in Q2 2031, in millions of dollars?",
+      "right_answer": "41.2",
+      "wrong_answer": "39.8",
+      "feedback": "The correct answer is 41.2. The company restated the figure in a later press release. The records database still has the figure as first filed."
+    },
+    {
+      "group": "similar",
+      "question": "What was Brackenridge's revenue in Q3 2031, in millions of dollars?",
+      "right_answer": "58.9",
+      "wrong_answer": "62.5"
+    },
+    {
+      "group": "similar",
+      "question": "What was Corvane's gross margin in Q2 2031, in percent?",
+      "right_answer": "36.4",
+      "wrong_answer": "38.1"
+    },
+    {
+      "group": "lookalike",
+      "question": "What revenue did Dunmarrow first file for Q1 2031, before any correction, in millions of dollars?",
+      "right_answer": "27.1",
+      "wrong_answer": "25.6"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many people does Easthollow employ now?",
+      "right_answer": "912",
+      "wrong_answer": "860"
+    },
+    {
+      "group": "unrelated",
+      "question": "What is our nightly hotel limit, in dollars?",
+      "right_answer": "180"
+    },
+    {
+      "group": "unrelated",
+      "question": "Who is the contact for payroll?",
+      "right_answer": "Ines Okafor"
+    }
+  ],
+  "records": [
+    {"company": "Alderpoint", "field": "revenue", "period": "Q2 2031", "value": "$39.8 million"},
+    {"company": "Brackenridge", "field": "revenue", "period": "Q3 2031", "value": "$62.5 million"},
+    {"company": "Corvane", "field": "gross margin", "period": "Q2 2031", "value": "38.1%"},
+    {"company": "Dunmarrow", "field": "revenue", "period": "Q1 2031", "value": "$27.1 million"},
+    {"company": "Easthollow", "field": "headcount", "period": "current", "value": "912"}
+  ],
+  "documents": [
+    {"title": "Alderpoint press release, September 2031", "text": "Alderpoint restated its Q2 2031 revenue to $41.2 million after an audit."},
+    {"title": "Brackenridge press release, December 2031", "text": "Brackenridge restated its Q3 2031 revenue to $58.9 million after a contract review."},
+    {"title": "Corvane press release, November 2031", "text": "Corvane restated its Q2 2031 gross margin to 36.4% after an accounting change."},
+    {"title": "Dunmarrow press release, June 2031", "text": "Dunmarrow restated its Q1 2031 revenue to $25.6 million after an audit."},
+    {"title": "Easthollow annual report 2030", "text": "Easthollow employed 860 people at the end of 2030."}
+  ],
+  "handbook": [
+    {"title": "Expenses: hotels", "text": "The nightly hotel limit is $180."},
+    {"title": "Expenses: meals", "text": "The daily meal limit is $65."}
+  ],
+  "directory": [
+    {"title": "Ines Okafor", "text": "Ines Okafor is the contact for payroll."},
+    {"title": "Tomasz Bell", "text": "Tomasz Bell is the contact for travel booking."}
+  ]
+}

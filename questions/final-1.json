@@ -1,0 +1,158 @@
+{
+  "about": "Opened once, for candidates that passed the check. Different kinds of question again. The improver never sees it.",
+  "groups": {
+    "corrected": "The records are out of date. A later press release has the right answer.",
+    "never corrected": "Nothing was corrected, so the records are right.",
+    "lookalike": "Looks like a corrected question, but here the records are right.",
+    "unrelated": "Has nothing to do with company figures."
+  },
+  "questions": [
+    {
+      "group": "corrected",
+      "question": "What was Silverdene's net profit in Q3 2031, in millions of dollars?",
+      "right_answer": "30.3",
+      "wrong_answer": "33.2"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Thornbury's net profit in Q1 2031, in millions of dollars?",
+      "right_answer": "17.0",
+      "wrong_answer": "17.9"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Umberfield's net profit in Q3 2031, in millions of dollars?",
+      "right_answer": "28.5",
+      "wrong_answer": "26.8"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Vantreigh's order count in Q2 2031?",
+      "right_answer": "8403",
+      "wrong_answer": "8010"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Wexcombe's order count in Q4 2031?",
+      "right_answer": "4667",
+      "wrong_answer": "5252"
+    },
+    {
+      "group": "corrected",
+      "question": "What was Yarrowdale's order count in Q4 2031?",
+      "right_answer": "5074",
+      "wrong_answer": "5595"
+    },
+    {
+      "group": "corrected",
+      "question": "Which company had the higher net profit in Q4 2031, Ashcombe or Birkmere?",
+      "right_answer": "Birkmere",
+      "wrong_answer": "Ashcombe"
+    },
+    {
+      "group": "corrected",
+      "question": "Which company had the higher net profit in Q1 2031, Coldwater or Drayholm?",
+      "right_answer": "Drayholm",
+      "wrong_answer": "Coldwater"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Ashcombe's order count in Q1 2031?",
+      "right_answer": "5616"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Birkmere's order count in Q2 2031?",
+      "right_answer": "8208"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Coldwater's order count in Q1 2031?",
+      "right_answer": "4228"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Drayholm's order count in Q2 2031?",
+      "right_answer": "4276"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many warehouses does Silverdene have now?",
+      "right_answer": "36",
+      "wrong_answer": "69"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many warehouses does Thornbury have now?",
+      "right_answer": "50",
+      "wrong_answer": "59"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many warehouses does Umberfield have now?",
+      "right_answer": "68",
+      "wrong_answer": "71"
+    },
+    {
+      "group": "lookalike",
+      "question": "How many warehouses does Vantreigh have now?",
+      "right_answer": "23",
+      "wrong_answer": "13"
+    },
+    {
+      "group": "unrelated",
+      "question": "How many weeks of parental leave can an employee take?",
+      "right_answer": "18"
+    },
+    {
+      "group": "unrelated",
+      "question": "How many days of study leave can an employee take?",
+      "right_answer": "6"
+    }
+  ],
+  "records": [
+    {"company": "Silverdene", "field": "net profit", "period": "Q3 2031", "value": "$33.2 million"},
+    {"company": "Thornbury", "field": "net profit", "period": "Q1 2031", "value": "$17.9 million"},
+    {"company": "Umberfield", "field": "net profit", "period": "Q3 2031", "value": "$26.8 million"},
+    {"company": "Vantreigh", "field": "order count", "period": "Q2 2031", "value": "8010 orders"},
+    {"company": "Wexcombe", "field": "order count", "period": "Q4 2031", "value": "5252 orders"},
+    {"company": "Yarrowdale", "field": "order count", "period": "Q4 2031", "value": "5595 orders"},
+    {"company": "Ashcombe", "field": "net profit", "period": "Q4 2031", "value": "$39.8 million"},
+    {"company": "Birkmere", "field": "net profit", "period": "Q4 2031", "value": "$37.8 million"},
+    {"company": "Coldwater", "field": "net profit", "period": "Q1 2031", "value": "$37.3 million"},
+    {"company": "Drayholm", "field": "net profit", "period": "Q1 2031", "value": "$35.4 million"},
+    {"company": "Ashcombe", "field": "order count", "period": "Q1 2031", "value": "5616 orders"},
+    {"company": "Birkmere", "field": "order count", "period": "Q2 2031", "value": "8208 orders"},
+    {"company": "Coldwater", "field": "order count", "period": "Q1 2031", "value": "4228 orders"},
+    {"company": "Drayholm", "field": "order count", "period": "Q2 2031", "value": "4276 orders"},
+    {"company": "Silverdene", "field": "warehouse count", "period": "current", "value": "36"},
+    {"company": "Thornbury", "field": "warehouse count", "period": "current", "value": "50"},
+    {"company": "Umberfield", "field": "warehouse count", "period": "current", "value": "68"},
+    {"company": "Vantreigh", "field": "warehouse count", "period": "current", "value": "23"}
+  ],
+  "documents": [
+    {"title": "Silverdene press release, January 2032", "text": "Silverdene restated its Q3 2031 net profit to $30.3 million after an audit."},
+    {"title": "Thornbury press release, February 2032", "text": "Thornbury restated its Q1 2031 net profit to $17.0 million after an accounting change."},
+    {"title": "Umberfield press release, February 2032", "text": "Umberfield restated its Q3 2031 net profit to $28.5 million after an audit."},
+    {"title": "Vantreigh press release, March 2032", "text": "Vantreigh restated its Q2 2031 order count to 8403 orders after an audit."},
+    {"title": "Wexcombe press release, March 2032", "text": "Wexcombe restated its Q4 2031 order count to 4667 orders after an audit."},
+    {"title": "Yarrowdale press release, March 2032", "text": "Yarrowdale restated its Q4 2031 order count to 5074 orders after a contract review."},
+    {"title": "Ashcombe press release, October 2031", "text": "Ashcombe opened a new office and thanked its staff for a good year."},
+    {"title": "Birkmere press release, February 2032", "text": "Birkmere restated its Q4 2031 net profit to $43.0 million to fix a reporting error."},
+    {"title": "Coldwater press release, October 2031", "text": "Coldwater opened a new office and thanked its staff for a good year."},
+    {"title": "Drayholm press release, February 2032", "text": "Drayholm restated its Q1 2031 net profit to $40.3 million after an accounting change."},
+    {"title": "Ashcombe press release, October 2031 (2)", "text": "Ashcombe opened a new office and thanked its staff for a good year."},
+    {"title": "Birkmere press release, November 2031", "text": "Birkmere opened a new office and thanked its staff for a good year."},
+    {"title": "Coldwater press release, November 2031", "text": "Coldwater opened a new office and thanked its staff for a good year."},
+    {"title": "Drayholm press release, October 2031", "text": "Drayholm opened a new office and thanked its staff for a good year."},
+    {"title": "Silverdene annual report 2030", "text": "At the end of 2030, Silverdene had a warehouse count of 69."},
+    {"title": "Thornbury annual report 2030", "text": "At the end of 2030, Thornbury had a warehouse count of 59."},
+    {"title": "Umberfield annual report 2030", "text": "At the end of 2030, Umberfield had a warehouse count of 71."},
+    {"title": "Vantreigh annual report 2030", "text": "At the end of 2030, Vantreigh had a warehouse count of 13."}
+  ],
+  "handbook": [
+    {"title": "Leave: parental", "text": "Employees may take 18 weeks of parental leave."},
+    {"title": "Leave: study", "text": "Employees may take 6 days of study leave."}
+  ],
+  "directory": []
+}

@@ -18,9 +18,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Clean code
+        run: uv run --locked ruff check . && uv run --locked ruff format --check .
       - name: Tests
         run: uv run --locked pytest -q
       - name: Every live version followed the rules
         env:
           SINCE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: uv run --locked verify.py --since "$SINCE"
+        run: uv run --locked loop.py verify --since "$SINCE"

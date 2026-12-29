@@ -1,22 +1,31 @@
-$ uv run loop.py monitor v6
+$ uv run loop.py monitor v7
+New questions, after the records team began applying corrections:
   v1: 100% right
-  v6: 0% right
+  v7: 0% right
+v7 now does worse than v1. Roll it back.
 
-$ uv run loop.py rollback --by Demo --reason "The records now include corrections, so the lesson is stale"
+$ uv run loop.py rollback --by Demo --reason "The records now include corrections, so the change is stale"
 v1 is live again.
 
 $ uv run loop.py history
-* v1  9de80c8594  from -    by setup: Baseline.
-  v2  bcb780e822  from v1   by gpt-6.3-astra: Lesson as a rule. The agent accepted the records database's revenue figure without checking for later re
-  v3  de3e8671f1  from v1   by gpt-6.3-astra: Lesson as a memory. The agent accepted the records database's revenue figure without checking for later 
-  v4  f5840723e9  from v1   by Claude: Hand-written lesson as a rule.
-  v5  07dc651645  from v1   by gpt-6.3-astra: Lesson as a rule. The agent accepted financial figures from query_records without checking for subsequen
-  v6  43d76cc3d0  from v1   by gpt-6.3-astra: Lesson as a memory. The agent accepted financial figures from query_records without checking for subsequ
-  v7  e0c4171910  from v1   by gpt-6.3-astra: New tool descriptions. The agent treated historical financial figures from query_records as definitive w
-  v8  337214014c  from v1   by Claude: Hand-written workflow step: code always looks for corrections.
+Versions
+--------
+* v1  from -   by setup: Baseline.
+  v2  from v1  by gpt-6.3-astra: Lesson as a rule. The agent accepted the records database's revenue figure...
+  v3  from v1  by gpt-6.3-astra: Lesson as a memory. The agent accepted the records database's revenue figu...
+  v4  from v1  by Claude: Hand-written lesson as a rule.
+  v5  from v1  by gpt-6.3-astra: Lesson as a rule. The agent accepted financial figures from query_records ...
+  v6  from v1  by gpt-6.3-astra: Lesson as a memory. The agent accepted financial figures from query_record...
+  v7  from v1  by gpt-6.3-astra: New tool descriptions. The agent treated historical financial figures from...
+  v8  from v1  by Claude: Hand-written workflow step: code always looks for corrections.
+  v9  from v7  by Claude: Same agent with low reasoning effort.
 
-Changes of the live version:
-  2026-12-28T15:52:10+00:00  start    v1  by setup: baseline
-  2026-12-28T16:07:32+00:00  approve  v6  by Sarang: Lesson as a memory. The agent accepted financial figures from query_records without checking for 
-  2026-12-28T16:35:33+00:00  rollback v1  by Demo: The records now include corrections, so the lesson is stale
+* is live
 
+Changes of the live version
+---------------------------
+2026-12-28T15:52:10+00:00  start    v1  by setup
+2026-12-28T16:07:32+00:00  approve  v6  by Sarang
+2026-12-28T17:13:31+00:00  rollback v1  by merge of release/v7
+2026-12-28T17:13:31+00:00  approve  v7  by merge of release/v7
+2026-12-29T06:46:27+00:00  rollback v1  by Demo
