@@ -9,9 +9,10 @@ from types import SimpleNamespace as NS
 
 import pytest
 
+import gate
 import loop
 import questions
-from gate import CHECK_CORRECTIONS, add_workflow, judge
+from gate import CHEAPER, CHECK_CORRECTIONS, add_workflow, judge
 from grading import is_right
 from research_agent import Trace
 from versions import Memory, Store, Version
@@ -58,7 +59,7 @@ class Scripted:
 def make(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     # Timing of a stand-in is noise.
-    monkeypatch.setitem(loop.RULES, "max_time", 1e9)
+    monkeypatch.setitem(gate.RULES, "max_time", 1e9)
 
     def go(**kw):
         store = Store()
@@ -101,9 +102,9 @@ def test_a_failed_final_is_never_forgotten(make, monkeypatch):
     s.practice()
     s.propose()
     s.test("check", ["v2", "v3"])
-    monkeypatch.setitem(loop.RULES, "max_cost", 0.1)
+    monkeypatch.setitem(gate.RULES, "max_cost", 0.1)
     s.test("final", ["v2"])
-    monkeypatch.setitem(loop.RULES, "max_cost", 1.5)
+    monkeypatch.setitem(gate.RULES, "max_cost", 1.5)
     s.seed = 2
     with pytest.raises(SystemExit, match="second try"):
         s.test("final", ["v2"])
@@ -160,6 +161,33 @@ def test_expensive_candidate_is_rejected(make):
     s.propose()
     rules = s.test("check", ["v2"])["results"]["v2"]["rules"]
     assert [r["rule"] for r in rules if not r["passed"]] == ["cost"]
+
+
+def rows(rights, usd=1.0):
+    """One row per question, with the number of right answers out of three."""
+    return [{"group": "g", "question": str(i), "tries": [{"right": k < n, "usd": usd, "seconds": 1, "memories": 0, "calls": []} for k in range(3)]} for i, n in enumerate(rights)]
+
+
+def failed(new, old=rows([3] * 20), rules=CHEAPER):
+    return {r["rule"] for r in judge(Version(), Version(effort="low"), old, new, rules) if not r["passed"]}
+
+
+def test_cheaper_goal_lets_a_good_agent_improve():
+    assert "more right answers" in failed(rows([3] * 20, 0.5), rules=gate.RULES)
+    assert not failed(rows([3] * 20, 0.5))
+    assert failed(rows([3] * 20, 0.95)) == {"cost"}
+    assert "saving is not luck" in failed(rows([3] * 20, 1.0))
+    assert not failed(rows([2] + [3] * 19, 0.5))
+    assert {"as many right answers", "no hidden loss", "nothing broken"} <= failed(rows([0] + [3] * 19, 0.5))
+
+
+def test_a_version_keeps_its_goal(make):
+    s = make()
+    v = s.propose_effort("low", "me")
+    assert s.store.get(v).effort == "low"
+    s.test("check", [v])
+    with pytest.raises(SystemExit, match="second chance"):
+        s.test("check", [v], goal="cheaper")
 
 
 def test_check_set_wears_out(make, monkeypatch):

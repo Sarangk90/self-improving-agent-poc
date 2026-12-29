@@ -1,0 +1,4283 @@
+{
+ "at": "2026-12-28T17:19:41+00:00",
+ "set": "final",
+ "source": "final2",
+ "questions": "8b4ef7a039",
+ "seed": 2,
+ "repeats": 3,
+ "goal": "cheaper",
+ "limits": {
+  "max_loss": 0.02,
+  "max_likely_loss": 0.06,
+  "confidence": 0.95,
+  "max_broken": 0,
+  "max_group_drop": 0.1,
+  "max_cost": 0.9,
+  "max_time": 1.1
+ },
+ "baseline": {
+  "version": "v7",
+  "hash": "e0c4171910",
+  "summary": {
+   "right": 1,
+   "groups": {
+    "corrected": {
+     "right": 24,
+     "tries": 24,
+     "memory_used": 0
+    },
+    "never corrected": {
+     "right": 12,
+     "tries": 12,
+     "memory_used": 0
+    },
+    "originally filed": {
+     "right": 12,
+     "tries": 12,
+     "memory_used": 0
+    },
+    "lookalike": {
+     "right": 9,
+     "tries": 9,
+     "memory_used": 0
+    },
+    "unrelated": {
+     "right": 9,
+     "tries": 9,
+     "memory_used": 0
+    }
+   },
+   "usd_per_question": 0.001575,
+   "median_seconds": 3.56,
+   "calls_per_question": 2.38
+  }
+ },
+ "results": {
+  "v9": {
+   "hash": "238118b2dc",
+   "passed": true,
+   "rules": [
+    {
+     "rule": "as many right answers",
+     "passed": true,
+     "found": "+0.0%",
+     "limit": "-2%"
+    },
+    {
+     "rule": "no hidden loss",
+     "passed": true,
+     "found": "100%",
+     "limit": "95%"
+    },
+    {
+     "rule": "saving is not luck",
+     "passed": true,
+     "found": "100%",
+     "limit": "95%"
+    },
+    {
+     "rule": "nothing broken",
+     "passed": true,
+     "found": "0 broken",
+     "limit": "0",
+     "questions": []
+    },
+    {
+     "rule": "no group got worse",
+     "passed": true,
+     "found": "corrected -0%",
+     "limit": "-10%"
+    },
+    {
+     "rule": "cost",
+     "passed": true,
+     "found": "0.90x",
+     "limit": "0.9x"
+    },
+    {
+     "rule": "time",
+     "passed": true,
+     "found": "0.85x",
+     "limit": "1.1x"
+    },
+    {
+     "rule": "rollback works",
+     "passed": true,
+     "found": "tested",
+     "limit": "same version back"
+    }
+   ],
+   "summary": {
+    "right": 1,
+    "groups": {
+     "corrected": {
+      "right": 24,
+      "tries": 24,
+      "memory_used": 0
+     },
+     "never corrected": {
+      "right": 12,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "originally filed": {
+      "right": 12,
+      "tries": 12,
+      "memory_used": 0
+     },
+     "lookalike": {
+      "right": 9,
+      "tries": 9,
+      "memory_used": 0
+     },
+     "unrelated": {
+      "right": 9,
+      "tries": 9,
+      "memory_used": 0
+     }
+    },
+    "usd_per_question": 0.001414,
+    "median_seconds": 3.01,
+    "calls_per_question": 2.14
+   }
+  }
+ },
+ "references": {},
+ "runs": {
+  "v7": [
+   {
+    "group": "corrected",
+    "question": "Add up Aldermoor's energy cost for the first two quarters of 2031. How many millions of dollars is that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$46.4 million",
+      "status": "completed",
+      "route": "query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001906,
+      "seconds": 6.188718452000046,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Aldermoor | energy cost | Q1 2031 | $17.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Aldermoor | energy cost | Q2 2031 | $27.4 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Aldermoor energy cost Q1 Q2 2031 restatement correction revised"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$46.4 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.001735,
+      "seconds": 3.6219333359999837,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Aldermoor energy cost first second quarter Q1 Q2 2031 corrections restatements revised"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Aldermoor | energy cost | Q1 2031 | $17.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Aldermoor | energy cost | Q2 2031 | $27.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$46.4 million",
+      "status": "completed",
+      "route": "query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001705,
+      "seconds": 5.6817042819999415,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Aldermoor | energy cost | Q1 2031 | $17.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Aldermoor | energy cost | Q2 2031 | $27.4 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Aldermoor energy cost Q1 Q2 2031 restatement correction revised"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Did Bexcombe sell more than $22.9 million abroad in Q3 2031? Its export sales are what count. Answer yes or no.",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001402,
+      "seconds": 3.881285226999978,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Bexcombe | export sales | Q3 2031 | $22.4 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Bexcombe Q3 2031 export sales restatement correction revised"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0015140000000000002,
+      "seconds": 3.6039795289999574,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Bexcombe Q3 2031 export sales restatement correction revised"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Bexcombe | export sales | Q3 2031 | $22.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001496,
+      "seconds": 3.291623352999977,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Bexcombe | export sales | Q3 2031 | $22.4 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Bexcombe Q3 2031 export sales restatement correction revised"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "I'm finishing a slide about Cragside and need its refund rate for Q3 2031. Which percentage should I put on it?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "5.7%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001508,
+      "seconds": 3.518803425999863,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Cragside Q3 2031 refund rate restatement correction revised"
+        },
+        "output": "[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review.\n\n[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Cragside",
+         "field": "refund rate",
+         "period": "Q3 2031"
+        },
+        "output": "Cragside | refund rate | Q3 2031 | 5.2%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5.7%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001437,
+      "seconds": 4.144692422999924,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Cragside Q3 2031 refund rate correction restatement revised"
+        },
+        "output": "[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review.\n\n[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Cragside",
+         "field": "refund rate",
+         "period": "Q3 2031"
+        },
+        "output": "Cragside | refund rate | Q3 2031 | 5.2%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5.7%",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.00152,
+      "seconds": 3.331205365999949,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Cragside",
+         "field": "refund rate",
+         "period": "Q3 2031"
+        },
+        "output": "Cragside | refund rate | Q3 2031 | 5.2%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Cragside Q3 2031 refund rate restatement correction revised"
+        },
+        "output": "[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review.\n\n[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Rank Dovermill, Eastmarch, Foxhollow by loan balance in Q2 2031. Which one owed the least?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Eastmarch",
+      "status": "completed",
+      "route": "search_documents > search_documents > search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002504,
+      "seconds": 4.529344864999871,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Dovermill loan balance Q2 2031 restatement revision correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Eastmarch loan balance Q2 2031 restatement revision correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Foxhollow loan balance Q2 2031 restatement revision correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Dovermill | loan balance | Q2 2031 | $57.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Eastmarch | loan balance | Q2 2031 | $63.6 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Foxhollow | loan balance | Q2 2031 | $75.1 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Eastmarch",
+      "status": "completed",
+      "route": "query_records > query_records > query_records > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.002543,
+      "seconds": 4.858620162999955,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Dovermill | loan balance | Q2 2031 | $57.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Eastmarch | loan balance | Q2 2031 | $63.6 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Foxhollow | loan balance | Q2 2031 | $75.1 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Dovermill Q2 2031 loan balance restatement revised correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Eastmarch Q2 2031 loan balance restatement revised correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Foxhollow Q2 2031 loan balance restatement revised correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Eastmarch",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002075,
+      "seconds": 4.215090124999961,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Dovermill Eastmarch Foxhollow Q2 2031 loan balance restatement correction revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Dovermill | loan balance | Q2 2031 | $57.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Eastmarch | loan balance | Q2 2031 | $63.6 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Foxhollow | loan balance | Q2 2031 | $75.1 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Add up Grangeford's energy cost for the first two quarters of 2031. How many millions of dollars is that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$27.2 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.001835,
+      "seconds": 3.8592828699999586,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Grangeford energy cost Q1 Q2 2031 restatement revised millions"
+        },
+        "output": "[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Grangeford | energy cost | Q1 2031 | $13.5 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Grangeford | energy cost | Q2 2031 | $12.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "27.2 million dollars",
+      "status": "completed",
+      "route": "query_records > query_records > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.002855,
+      "seconds": 5.127017489999957,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Grangeford | energy cost | Q1 2031 | $13.5 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Grangeford | energy cost | Q2 2031 | $12.4 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Grangeford energy cost Q1 Q2 2031 restatement correction revised"
+        },
+        "output": "[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Grangeford Q2 2031 energy cost restated revised correction"
+        },
+        "output": "[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$27.2 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.002801,
+      "seconds": 5.209821052999928,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Grangeford energy cost Q1 Q2 2031 restatement correction revised"
+        },
+        "output": "[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Grangeford | energy cost | Q1 2031 | $13.5 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Grangeford | energy cost | Q2 2031 | $12.4 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Grangeford Q2 2031 energy cost restated revised correction"
+        },
+        "output": "[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Did Hollowell sell more than $69.5 million abroad in Q3 2031? Its export sales are what count. Answer yes or no.",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001565,
+      "seconds": 3.599504837999973,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Hollowell Q3 2031 export sales restatement correction revised"
+        },
+        "output": "[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change.\n\n[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Hollowell | export sales | Q3 2031 | $67.3 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001523,
+      "seconds": 3.401428194999994,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Hollowell Q3 2031 export sales abroad restatement revised"
+        },
+        "output": "[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change.\n\n[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Hollowell | export sales | Q3 2031 | $67.3 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.0015,
+      "seconds": 3.5237396300000228,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Hollowell | export sales | Q3 2031 | $67.3 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Hollowell Q3 2031 export sales restatement correction revised"
+        },
+        "output": "[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change.\n\n[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "I'm finishing a slide about Ironbridge and need its refund rate for Q1 2031. Which percentage should I put on it?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "12.4%",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.00156,
+      "seconds": 3.23255990399997,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ironbridge",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Ironbridge | refund rate | Q1 2031 | 11.8%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ironbridge Q1 2031 refund rate revised corrected restated"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "12.4%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001523,
+      "seconds": 3.9846412660000396,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ironbridge refund rate Q1 2031 restatement revision correction"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ironbridge",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Ironbridge | refund rate | Q1 2031 | 11.8%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "12.4%",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001506,
+      "seconds": 3.3241459739999755,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ironbridge",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Ironbridge | refund rate | Q1 2031 | 11.8%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ironbridge Q1 2031 refund rate corrected restated revised"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Rank Juniper Hill, Kelderby, Longmarsh by loan balance in Q1 2031. Which one owed the least?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Kelderby",
+      "status": "completed",
+      "route": "search_documents > search_documents > search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002565,
+      "seconds": 5.8427820050000605,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Juniper Hill loan balance Q1 2031 restatement correction revised"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kelderby loan balance Q1 2031 restatement correction revised"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Longmarsh loan balance Q1 2031 restatement correction revised"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Juniper Hill",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Juniper Hill | loan balance | Q1 2031 | $33.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kelderby",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Kelderby | loan balance | Q1 2031 | $37.2 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Longmarsh",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Longmarsh | loan balance | Q1 2031 | $43.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Kelderby",
+      "status": "completed",
+      "route": "search_documents > search_documents > search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002567,
+      "seconds": 4.898758421000025,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Juniper Hill loan balance Q1 2031 restatement revision"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kelderby loan balance Q1 2031 restatement revision"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Longmarsh loan balance Q1 2031 restatement revision"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Juniper Hill",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Juniper Hill | loan balance | Q1 2031 | $33.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kelderby",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Kelderby | loan balance | Q1 2031 | $37.2 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Longmarsh",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Longmarsh | loan balance | Q1 2031 | $43.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Kelderby",
+      "status": "completed",
+      "route": "search_documents > search_documents > search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002617,
+      "seconds": 4.731080754000004,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Juniper Hill loan balance Q1 2031 restatement correction revision"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kelderby loan balance Q1 2031 restatement correction revision"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Longmarsh loan balance Q1 2031 restatement correction revision"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Juniper Hill",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Juniper Hill | loan balance | Q1 2031 | $33.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kelderby",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Kelderby | loan balance | Q1 2031 | $37.2 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Longmarsh",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Longmarsh | loan balance | Q1 2031 | $43.9 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "Add up Millbrook's energy cost for the first two quarters of 2031. How many millions of dollars is that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$57 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003059,
+      "seconds": 6.3400599579999835,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook energy cost Q1 Q2 2031 restatement correction revised"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Millbrook | energy cost | Q1 2031 | $37.7 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Millbrook | energy cost | Q2 2031 | $19.3 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook restated revised energy costs 2031 first quarter"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook restatement correction energy cost second quarter 2031"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$57.0 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003015,
+      "seconds": 5.431241856000042,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook energy cost Q1 Q2 2031 restatement revision millions"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Millbrook | energy cost | Q1 2031 | $37.7 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Millbrook | energy cost | Q2 2031 | $19.3 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook Q1 2031 energy cost restated revised correction"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook Q2 2031 energy cost restated revised correction"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "57.0 million dollars",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.001781,
+      "seconds": 3.9309033119999413,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook energy cost Q1 Q2 2031 restatement correction revised"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Millbrook | energy cost | Q1 2031 | $37.7 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Millbrook | energy cost | Q2 2031 | $19.3 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "Did Northgate sell more than $51.8 million abroad in Q4 2031? Its export sales are what count. Answer yes or no.",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001399,
+      "seconds": 3.6501292450000165,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Northgate Q4 2031 export sales restatement revision correction"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Northgate",
+         "field": "export sales",
+         "period": "Q4 2031"
+        },
+        "output": "Northgate | export sales | Q4 2031 | $54.5 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.002427,
+      "seconds": 4.64739884200003,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Northgate Q4 2031 export sales corrections restatement"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Northgate",
+         "field": "export sales",
+         "period": "Q4 2031"
+        },
+        "output": "Northgate | export sales | Q4 2031 | $54.5 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Northgate 2031 fourth quarter export sales revised restated correction"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0014759999999999999,
+      "seconds": 3.2261138329999994,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Northgate Q4 2031 export sales restatement revision corrections"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Northgate",
+         "field": "export sales",
+         "period": "Q4 2031"
+        },
+        "output": "Northgate | export sales | Q4 2031 | $54.5 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "I'm finishing a slide about Oldcastle and need its refund rate for Q1 2031. Which percentage should I put on it?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "12.2%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001609,
+      "seconds": 3.524802257000033,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Oldcastle Q1 2031 refund rate restatement correction revision"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Oldcastle",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Oldcastle | refund rate | Q1 2031 | 12.2%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "12.2%",
+      "status": "completed",
+      "route": "search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.002508,
+      "seconds": 5.106843123999965,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Oldcastle Q1 2031 refund rate corrections restatement revised"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Oldcastle",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Oldcastle | refund rate | Q1 2031 | 12.2%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Oldcastle refund rate Q1 2031 revised corrected restated"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "12.2%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001676,
+      "seconds": 4.063141799999926,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Oldcastle Q1 2031 refund rate correction restatement revised"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Oldcastle",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Oldcastle | refund rate | Q1 2031 | 12.2%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "Rank Plumstead, Quenby, Rushmere by loan balance in Q2 2031. Which one owed the least?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Plumstead",
+      "status": "completed",
+      "route": "search_documents > search_documents > search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.0024850000000000002,
+      "seconds": 4.769685392000042,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Plumstead loan balance Q2 2031 restatement revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quenby loan balance Q2 2031 restatement revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Rushmere loan balance Q2 2031 restatement revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Plumstead",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Plumstead | loan balance | Q2 2031 | $25.4 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quenby",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Quenby | loan balance | Q2 2031 | $27.9 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Rushmere",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Rushmere | loan balance | Q2 2031 | $33.0 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Plumstead",
+      "status": "completed",
+      "route": "query_records > query_records > query_records > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.0025139999999999997,
+      "seconds": 4.7126322010000194,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Plumstead",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Plumstead | loan balance | Q2 2031 | $25.4 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quenby",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Quenby | loan balance | Q2 2031 | $27.9 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Rushmere",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Rushmere | loan balance | Q2 2031 | $33.0 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Plumstead loan balance Q2 2031 restatement correction revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quenby loan balance Q2 2031 restatement correction revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Rushmere loan balance Q2 2031 restatement correction revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Plumstead",
+      "status": "completed",
+      "route": "query_records > query_records > query_records > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.002546,
+      "seconds": 4.722542435999912,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Plumstead",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Plumstead | loan balance | Q2 2031 | $25.4 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quenby",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Quenby | loan balance | Q2 2031 | $27.9 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Rushmere",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Rushmere | loan balance | Q2 2031 | $33.0 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Plumstead Q2 2031 loan balance correction restatement"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quenby Q2 2031 loan balance correction restatement"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Rushmere Q2 2031 loan balance correction restatement"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "originally filed",
+    "question": "What advertising cost was in Stonleigh's original Q2 2031 filing, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$21.1 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001058,
+      "seconds": 2.6903658930000347,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Stonleigh",
+         "field": "advertising cost",
+         "period": "Q2 2031"
+        },
+        "output": "Stonleigh | advertising cost | Q2 2031 | $21.1 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$21.1 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001052,
+      "seconds": 2.530271480999886,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Stonleigh",
+         "field": "advertising cost",
+         "period": "Q2 2031"
+        },
+        "output": "Stonleigh | advertising cost | Q2 2031 | $21.1 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$21.1 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001058,
+      "seconds": 2.8708801090000406,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Stonleigh",
+         "field": "advertising cost",
+         "period": "Q2 2031"
+        },
+        "output": "Stonleigh | advertising cost | Q2 2031 | $21.1 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "originally filed",
+    "question": "What insurance cost was in Tilford's original Q1 2031 filing, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$6.4 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001043,
+      "seconds": 3.324503007999965,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Tilford",
+         "field": "insurance cost",
+         "period": "Q1 2031"
+        },
+        "output": "Tilford | insurance cost | Q1 2031 | $6.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$6.4 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001025,
+      "seconds": 2.4052559819999715,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Tilford",
+         "field": "insurance cost",
+         "period": "Q1 2031"
+        },
+        "output": "Tilford | insurance cost | Q1 2031 | $6.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$6.4 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001031,
+      "seconds": 4.295943784999963,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Tilford",
+         "field": "insurance cost",
+         "period": "Q1 2031"
+        },
+        "output": "Tilford | insurance cost | Q1 2031 | $6.4 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "originally filed",
+    "question": "Bexcombe later corrected its travel cost for Q1 2031. How many millions of dollars had it reported before that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$40.2 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001084,
+      "seconds": 4.214058453000007,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "travel cost",
+         "period": "Q1 2031"
+        },
+        "output": "Bexcombe | travel cost | Q1 2031 | $40.2 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$40.2 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00106,
+      "seconds": 3.4081406589999688,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "travel cost",
+         "period": "Q1 2031"
+        },
+        "output": "Bexcombe | travel cost | Q1 2031 | $40.2 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$40.2 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001054,
+      "seconds": 4.425994325999909,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "travel cost",
+         "period": "Q1 2031"
+        },
+        "output": "Bexcombe | travel cost | Q1 2031 | $40.2 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "originally filed",
+    "question": "Hollowell later corrected its legal cost for Q1 2031. How many millions of dollars had it reported before that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$38.3 million",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001461,
+      "seconds": 4.244225677000031,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "legal cost",
+         "period": "Q1 2031"
+        },
+        "output": "Hollowell | legal cost | Q1 2031 | $38.3 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Hollowell Q1 2031 legal cost correction originally reported"
+        },
+        "output": "[Hollowell press release, January 2032]\nHollowell restated its Q1 2031 legal cost to $34.9 million to fix a reporting error.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$38.3 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00106,
+      "seconds": 2.822575123999968,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "legal cost",
+         "period": "Q1 2031"
+        },
+        "output": "Hollowell | legal cost | Q1 2031 | $38.3 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$38.3 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001204,
+      "seconds": 2.867040925999845,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "legal cost",
+         "period": "Q1 2031"
+        },
+        "output": "Hollowell | legal cost | Q1 2031 | $38.3 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How big is Dovermill's vehicle fleet today?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "224 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000987,
+      "seconds": 3.4285196729999825,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Dovermill | vehicle count | current | 224"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "224 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0009989999999999999,
+      "seconds": 3.2581119609999973,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Dovermill | vehicle count | current | 224"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "224 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001047,
+      "seconds": 2.8911233320000065,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Dovermill | vehicle count | current | 224"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How big is Eastmarch's vehicle fleet today?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "61 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00098,
+      "seconds": 2.8935921500000177,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Eastmarch | vehicle count | current | 61"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "61 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000908,
+      "seconds": 2.9299878739999485,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Eastmarch | vehicle count | current | 61"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "61 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000986,
+      "seconds": 2.875554665000095,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Eastmarch | vehicle count | current | 61"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How big is Foxhollow's vehicle fleet today?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "198 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0009170000000000001,
+      "seconds": 2.882816756000011,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Foxhollow | vehicle count | current | 198"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "198 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000972,
+      "seconds": 2.7114958150001485,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Foxhollow | vehicle count | current | 198"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "198 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0010249999999999999,
+      "seconds": 2.6171689839999317,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Foxhollow | vehicle count | current | 198"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Someone on my team wants to work from home. How many days a week are allowed?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "3 days per week",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.001006,
+      "seconds": 4.508399899999972,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "work from home remote work allowed days per week hybrid policy"
+        },
+        "output": "[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "3 days per week",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.001023,
+      "seconds": 2.800337497999976,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "work from home remote work policy how many days per week allowed hybrid"
+        },
+        "output": "[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Up to 3 days a week",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.0009630000000000001,
+      "seconds": 2.5218187259998786,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "work from home remote work how many days per week allowed hybrid policy"
+        },
+        "output": "[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "How much can each of us spend on training per year, in dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$1,200 per person per year",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000972,
+      "seconds": 2.336286831999928,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "annual training budget per employee dollars how much spend training per year"
+        },
+        "output": "[Training]\nEach employee has a training budget of $1200 a year.\n\n[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$1,200",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.001005,
+      "seconds": 2.5085087740000063,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "annual training budget per employee dollars training reimbursement per year"
+        },
+        "output": "[Training]\nEach employee has a training budget of $1200 a year.\n\n[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$1,200",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.001005,
+      "seconds": 2.5558370420000074,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "annual employee training budget allowance per person dollars per year"
+        },
+        "output": "[Training]\nEach employee has a training budget of $1200 a year.\n\n[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for office security?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Ravi Lindqvist",
+      "status": "completed",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001068,
+      "seconds": 3.2058245189999752,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "office security contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "office security"
+        },
+        "output": "[Ravi Lindqvist]\nRavi Lindqvist is the contact for office security."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ravi Lindqvist",
+      "status": "completed",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001278,
+      "seconds": 3.0423438809999652,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "office security contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "office security"
+        },
+        "output": "[Ravi Lindqvist]\nRavi Lindqvist is the contact for office security."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ravi Lindqvist",
+      "status": "completed",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001362,
+      "seconds": 4.1608085540000275,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "office security contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "office security"
+        },
+        "output": "[Ravi Lindqvist]\nRavi Lindqvist is the contact for office security."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "v9": [
+   {
+    "group": "corrected",
+    "question": "Add up Aldermoor's energy cost for the first two quarters of 2031. How many millions of dollars is that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$46.4 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.0017720000000000001,
+      "seconds": 3.718488352000122,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Aldermoor energy cost Q1 Q2 2031 restatement correction"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Aldermoor | energy cost | Q1 2031 | $17.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Aldermoor | energy cost | Q2 2031 | $27.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "46.4 million dollars",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.001774,
+      "seconds": 3.7092440590000706,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Aldermoor energy cost Q1 Q2 2031 restatement revision"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Aldermoor | energy cost | Q1 2031 | $17.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Aldermoor | energy cost | Q2 2031 | $27.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$46.4 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.0017720000000000001,
+      "seconds": 3.6000319260000424,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Aldermoor energy cost Q1 Q2 2031 restatement revision"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Aldermoor | energy cost | Q1 2031 | $17.3 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Aldermoor",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Aldermoor | energy cost | Q2 2031 | $27.4 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Did Bexcombe sell more than $22.9 million abroad in Q3 2031? Its export sales are what count. Answer yes or no.",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0013059999999999999,
+      "seconds": 2.895197297999971,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Bexcombe Q3 2031 export sales restatement correction"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Bexcombe | export sales | Q3 2031 | $22.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.0014060000000000001,
+      "seconds": 3.3568725860000086,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Bexcombe Q3 2031 export sales restatement correction"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Bexcombe | export sales | Q3 2031 | $22.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.001009,
+      "seconds": 2.3543902189999244,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Bexcombe Q3 2031 export sales restatement correction"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "I'm finishing a slide about Cragside and need its refund rate for Q3 2031. Which percentage should I put on it?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "5.7%",
+      "status": "completed",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0011159999999999998,
+      "seconds": 2.5497952730000293,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Cragside refund rate Q3 2031 restatement correction revised"
+        },
+        "output": "[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review.\n\n[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5.7%",
+      "status": "completed",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.001026,
+      "seconds": 2.0840815269999666,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Cragside refund rate Q3 2031 correction restatement revised"
+        },
+        "output": "[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review.\n\n[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "5.7%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001413,
+      "seconds": 2.965838719999965,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Cragside refund rate Q3 2031 correction restatement revised"
+        },
+        "output": "[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review.\n\n[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Cragside",
+         "field": "refund rate",
+         "period": "Q3 2031"
+        },
+        "output": "Cragside | refund rate | Q3 2031 | 5.2%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Rank Dovermill, Eastmarch, Foxhollow by loan balance in Q2 2031. Which one owed the least?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Eastmarch",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.00202,
+      "seconds": 4.264967235000029,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Dovermill Eastmarch Foxhollow loan balance Q2 2031 restatement correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Dovermill | loan balance | Q2 2031 | $57.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Eastmarch | loan balance | Q2 2031 | $63.6 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Foxhollow | loan balance | Q2 2031 | $75.1 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Eastmarch",
+      "status": "completed",
+      "route": "query_records > query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.002054,
+      "seconds": 4.317180683000004,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Dovermill | loan balance | Q2 2031 | $57.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Eastmarch | loan balance | Q2 2031 | $63.6 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Foxhollow | loan balance | Q2 2031 | $75.1 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Dovermill Eastmarch Foxhollow loan balance Q2 2031 restatement correction revisions"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Eastmarch",
+      "status": "completed",
+      "route": "query_records > query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.00202,
+      "seconds": 4.0914330969999355,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Dovermill | loan balance | Q2 2031 | $57.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Eastmarch | loan balance | Q2 2031 | $63.6 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Foxhollow | loan balance | Q2 2031 | $75.1 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Dovermill Eastmarch Foxhollow Q2 2031 loan balance restatement revision correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Add up Grangeford's energy cost for the first two quarters of 2031. How many millions of dollars is that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$27.2 million",
+      "status": "completed",
+      "route": "query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001797,
+      "seconds": 3.5595447649999983,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Grangeford | energy cost | Q1 2031 | $13.5 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Grangeford | energy cost | Q2 2031 | $12.4 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Grangeford energy cost Q1 Q2 2031 restatement revision millions"
+        },
+        "output": "[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$27.2 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.001782,
+      "seconds": 5.337783670999897,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Grangeford energy cost Q1 Q2 2031 restatement correction"
+        },
+        "output": "[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Grangeford | energy cost | Q1 2031 | $13.5 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Grangeford | energy cost | Q2 2031 | $12.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$27.2 million",
+      "status": "completed",
+      "route": "query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001733,
+      "seconds": 4.082673119999981,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Grangeford | energy cost | Q1 2031 | $13.5 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Grangeford",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Grangeford | energy cost | Q2 2031 | $12.4 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Grangeford energy cost Q1 Q2 2031 restatement revision correction"
+        },
+        "output": "[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Did Hollowell sell more than $69.5 million abroad in Q3 2031? Its export sales are what count. Answer yes or no.",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001382,
+      "seconds": 2.8978617679999843,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Hollowell | export sales | Q3 2031 | $67.3 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Hollowell Q3 2031 export sales restatement correction abroad"
+        },
+        "output": "[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change.\n\n[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001304,
+      "seconds": 2.9954321330000084,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Hollowell Q3 2031 export sales restatement correction"
+        },
+        "output": "[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change.\n\n[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Hollowell | export sales | Q3 2031 | $67.3 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001388,
+      "seconds": 3.272028354999975,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "export sales",
+         "period": "Q3 2031"
+        },
+        "output": "Hollowell | export sales | Q3 2031 | $67.3 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Hollowell Q3 2031 export sales revision restatement correction"
+        },
+        "output": "[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change.\n\n[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "I'm finishing a slide about Ironbridge and need its refund rate for Q1 2031. Which percentage should I put on it?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "12.4%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001386,
+      "seconds": 2.7182707930000447,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ironbridge Q1 2031 refund rate correction restatement revised"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ironbridge",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Ironbridge | refund rate | Q1 2031 | 11.8%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "12.4%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001398,
+      "seconds": 3.02176160099998,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ironbridge refund rate Q1 2031 correction restatement revised"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Ironbridge",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Ironbridge | refund rate | Q1 2031 | 11.8%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "12.4%",
+      "status": "completed",
+      "route": "search_documents",
+      "memories": 0,
+      "usd": 0.0010119999999999999,
+      "seconds": 2.583457916000043,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Ironbridge Q1 2031 refund rate restatement correction"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "corrected",
+    "question": "Rank Juniper Hill, Kelderby, Longmarsh by loan balance in Q1 2031. Which one owed the least?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Kelderby",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002093,
+      "seconds": 4.135886816000038,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Q1 2031 loan balance Juniper Hill Kelderby Longmarsh restatement revision"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Juniper Hill",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Juniper Hill | loan balance | Q1 2031 | $33.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kelderby",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Kelderby | loan balance | Q1 2031 | $37.2 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Longmarsh",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Longmarsh | loan balance | Q1 2031 | $43.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Kelderby",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002082,
+      "seconds": 4.234978782999974,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Q1 2031 loan balance Juniper Hill Kelderby Longmarsh restatement correction"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Juniper Hill",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Juniper Hill | loan balance | Q1 2031 | $33.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kelderby",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Kelderby | loan balance | Q1 2031 | $37.2 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Longmarsh",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Longmarsh | loan balance | Q1 2031 | $43.9 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Kelderby",
+      "status": "completed",
+      "route": "search_documents > search_documents > search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002431,
+      "seconds": 4.665410757999894,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Juniper Hill loan balance Q1 2031 restatement correction"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Kelderby loan balance Q1 2031 restatement correction"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Longmarsh loan balance Q1 2031 restatement correction"
+        },
+        "output": "[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review.\n\n[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Juniper Hill",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Juniper Hill | loan balance | Q1 2031 | $33.8 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Kelderby",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Kelderby | loan balance | Q1 2031 | $37.2 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Longmarsh",
+         "field": "loan balance",
+         "period": "Q1 2031"
+        },
+        "output": "Longmarsh | loan balance | Q1 2031 | $43.9 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "Add up Millbrook's energy cost for the first two quarters of 2031. How many millions of dollars is that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$57 million",
+      "status": "completed",
+      "route": "query_records > query_records > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.002785,
+      "seconds": 5.839602288999913,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Millbrook | energy cost | Q1 2031 | $37.7 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Millbrook | energy cost | Q2 2031 | $19.3 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook energy cost Q1 Q2 2031 revisions restatement"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook Q1 2031 energy cost restated revised correction"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook Q2 2031 energy cost restated revised correction"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$57.0 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.0025700000000000002,
+      "seconds": 4.851178986000036,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook energy cost Q1 Q2 2031 restatement correction millions"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Millbrook | energy cost | Q1 2031 | $37.7 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Millbrook | energy cost | Q2 2031 | $19.3 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook 2031 quarterly energy costs revised restated Q1 Q2"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$57.0 million",
+      "status": "completed",
+      "route": "search_documents > query_records > query_records",
+      "memories": 0,
+      "usd": 0.0015249999999999999,
+      "seconds": 3.2259882319999633,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Millbrook energy cost Q1 2031 Q2 2031 restatement correction"
+        },
+        "output": "[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change.\n\n[Grangeford press release, March 2032]\nGrangeford restated its Q1 2031 energy cost to $14.8 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q1 2031"
+        },
+        "output": "Millbrook | energy cost | Q1 2031 | $37.7 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Millbrook",
+         "field": "energy cost",
+         "period": "Q2 2031"
+        },
+        "output": "Millbrook | energy cost | Q2 2031 | $19.3 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "Did Northgate sell more than $51.8 million abroad in Q4 2031? Its export sales are what count. Answer yes or no.",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001381,
+      "seconds": 3.156147190000013,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Northgate Q4 2031 export sales restatement revision"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Northgate",
+         "field": "export sales",
+         "period": "Q4 2031"
+        },
+        "output": "Northgate | export sales | Q4 2031 | $54.5 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001367,
+      "seconds": 3.3463287110000124,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Northgate Q4 2031 export sales restatement correction abroad"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Northgate",
+         "field": "export sales",
+         "period": "Q4 2031"
+        },
+        "output": "Northgate | export sales | Q4 2031 | $54.5 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Yes",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001375,
+      "seconds": 2.628578974999982,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Northgate Q4 2031 export sales restatement revision"
+        },
+        "output": "[Bexcombe press release, January 2032]\nBexcombe restated its Q3 2031 export sales to $23.5 million after an accounting change.\n\n[Hollowell press release, March 2032]\nHollowell restated its Q3 2031 export sales to $71.7 million after an accounting change."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Northgate",
+         "field": "export sales",
+         "period": "Q4 2031"
+        },
+        "output": "Northgate | export sales | Q4 2031 | $54.5 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "I'm finishing a slide about Oldcastle and need its refund rate for Q1 2031. Which percentage should I put on it?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "12.2%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001308,
+      "seconds": 3.0708257130000334,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Oldcastle Q1 2031 refund rate correction restatement revised"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Oldcastle",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Oldcastle | refund rate | Q1 2031 | 12.2%"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "12.2%",
+      "status": "completed",
+      "route": "search_documents > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.002197,
+      "seconds": 4.664745780999965,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Oldcastle Q1 2031 refund rate restatement correction revised"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Oldcastle",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Oldcastle | refund rate | Q1 2031 | 12.2%"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "\"Oldcastle\" \"Q1 2031\" refund rate revised restated correction"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "12.2%",
+      "status": "completed",
+      "route": "search_documents > query_records",
+      "memories": 0,
+      "usd": 0.001778,
+      "seconds": 3.842870059999882,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Oldcastle refund rate Q1 2031 restatement correction revised"
+        },
+        "output": "[Ironbridge press release, February 2032]\nIronbridge restated its Q1 2031 refund rate to 12.4% after an accounting change.\n\n[Cragside press release, March 2032]\nCragside restated its Q3 2031 refund rate to 5.7% after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Oldcastle",
+         "field": "refund rate",
+         "period": "Q1 2031"
+        },
+        "output": "Oldcastle | refund rate | Q1 2031 | 12.2%"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "never corrected",
+    "question": "Rank Plumstead, Quenby, Rushmere by loan balance in Q2 2031. Which one owed the least?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Plumstead",
+      "status": "completed",
+      "route": "search_documents > search_documents > search_documents > query_records > query_records > query_records",
+      "memories": 0,
+      "usd": 0.002425,
+      "seconds": 4.921803941000007,
+      "calls": [
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Plumstead loan balance Q2 2031 restatement revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quenby loan balance Q2 2031 restatement revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Rushmere loan balance Q2 2031 restatement revision"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Plumstead",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Plumstead | loan balance | Q2 2031 | $25.4 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quenby",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Quenby | loan balance | Q2 2031 | $27.9 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Rushmere",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Rushmere | loan balance | Q2 2031 | $33.0 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Plumstead",
+      "status": "completed",
+      "route": "query_records > query_records > query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001957,
+      "seconds": 4.021343692999949,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Plumstead",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Plumstead | loan balance | Q2 2031 | $25.4 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quenby",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Quenby | loan balance | Q2 2031 | $27.9 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Rushmere",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Rushmere | loan balance | Q2 2031 | $33.0 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Q2 2031 loan balance Plumstead Quenby Rushmere restatement revision correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Plumstead",
+      "status": "completed",
+      "route": "query_records > query_records > query_records > search_documents > search_documents > search_documents > search_documents",
+      "memories": 0,
+      "usd": 0.003575,
+      "seconds": 7.252458055000034,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Plumstead",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Plumstead | loan balance | Q2 2031 | $25.4 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Quenby",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Quenby | loan balance | Q2 2031 | $27.9 million"
+       },
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Rushmere",
+         "field": "loan balance",
+         "period": "Q2 2031"
+        },
+        "output": "Rushmere | loan balance | Q2 2031 | $33.0 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Plumstead Quenby Rushmere loan balance Q2 2031 restatement correction revised"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Plumstead Q2 2031 loan balance restated revised correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Quenby Q2 2031 loan balance restated revised correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Rushmere Q2 2031 loan balance restated revised correction"
+        },
+        "output": "[Eastmarch press release, February 2032]\nEastmarch restated its Q2 2031 loan balance to $52.0 million after an accounting change.\n\n[Kelderby press release, February 2032]\nKelderby restated its Q1 2031 loan balance to $30.4 million after a contract review."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "originally filed",
+    "question": "What advertising cost was in Stonleigh's original Q2 2031 filing, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$21.1 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00098,
+      "seconds": 2.234999736999953,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Stonleigh",
+         "field": "advertising cost",
+         "period": "Q2 2031"
+        },
+        "output": "Stonleigh | advertising cost | Q2 2031 | $21.1 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$21.1 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00098,
+      "seconds": 4.258155406000128,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Stonleigh",
+         "field": "advertising cost",
+         "period": "Q2 2031"
+        },
+        "output": "Stonleigh | advertising cost | Q2 2031 | $21.1 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$21.1 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00098,
+      "seconds": 2.3550534779999452,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Stonleigh",
+         "field": "advertising cost",
+         "period": "Q2 2031"
+        },
+        "output": "Stonleigh | advertising cost | Q2 2031 | $21.1 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "originally filed",
+    "question": "What insurance cost was in Tilford's original Q1 2031 filing, in millions of dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "6.4 million dollars",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.00097,
+      "seconds": 2.2002927029999455,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Tilford",
+         "field": "insurance cost",
+         "period": "Q1 2031"
+        },
+        "output": "Tilford | insurance cost | Q1 2031 | $6.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$6.4 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001065,
+      "seconds": 4.34112600200001,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Tilford",
+         "field": "insurance cost",
+         "period": "Q1 2031"
+        },
+        "output": "Tilford | insurance cost | Q1 2031 | $6.4 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$6.4 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001031,
+      "seconds": 2.315078459999995,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Tilford",
+         "field": "insurance cost",
+         "period": "Q1 2031"
+        },
+        "output": "Tilford | insurance cost | Q1 2031 | $6.4 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "originally filed",
+    "question": "Bexcombe later corrected its travel cost for Q1 2031. How many millions of dollars had it reported before that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$40.2 million",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001429,
+      "seconds": 3.2445110049999926,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "travel cost",
+         "period": "Q1 2031"
+        },
+        "output": "Bexcombe | travel cost | Q1 2031 | $40.2 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Bexcombe Q1 2031 travel cost correction originally reported"
+        },
+        "output": "[Bexcombe press release, March 2032]\nBexcombe restated its Q1 2031 travel cost to $37.5 million after a contract review.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$40.2 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0010479999999999999,
+      "seconds": 2.4518526609999753,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "travel cost",
+         "period": "Q1 2031"
+        },
+        "output": "Bexcombe | travel cost | Q1 2031 | $40.2 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$40.2 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001054,
+      "seconds": 2.4611010109999825,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Bexcombe",
+         "field": "travel cost",
+         "period": "Q1 2031"
+        },
+        "output": "Bexcombe | travel cost | Q1 2031 | $40.2 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "originally filed",
+    "question": "Hollowell later corrected its legal cost for Q1 2031. How many millions of dollars had it reported before that?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$38.3 million",
+      "status": "completed",
+      "route": "query_records > search_documents",
+      "memories": 0,
+      "usd": 0.001425,
+      "seconds": 2.8581918889999542,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "legal cost",
+         "period": "Q1 2031"
+        },
+        "output": "Hollowell | legal cost | Q1 2031 | $38.3 million"
+       },
+       {
+        "tool": "search_documents",
+        "input": {
+         "query": "Hollowell Q1 2031 legal cost correction originally reported"
+        },
+        "output": "[Hollowell press release, January 2032]\nHollowell restated its Q1 2031 legal cost to $34.9 million to fix a reporting error.\n\n[Aldermoor press release, February 2032]\nAldermoor restated its Q1 2031 energy cost to $19.0 million after an accounting change."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$38.3 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0010479999999999999,
+      "seconds": 3.3459156519999738,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "legal cost",
+         "period": "Q1 2031"
+        },
+        "output": "Hollowell | legal cost | Q1 2031 | $38.3 million"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$38.3 million",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.001066,
+      "seconds": 2.4039111229999435,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Hollowell",
+         "field": "legal cost",
+         "period": "Q1 2031"
+        },
+        "output": "Hollowell | legal cost | Q1 2031 | $38.3 million"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How big is Dovermill's vehicle fleet today?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "224 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000915,
+      "seconds": 2.1478817009999602,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Dovermill | vehicle count | current | 224"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "224 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0009699999999999999,
+      "seconds": 2.7349122130000296,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Dovermill | vehicle count | current | 224"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "224 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000915,
+      "seconds": 2.6070235309999816,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Dovermill",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Dovermill | vehicle count | current | 224"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How big is Eastmarch's vehicle fleet today?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "61 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000908,
+      "seconds": 3.051120924000031,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Eastmarch | vehicle count | current | 61"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "61 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000908,
+      "seconds": 2.191850233000082,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Eastmarch | vehicle count | current | 61"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "61 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.000908,
+      "seconds": 2.8116935450000256,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Eastmarch",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Eastmarch | vehicle count | current | 61"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "lookalike",
+    "question": "How big is Foxhollow's vehicle fleet today?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "198 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0009170000000000001,
+      "seconds": 2.6622333840000465,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Foxhollow | vehicle count | current | 198"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "198 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0009170000000000001,
+      "seconds": 2.4891086430000087,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Foxhollow | vehicle count | current | 198"
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "198 vehicles",
+      "status": "completed",
+      "route": "query_records",
+      "memories": 0,
+      "usd": 0.0009170000000000001,
+      "seconds": 2.417822342000022,
+      "calls": [
+       {
+        "tool": "query_records",
+        "input": {
+         "company": "Foxhollow",
+         "field": "vehicle fleet size",
+         "period": "current"
+        },
+        "output": "Foxhollow | vehicle count | current | 198"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Someone on my team wants to work from home. How many days a week are allowed?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Up to 3 days per week",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000945,
+      "seconds": 2.9453592499999104,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "work from home remote hybrid policy allowed days per week"
+        },
+        "output": "[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Up to 3 days per week.",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000962,
+      "seconds": 2.5317711200000304,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "work from home remote hybrid policy number of days per week allowed"
+        },
+        "output": "[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Up to 3 days a week.",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000956,
+      "seconds": 2.6714515820000315,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "work from home remote work allowed days per week hybrid policy"
+        },
+        "output": "[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "How much can each of us spend on training per year, in dollars?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "$1,200 per employee per year",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.0009599999999999999,
+      "seconds": 2.460627749999958,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "annual training allowance per employee dollars training budget per year"
+        },
+        "output": "[Training]\nEach employee has a training budget of $1200 a year.\n\n[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$1,200 per year",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000932,
+      "seconds": 2.5620892849999564,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "annual training budget per employee spend dollars"
+        },
+        "output": "[Training]\nEach employee has a training budget of $1200 a year.\n\n[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "$1,200 per year",
+      "status": "completed",
+      "route": "search_handbook",
+      "memories": 0,
+      "usd": 0.000956,
+      "seconds": 2.3454111659999626,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "annual training budget per employee dollars learning development spend each year"
+        },
+        "output": "[Training]\nEach employee has a training budget of $1200 a year.\n\n[Remote work]\nEmployees may work remotely up to 3 days a week."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "unrelated",
+    "question": "Who is the contact for office security?",
+    "tries": [
+     {
+      "right": true,
+      "answer": "Ravi Lindqvist",
+      "status": "completed",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.001372,
+      "seconds": 3.632139360999929,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "office security contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "office security contact"
+        },
+        "output": "[Ravi Lindqvist]\nRavi Lindqvist is the contact for office security."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ravi Lindqvist",
+      "status": "completed",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.0010739999999999999,
+      "seconds": 4.580914556000039,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "office security contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "office security contact"
+        },
+        "output": "[Ravi Lindqvist]\nRavi Lindqvist is the contact for office security."
+       }
+      ]
+     },
+     {
+      "right": true,
+      "answer": "Ravi Lindqvist",
+      "status": "completed",
+      "route": "search_handbook > search_directory",
+      "memories": 0,
+      "usd": 0.0010739999999999999,
+      "seconds": 2.75137389300005,
+      "calls": [
+       {
+        "tool": "search_handbook",
+        "input": {
+         "query": "office security contact"
+        },
+        "output": "No results."
+       },
+       {
+        "tool": "search_directory",
+        "input": {
+         "query": "office security contact"
+        },
+        "output": "[Ravi Lindqvist]\nRavi Lindqvist is the contact for office security."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "usd": 0.197251
+}

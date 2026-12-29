@@ -6,13 +6,18 @@
     uv run loop.py propose --lesson ".." make a candidate from your own lesson
     uv run loop.py propose --tools       let the improver rewrite tool descriptions instead
     uv run loop.py propose --workflow    make code do the extra lookup every time
+    uv run loop.py propose --effort low  a cheaper candidate that thinks less
     uv run loop.py check v2 v3           test candidates against the live version
     uv run loop.py final v2 v3           last test, on questions that open only once
     uv run loop.py approve v2 --by NAME  make a version live
+    uv run loop.py pr v2                 or open a pull request: merging it makes the version live
     uv run loop.py monitor v2            has the world changed under this version?
     uv run loop.py rollback --by NAME --reason ".."
     uv run loop.py history               every version and every change of the live one
     uv run loop.py diff v1 v2            exactly what changed
+
+A better version passes the tests by getting more answers right. With --goal cheaper, it
+passes by being as good and costing less. uv run verify.py replays every decision.
 
 propose, check and final compare with the live version. Use --against v1 for another one.
 """
@@ -24,9 +29,10 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
-from gate import CHECK_CORRECTIONS, RULES, Embedder, judge, measure, summary
+from gate import CHECK_CORRECTIONS, GOALS, Embedder, judge, measure, summary
 from questions import COMPANIES, build, fingerprint
 from research_agent import PRICES, TOOLS, Budget, Model
+from release import open_pull_request
 from versions import Memory, Store, Version, failed_final
 
 EVIDENCE = Path("evidence")
@@ -165,6 +171,9 @@ class Session:
         old = self.store.get(self.base)
         return self._add(replace(old, workflow=(*old.workflow, CHECK_CORRECTIONS)), self.base, author, "Hand-written workflow step: code always looks for corrections.")
 
+    def propose_effort(self, effort: str, author: str) -> str:
+        return self._add(replace(self.store.get(self.base), effort=effort), self.base, author, f"Same agent with {effort} reasoning effort.")
+
     def propose_own(self, lesson: str, author: str) -> str:
         live = self.base
         return self._add(self.store.get(live).add_rule(lesson), live, author, "Hand-written lesson as a rule.")
@@ -174,7 +183,7 @@ class Session:
         print(f"\nCreated {name} from {parent}:\n{self.store.diff(parent, name)}")
         return name
 
-    def test(self, set_name: str, names: list[str], references: list[str] = ()) -> dict:
+    def test(self, set_name: str, names: list[str], references: list[str] = (), goal: str = "better") -> dict:
         """`check` or `final`: measure the candidates next to the live version and apply the rules.
 
         References are measured for comparison only. They get no pass and count as no attempt.
@@ -186,6 +195,10 @@ class Session:
         past = [e for e in self.evidence() if e["set"] == set_name and e["questions"] == prints]
         if live in [*names, *references]:
             raise SystemExit(f"{live} is the version the others are compared with.")
+        for n in names:
+            for e in self.evidence():
+                if e["set"] in ("check", "final") and e.get("goal", "better") != goal and any(r["hash"] == self.store.get(n).hash for r in e["results"].values()):
+                    raise SystemExit(f"{n} was already tested with the goal '{e.get('goal', 'better')}'. Trying another goal would be a second chance to pass.")
         if set_name == "check":
             seen = {h["hash"] for e in past for h in e["results"].values()} | {self.store.get(n).hash for n in names}
             if len(seen) > MAX_CANDIDATES_PER_CHECK_SET:
@@ -202,9 +215,9 @@ class Session:
         checks, runs = self._measure([live, *names, *references], source)
         results = {}
         for n in names:
-            verdict = judge(self.store.get(live), self.store.get(n), runs[live], runs[n])
+            verdict = judge(self.store.get(live), self.store.get(n), runs[live], runs[n], GOALS[goal])
             results[n] = {"hash": self.store.get(n).hash, "passed": all(r["passed"] for r in verdict), "rules": verdict, "summary": summary(runs[n])}
-        data = {"set": set_name, "source": source, "questions": prints, "seed": self.seed, "repeats": self.repeats, "limits": RULES,
+        data = {"set": set_name, "source": source, "questions": prints, "seed": self.seed, "repeats": self.repeats, "goal": goal, "limits": GOALS[goal],
                 "baseline": {"version": live, "hash": live_hash, "summary": summary(runs[live])}, "results": results,
                 "references": {n: {"hash": self.store.get(n).hash, "summary": summary(runs[n])} for n in references},
                 "runs": runs, "usd": self.budget.spent}
@@ -265,13 +278,17 @@ def show_history(store: Store) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", choices=["practice", "propose", "check", "final", "approve", "monitor", "rollback", "history", "diff"])
+    p.add_argument("step", choices=["practice", "propose", "check", "final", "approve", "pr", "monitor", "rollback", "history", "diff"])
     p.add_argument("versions", nargs="*")
     p.add_argument("--by", default="", help="your name, for approve, rollback and propose --lesson")
     p.add_argument("--reason", default="", help="why you are rolling back")
+    p.add_argument("--dry-run", action="store_true", help="for pr: only print the pull request")
+    p.add_argument("--note", default="", help="for pr: text to add to the commit and the pull request")
     p.add_argument("--lesson", help="your own lesson, for propose")
     p.add_argument("--tools", action="store_true", help="for propose: rewrite tool descriptions instead of writing a lesson")
     p.add_argument("--workflow", action="store_true", help="for propose: add the lookup as a step in code")
+    p.add_argument("--effort", choices=["low"], help="for propose: the same agent with less reasoning")
+    p.add_argument("--goal", choices=GOALS, default="better", help="for check and final: what the candidate has to prove")
     p.add_argument("--against", help="version to compare with or start from (default: the live one)")
     p.add_argument("--reference", nargs="*", default=[], help="for check and final: versions to measure for comparison only")
     p.add_argument("--wide", action="store_true", help="for practice: use the set with more kinds of question")
@@ -281,7 +298,7 @@ def main() -> None:
     p.add_argument("--max-usd", type=float, default=3.0)
     a = p.parse_args()
 
-    needs = {"check": (1, 9), "final": (1, 9), "approve": (1, 1), "monitor": (1, 1), "diff": (2, 2)}.get(a.step, (0, 0))
+    needs = {"check": (1, 9), "final": (1, 9), "approve": (1, 1), "pr": (1, 1), "monitor": (1, 1), "diff": (2, 2)}.get(a.step, (0, 0))
     if not needs[0] <= len(a.versions) <= needs[1]:
         p.error(f"{a.step} takes {needs[0] or 'no'} version name(s)")
     store = Store()
@@ -300,6 +317,8 @@ def main() -> None:
     if a.step == "approve":
         store.approve(a.versions[0], a.by, session.evidence())
         return print(f"{a.versions[0]} is live. Undo with: uv run loop.py rollback --by NAME --reason \"...\"")
+    if a.step == "pr":
+        return print(open_pull_request(store, a.versions[0], session.base, session.evidence(), EVIDENCE, a.note, a.dry_run))
     if a.step == "propose" and a.lesson:
         session.propose_own(a.lesson, a.by or "unnamed")
         return None
@@ -307,11 +326,15 @@ def main() -> None:
         session.propose_workflow(a.by or "unnamed")
         return None
 
+    if a.step == "propose" and a.effort:
+        session.propose_effort(a.effort, a.by or "unnamed")
+        return None
+
     from openai import OpenAI
     client = OpenAI(max_retries=5)
     session.client = session.embedder.client = client
     if a.step in ("check", "final"):
-        session.test(a.step, a.versions, a.reference)
+        session.test(a.step, a.versions, a.reference, a.goal)
     elif a.step == "monitor":
         session.monitor(a.versions[0])
     elif a.step == "practice":
