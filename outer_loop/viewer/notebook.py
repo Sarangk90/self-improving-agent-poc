@@ -1,4 +1,4 @@
-"""Shows each step of the loop in walkthrough.ipynb."""
+"""Shows each step of the loop in walkthrough.ipynb and in notebooks/."""
 
 from __future__ import annotations
 
@@ -16,7 +16,14 @@ from research_agent.agent import Trace
 from research_agent.config import AgentConfig
 
 LINE_WIDTH = 100
-VERSION_COLORS = {"v1": "#2a78d6", "v2": "#1baf7a", "v3": "#eda100", "v4": "#4a3aa7"}
+VERSION_COLORS = {
+    "v1": "#2a78d6",
+    "v2": "#1baf7a",
+    "v3": "#eda100",
+    "v4": "#4a3aa7",
+    "v5": "#f47230",
+    "v6": "#a3308f",
+}
 
 
 def show(text: str) -> None:

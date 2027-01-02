@@ -12,6 +12,7 @@ import json
 from types import SimpleNamespace
 
 from outer_loop.evals.dataset import DATASETS_FOLDER, load_dataset
+from research_agent.tools import TOOL_PARAMETERS
 
 GOOD = "GOOD: for past results search the documents for corrections"
 BROAD = "BROAD: always search the documents"
@@ -29,6 +30,7 @@ class FakeOpenAI:
         self.lesson = lesson
         self.tokens_with_lesson = tokens_with_lesson
         self.optimizer_input = ""
+        self.ideas = 0
         self.responses = SimpleNamespace(create=self.respond)
         self.embeddings = SimpleNamespace(create=self.embed)
 
@@ -43,12 +45,36 @@ class FakeOpenAI:
         return reply(request, f"ANSWER: {pick_answer(question, seen)}", tokens)
 
     def optimizer_idea(self) -> dict:
+        self.ideas += 1
         return {
+            **self.notebook_answers(),
             "wrong_decision": "It trusted the records.",
             "likely_cause": "Nothing said they were old.",
             "lesson": self.lesson,
             "when": "past results",
             "descriptions": [{"tool": "query_records", "description": self.lesson}],
+        }
+
+    def notebook_answers(self) -> dict:
+        """What the notebooks ask for. Each one reads only the fields it knows."""
+        return {
+            "observations": ["It did not check the press releases."],
+            "title": "An eval",
+            "must_contain": [],
+            "must_not_contain": [],
+            "rubric": "Accept it.",
+            "accept": True,
+            "kind": "missing",
+            "why": "Nothing said so.",
+            "changes": [{"layer": "rule", "change": "Add it", "risk": "Cost", "confidence": 1}],
+            "step": 1,
+            "credit": -1,
+            "idea": "Add the lesson.",
+            "rules": [f"{self.lesson} ({self.ideas})"],
+            "tools": dict.fromkeys(TOOL_PARAMETERS, "A tool"),
+            "effort": "medium",
+            "predicted_right": 1,
+            "predicted_cost": 1,
         }
 
     def embed(self, model: str, input: list[str]):

@@ -88,6 +88,15 @@ call and score, and it has saved outputs, so you can read it without running it.
 uv run --group notebook jupyter lab walkthrough.ipynb
 ```
 
+Three more notebooks each take one article and try its main idea on the same agent. They have saved
+outputs too.
+
+| Notebook | The question | Follows |
+|---|---|---|
+| [1. From feedback to evals](notebooks/1_feedback_to_evals.ipynb) | Where do the evals come from, and who tests them? | [OpenAI cookbook](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) |
+| [2. Does a memory change the decision?](notebooks/2_replay_a_decision.ipynb) | Does a lesson do anything, and is it the right thing? | [Locally Verified Memory](https://arxiv.org/abs/2611.10382) |
+| [3. Many rounds of improvement](notebooks/3_many_rounds.ipynb) | What does the loop need to keep getting better? | [Lilian Weng](https://lilianweng.github.io/posts/2026-07-04-harness/) |
+
 To run the loop one step at a time in the terminal, use [loop.py](loop.py). `--sandbox` starts
 from version 1 in `sandbox/`, a small Git repository of your own. Delete the folder to start
 again. All the steps together cost about $0.50.
