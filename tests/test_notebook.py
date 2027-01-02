@@ -43,7 +43,7 @@ def test_feedback_to_evals(run_cells):
 def test_replay_a_decision(run_cells):
     names = run_cells("notebooks/2_replay_a_decision.ipynb")
     # The fake always answers at once, so no memory changes what it does.
-    assert all(verdict["decision"] == "**DROP**" for verdict in names["verdicts"].values())
+    assert all(verdict["decision"] == "DROP" for verdict in names["verdicts"].values())
     opposite = names["distance"](names["Counter"]("aa"), names["Counter"]("bb"))
     assert opposite == 1
 

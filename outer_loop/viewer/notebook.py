@@ -130,7 +130,9 @@ def show_regression_eval(result: dict) -> None:
 
 def describe_rule(result: dict, name: str, index: int) -> str:
     rule = result["results"][name]["rules"][index]
-    return f"{mark(rule['passed'])} {rule['found']}"
+    # The worst slice is named even when no slice lost anything.
+    found = "no drop" if rule["found"].endswith(" -0%") else rule["found"]
+    return f"{mark(rule['passed'])} {found}"
 
 
 def plot_right_answers(result: dict) -> None:
