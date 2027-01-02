@@ -75,3 +75,8 @@ def show_versions(results: dict[str, dict[str, str]]) -> None:
     """One column for each version, one row for each thing that was measured."""
     rows = [[name, *(r[name] for r in results.values())] for name in next(iter(results.values()))]
     view.show(view.table(["", *results], rows))
+
+
+def show_plan(title: str, plan: dict) -> None:
+    stops = "\n".join(f"{s['start']} to {s['end']}  {s['place']}" for s in plan["stops"])
+    view.show(f"**{title}**\n\n{view.block(stops)}\n\n{plan['message']}")

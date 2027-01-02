@@ -10,7 +10,8 @@ anything. The last column is for running one yourself.
 
 | | The question | Afterwards you can explain | Based on | Cost |
 |---|---|---|---|---|
-| [Start: the whole loop](walkthrough.ipynb) | How does a mistake become a better version? | Traces, dev, validation and test sets, the release gate, the attack test, monitoring and rollback | | $0.65 |
+| [0. One lesson](notebooks/0_one_lesson.ipynb) | How does one comment make an agent better, or worse? | Why a lesson has to say when it applies, and why you test it on cases that were already fine | | $0.13 |
+| [The whole loop](walkthrough.ipynb) | How does a mistake become a better version? | Traces, dev, validation and test sets, the release gate, the attack test, monitoring and rollback | | $0.65 |
 | [1. Feedback to evals](notebooks/1_feedback_to_evals.ipynb) | Where do the evals come from? | How a comment becomes an eval, and how to test the eval itself | [OpenAI cookbook](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) | $0.10 |
 | [2. Test a memory](notebooks/2_replay_a_decision.ipynb) | Does a lesson change what the agent does? | Why a lesson that reads well can do nothing, or do harm | [Locally Verified Memory](https://arxiv.org/abs/2611.10382) | $0.15 |
 | [3. Many rounds](notebooks/3_many_rounds.ipynb) | What changes when the loop keeps going? | Right answers against cost, when to stop, and why the gate stays outside the loop | [Lilian Weng](https://lilianweng.github.io/posts/2026-07-04-harness/) | $0.65 |
@@ -112,7 +113,7 @@ script, for about $0.08.
 To run the notebooks:
 
 ```
-uv run --group notebook jupyter lab walkthrough.ipynb
+uv run --group notebook jupyter lab notebooks/0_one_lesson.ipynb
 ```
 
 To run the loop one step at a time in the terminal, use [loop.py](loop.py). `--sandbox` starts

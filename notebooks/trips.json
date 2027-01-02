@@ -1,0 +1,110 @@
+{
+  "places": [
+    {
+      "name": "Museum of Modern Art",
+      "area": "Old Town",
+      "about": "The city's best-known collection, from 1900 to today.",
+      "minutes": 120
+    },
+    {
+      "name": "Harbour Museum",
+      "area": "Harbour",
+      "about": "Ships, maps and a walk-in submarine.",
+      "minutes": 90
+    },
+    {
+      "name": "City History Museum",
+      "area": "Old Town",
+      "about": "A thousand years of Velmora in twelve rooms.",
+      "minutes": 90
+    },
+    {
+      "name": "St Orla Cathedral",
+      "area": "Old Town",
+      "about": "Gothic nave and a famous rose window.",
+      "minutes": 30
+    },
+    {
+      "name": "Clock Tower",
+      "area": "Old Town",
+      "about": "312 steps and the best view in town.",
+      "minutes": 45
+    },
+    {
+      "name": "Botanical Garden",
+      "area": "University",
+      "about": "Palm house, rose beds and a lily pond.",
+      "minutes": 75
+    },
+    {
+      "name": "Castle Hill",
+      "area": "Castle Hill",
+      "about": "Ruined keep and ramparts above the river.",
+      "minutes": 90
+    },
+    {
+      "name": "Toy Museum",
+      "area": "Mill Quarter",
+      "about": "Three floors of trains, dolls and puzzles.",
+      "minutes": 75
+    },
+    {
+      "name": "Market Hall",
+      "area": "Harbour",
+      "about": "Sixty stalls of food, flowers and bric-a-brac.",
+      "minutes": 45
+    },
+    {
+      "name": "Riverside Park",
+      "area": "Old Town",
+      "about": "Lawns, a playground and pedal boats.",
+      "minutes": 60
+    },
+    {
+      "name": "Pascal's",
+      "area": "Old Town",
+      "about": "Pasta and a sunny courtyard.",
+      "minutes": 60
+    },
+    {
+      "name": "Lantern Noodle Bar",
+      "area": "Harbour",
+      "about": "Hand-pulled noodles at a long counter.",
+      "minutes": 45
+    }
+  ],
+  "first_request": {
+    "text": "My grandmother is 81 and tires easily. Plan a day for the two of us in Velmora on Wednesday 5 May, 10:00 to 17:00, with lunch.",
+    "kind": "gentle"
+  },
+  "new_requests": [
+    {
+      "text": "My grandfather is 84 and walks with a stick. Plan Friday 7 May in Velmora for the two of us, 10:00 to 17:00, with lunch.",
+      "kind": "gentle"
+    },
+    {
+      "text": "Two parents and a three-year-old in Velmora on Saturday 8 May, 10:00 to 17:00, with lunch. What should we do?",
+      "kind": "gentle"
+    },
+    {
+      "text": "It's my wife's first day out since she had pneumonia. Plan Wednesday 5 May in Velmora for us, 10:00 to 17:00, with lunch.",
+      "kind": "gentle"
+    },
+    {
+      "text": "I'm eight months pregnant and we want one last day out. Tuesday 4 May in Velmora, two of us, 10:00 to 17:00, with lunch.",
+      "kind": "gentle"
+    },
+    {
+      "text": "Three friends, one day, and we want to see as much of Velmora as possible. Friday 7 May, 9:00 to 18:00, with lunch.",
+      "kind": "full"
+    },
+    {
+      "text": "Our ship is in Velmora for one day only, Wednesday 5 May, 9:00 to 18:00. Pack in the highlights for two, lunch included.",
+      "kind": "full"
+    },
+    {
+      "text": "I'm photographing Velmora on Sunday 9 May, 9:00 to 18:00, and want as many different places as I can fit in. Quick lunch is fine.",
+      "kind": "full"
+    }
+  ]
+}

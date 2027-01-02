@@ -35,6 +35,18 @@ def test_walkthrough(run_cells, capsys):
     assert "Live version: v2" in capsys.readouterr().out
 
 
+def test_one_lesson(run_cells):
+    names = run_cells("notebooks/0_one_lesson.ipynb")
+    # The fake always plans five stops: too many for a gentle day, too few for a full one.
+    assert names["results"]["No lesson"] == {
+        "Gentle days that fit": "0 of 8",
+        "Full days that fit": "0 of 6",
+    }
+    gentle, full = names["NEW_REQUESTS"][0], names["NEW_REQUESTS"][-1]
+    assert names["fits"](gentle, {"stops": [{}] * 4})
+    assert names["fits"](full, {"stops": [{}] * 6})
+
+
 def test_feedback_to_evals(run_cells):
     names = run_cells("notebooks/1_feedback_to_evals.ipynb")
     assert len(names["evals"]) == len(names["traces"])

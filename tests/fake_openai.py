@@ -62,6 +62,8 @@ class FakeOpenAI:
     def notebook_answers(self) -> dict:
         """What the notebooks ask for. Each one reads only the fields it knows."""
         return {
+            "stops": [{"place": "Castle Hill", "start": "10:00", "end": "11:00"}] * 5,
+            "message": "Enjoy the day.",
             "observations": ["It did not check the press releases."],
             "question": "Did it skip the press releases?",
             "rule": "Check the press releases.",
