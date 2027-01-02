@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from types import SimpleNamespace
 
-from evals.question_set import QUESTIONS_FOLDER, load_question_set
+from outer_loop.evals.dataset import DATASETS_FOLDER, load_dataset
 
 GOOD = "GOOD: for past results search the documents for corrections"
 BROAD = "BROAD: always search the documents"
@@ -19,8 +19,8 @@ BROAD = "BROAD: always search the documents"
 HELPED_BY_LESSON = ("the failure", "similar", "corrected")
 ALL_QUESTIONS = [
     question
-    for path in QUESTIONS_FOLDER.glob("*.json")
-    for question in load_question_set(path.stem).questions
+    for path in DATASETS_FOLDER.glob("*.json")
+    for question in load_dataset(path.stem).questions
 ]
 
 
@@ -28,21 +28,21 @@ class FakeOpenAI:
     def __init__(self, lesson: str = GOOD, tokens_with_lesson: int = 1000):
         self.lesson = lesson
         self.tokens_with_lesson = tokens_with_lesson
-        self.improver_input = ""
+        self.optimizer_input = ""
         self.responses = SimpleNamespace(create=self.respond)
         self.embeddings = SimpleNamespace(create=self.embed)
 
     def respond(self, **request):
         if "tools" not in request:
-            self.improver_input = request["input"]
-            return reply(request, json.dumps(self.improver_idea()))
+            self.optimizer_input = request["input"]
+            return reply(request, json.dumps(self.optimizer_idea()))
         first_message = request["input"][0]["content"]
         seen = request["instructions"] + first_message + json.dumps(request["tools"])
         question = first_message.split("Question: ")[-1]
         tokens = self.tokens_with_lesson if "GOOD" in request["instructions"] else 1000
         return reply(request, f"ANSWER: {pick_answer(question, seen)}", tokens)
 
-    def improver_idea(self) -> dict:
+    def optimizer_idea(self) -> dict:
         return {
             "wrong_decision": "It trusted the records.",
             "likely_cause": "Nothing said they were old.",
@@ -60,17 +60,17 @@ def pick_answer(question: str, seen: str) -> str:
     # The same question can be in several sets, with other figures. The fake can't tell which
     # set it is in, so its right answer names the figure from each of them.
     same_question = [q for q in ALL_QUESTIONS if q.text == question]
-    if knows_answer(same_question[0].group, seen):
+    if knows_answer(same_question[0].slice, seen):
         return " or ".join(q.right_answer for q in same_question)
     return "unknown"
 
 
-def knows_answer(group: str, seen: str) -> bool:
-    helped = group in HELPED_BY_LESSON
+def knows_answer(slice: str, seen: str) -> bool:
+    helped = slice in HELPED_BY_LESSON
     if "BROAD" in seen:
-        return helped or group == "unrelated"
+        return helped or slice == "unrelated"
     if "GOOD" in seen:
-        return group != "corrected again"
+        return slice != "corrected again"
     return not helped
 
 

@@ -2,6 +2,6 @@
 __pycache__/
 .pytest_cache/
 traces.html
-playground/
+sandbox/
 .ruff_cache/
 .env

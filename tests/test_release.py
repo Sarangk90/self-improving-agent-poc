@@ -1,13 +1,16 @@
 import pytest
 from fake_openai import BROAD, GOOD
 
-from agent.version import Version
-from errors import NotAllowedError
-from improve.candidates import propose_own_rule
-from release import testing
-from release.gate import BETTER, CHEAPER, judge
-from release.monitoring import monitor
-from release.testing import run_test_stage
+from outer_loop.optimizer.candidates import propose_own_rule
+from outer_loop.release import regression_eval
+from outer_loop.release.gate import BETTER, CHEAPER, judge
+from outer_loop.release.live_config import commit_change, plan_release, plan_rollback
+from outer_loop.release.monitoring import monitor
+from outer_loop.release.regression_eval import run_regression_eval
+from outer_loop.workspace import FIRST_VERSION, Workspace
+from research_agent.errors import NotAllowedError
+
+BASELINE = Workspace().experiments.config(FIRST_VERSION)
 
 
 def failed_rules(result: dict, name: str) -> set[str]:
@@ -18,73 +21,76 @@ def test_from_candidate_to_live_and_back(make_workspace):
     work = make_workspace()
     propose_own_rule(work, "v1", GOOD, "me")
 
-    with pytest.raises(NotAllowedError, match="has not passed the check"):
-        run_test_stage(work, "final", ["v2"], "v1")
-    assert run_test_stage(work, "check", ["v2"], "v1")["results"]["v2"]["passed"]
-    with pytest.raises(NotAllowedError, match="not passed the final"):
-        work.store.approve("v2", "me", work.results.all())
-    assert run_test_stage(work, "final", ["v2"], "v1")["results"]["v2"]["passed"]
+    with pytest.raises(NotAllowedError, match="has not passed validation"):
+        run_regression_eval(work, "test", ["v2"], "v1")
+    assert run_regression_eval(work, "validation", ["v2"], "v1")["results"]["v2"]["passed"]
+    with pytest.raises(NotAllowedError, match="not passed the test set"):
+        plan_release(work, "v2")
+    assert run_regression_eval(work, "test", ["v2"], "v1")["results"]["v2"]["passed"]
+    release = plan_release(work, "v2")
     with pytest.raises(NotAllowedError, match="--by"):
-        work.store.approve("v2", " ", work.results.all())
+        commit_change(work, release, by=" ")
 
-    work.store.approve("v2", "me", work.results.all())
-    assert work.store.live() == "v2"
+    commit_change(work, release, by="me")
+    assert work.live() == "v2"
     assert monitor(work, "v2")["results"]["v2"]["stale"]
-    assert work.store.rollback("me", "stale") == "v1" == work.store.live()
-    with pytest.raises(NotAllowedError, match="nothing to roll back"):
-        work.store.rollback("me", "too far")
+    commit_change(work, plan_rollback(work, "stale"), by="me")
+    assert work.live() == "v1"
 
 
 def test_a_broad_lesson_is_rejected(make_workspace):
     work = make_workspace()
     propose_own_rule(work, "v1", BROAD, "me")
-    result = run_test_stage(work, "check", ["v2"], "v1")
-    assert {"nothing broken", "no group got worse"} <= failed_rules(result, "v2")
+    result = run_regression_eval(work, "validation", ["v2"], "v1")
+    assert {"nothing broken", "no slice got worse"} <= failed_rules(result, "v2")
 
 
 def test_an_expensive_lesson_is_rejected(make_workspace):
     work = make_workspace(tokens_with_lesson=5000)
     propose_own_rule(work, "v1", GOOD, "me")
-    assert failed_rules(run_test_stage(work, "check", ["v2"], "v1"), "v2") == {"cost"}
+    assert failed_rules(run_regression_eval(work, "validation", ["v2"], "v1"), "v2") == {"cost"}
 
 
-def test_a_failed_final_counts_for_good(make_workspace, monkeypatch):
+def test_a_failed_holdout_test_counts_for_good(make_workspace, monkeypatch):
     work = make_workspace()
     propose_own_rule(work, "v1", GOOD, "me")
-    run_test_stage(work, "check", ["v2"], "v1")
+    run_regression_eval(work, "validation", ["v2"], "v1")
     with monkeypatch.context() as stricter:
         stricter.setitem(BETTER, "max_cost", 0.1)
-        run_test_stage(work, "final", ["v2"], "v1")
+        run_regression_eval(work, "test", ["v2"], "v1")
     with pytest.raises(NotAllowedError, match="second try"):
-        run_test_stage(work, "final", ["v2"], "v1")
-    with pytest.raises(NotAllowedError, match="failed a final"):
-        work.store.approve("v2", "me", work.results.all())
+        run_regression_eval(work, "test", ["v2"], "v1")
+    with pytest.raises(NotAllowedError, match="failed a holdout"):
+        plan_release(work, "v2")
 
 
 def test_a_version_keeps_its_goal(make_workspace):
     work = make_workspace()
     propose_own_rule(work, "v1", GOOD, "me")
-    run_test_stage(work, "check", ["v2"], "v1")
+    run_regression_eval(work, "validation", ["v2"], "v1")
     with pytest.raises(NotAllowedError, match="second chance"):
-        run_test_stage(work, "check", ["v2"], "v1", goal="cheaper")
+        run_regression_eval(work, "validation", ["v2"], "v1", goal="cheaper")
 
 
-def test_question_sets_wear_out(make_workspace, monkeypatch):
-    monkeypatch.setattr(testing, "MAX_CANDIDATES_PER_CHECK_SET", 1)
+def test_datasets_wear_out(make_workspace, monkeypatch):
+    monkeypatch.setattr(regression_eval, "MAX_CANDIDATES_PER_VALIDATION_SET", 1)
     work = make_workspace()
     for lesson in (GOOD, GOOD + " twice"):
         propose_own_rule(work, "v1", lesson, "me")
     for number, name in enumerate(["v2", "v3"], 1):
-        assert run_test_stage(work, "check", [name], "v1")["question_set"] == f"check-{number}"
-        assert run_test_stage(work, "final", [name], "v1")["question_set"] == f"final-{number}"
+        assert (
+            run_regression_eval(work, "validation", [name], "v1")["dataset"]
+            == f"validation-{number}"
+        )
+        assert run_regression_eval(work, "test", [name], "v1")["dataset"] == f"test-{number}"
 
 
 def test_an_edited_version_is_refused(make_workspace):
-    store = make_workspace().store
-    path = store.folder / "v1.json"
+    experiments = make_workspace().experiments
+    path = experiments.folder / "v1.json"
     path.write_text(path.read_text().replace('"medium"', '"high"'))
     with pytest.raises(NotAllowedError, match="edited"):
-        store.get("v1")
+        experiments.get("v1")
 
 
 # The two goals
@@ -97,14 +103,14 @@ def rows(right_answers: list[int], usd: float = 1.0) -> list[dict]:
         return {"right": right, "usd": usd, "seconds": 1, "memories": 0, "calls": []}
 
     return [
-        {"group": "g", "question": str(i), "tries": [make_try(n < count) for n in range(3)]}
+        {"slice": "g", "question": str(i), "tries": [make_try(n < count) for n in range(3)]}
         for i, count in enumerate(right_answers)
     ]
 
 
 def failed(new_rows: list[dict], limits: dict, old_rows: list[dict] | None = None) -> set[str]:
     old_rows = old_rows or rows([3] * 20)
-    verdict = judge(Version(), Version(effort="low"), old_rows, new_rows, limits)
+    verdict = judge(BASELINE, BASELINE.with_effort("low"), old_rows, new_rows, limits)
     return {rule["rule"] for rule in verdict if not rule["passed"]}
 
 
