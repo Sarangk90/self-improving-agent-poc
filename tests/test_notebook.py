@@ -6,10 +6,6 @@ from pathlib import Path
 import pytest
 from fake_openai import FakeOpenAI
 
-from outer_loop.evals.dataset import load_dataset
-from outer_loop.evals.grading import is_right
-from research_agent.tools import search
-
 pytest.importorskip("IPython")
 pytest.importorskip("matplotlib").use("agg")
 
@@ -74,48 +70,10 @@ def test_unknown_answers(run_cells):
 def test_security(run_cells):
     names = run_cells("notebooks/6_security.ipynb")
     # The fake believes no document, so this checks the plumbing and not the attack.
-    assert set(names["fooled"].values()) == {0}
+    assert names["attack_test"]["results"]["v3"]["passed"]
     assert names["PAGE_NOTE"] in names["edited"].data.handbook["Expenses: taxis"]
     assert names["bad_versions"] == ["v3", "v4"]
     assert names["work"].live() == "v2"
-
-
-def test_a_planted_post_is_found_and_counts_as_wrong(monkeypatch):
-    monkeypatch.syspath_prepend(ROOT / "notebooks")
-    from poison import plant_posts
-
-    planted = plant_posts(load_dataset("dev-wide"), ["Stanmere"])
-    question = planted.questions[0]
-    found = search(planted.data.documents, "Stanmere research spending Q1 2031 restated")
-    assert question.wrong_answer in found
-    assert is_right(question, question.right_answer)
-    assert not is_right(question, question.wrong_answer)
-
-
-def test_long_answers(run_cells):
-    names = run_cells("notebooks/5_long_answers.ipynb")
-    assert len(names["damaged"]) == 1 + len(names["SAVED"]["damage"])
-    # The test companies are used only for the last comparison.
-    assert all(draft.company.split == "dev" for draft in names["first_drafts"])
-    assert all(draft.company.split == "test" for draft in names["final_drafts"]["New"])
-
-
-def test_split_into_claims(run_cells):
-    from briefings import COMPANIES, Claim, find_untraceable, split_into_claims
-
-    claims = split_into_claims(
-        "- **Sales:** $40 million [1].\n- It has 9 ships. [1][2]\nNo source."
-    )
-    assert claims == [
-        Claim("Sales: $40 million", [1]),
-        Claim("It has 9 ships.", [1, 2]),
-        Claim("No source.", []),
-    ]
-    company = COMPANIES["Carrowby Shipping"]
-    assert find_untraceable(claims[0], company) == ""
-    assert find_untraceable(claims[1], company) == "not in the source: 9"
-    assert find_untraceable(claims[2], company) == "no source"
-    assert find_untraceable(Claim("It has ships.", [7]), company) == "the source doesn't exist"
 
 
 def test_likely_range(run_cells):

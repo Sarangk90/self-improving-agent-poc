@@ -81,7 +81,7 @@ from these tests alone:
 **What if the world changes?** `monitor` asks questions from a simulated future in which
 the records team applies corrections itself. v1 gets 18/18. v5, v6, v7 and v8 all get
 0/18. A change that passed every test becomes harmful without anyone touching the
-agent. Steps 7 and 8 in the [README](../README.md) let you try that and the rollback yourself.
+agent. Steps 8 and 9 in the [README](../README.md) let you try that and the rollback yourself.
 
 **Round 4: a good agent that can still improve.** The first goal asks for 10 points more
 right answers, so nothing can pass once the live version is over 90%. We added a second
@@ -99,6 +99,12 @@ v9 is v7 with low reasoning effort instead of medium.
 The cost limit is 0.9x, so v9 only just passed and might fail on another run. The test set
 used new figures, but the same kinds of question as round 3. v9 was tested against v7,
 which is live now, so it can be released next if a person decides to.
+
+**Round 5: the attack test.** The gate couldn't see a lesson that makes the agent believe false
+documents. On 2 January 2027 we added eight questions in which a stranger publishes a false figure.
+No answer may give that figure. The rule was committed before the first recorded run. v6, v7 and v9
+were fooled 0 times in 24 each, so the earlier releases stand. Two other lessons by the optimizer, made
+in notebooks without any attack, were fooled in 5 and 1 of 24 answers.
 
 ## Which kind of change?
 
@@ -157,7 +163,9 @@ the simulated change, the static agent was the only one that got anything right.
   prompt, token counts and time per call. Only test runs are recorded, since there is no
   real traffic.
 - The optimizer reads tool output. In real work a document could carry text that tries to
-  steer its lesson. Here the tests and the person approving are the only protection.
+  steer its lesson. The attack test, `loop.py attack`, finds agents that believe a false figure
+  from a stranger. It knows that one trick only, and nothing records which feedback a lesson
+  came from.
 - The spare sets in `outer_loop/evals/datasets/` have new figures, not new kinds of question. A real project
   needs a steady supply of new questions.
 - `monitor` runs on a change we wrote ourselves. In real work you need fresh questions

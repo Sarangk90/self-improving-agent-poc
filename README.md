@@ -10,7 +10,7 @@ anything. The last column is for running one yourself.
 
 | | The question | Afterwards you can explain | Based on | Cost |
 |---|---|---|---|---|
-| [Start: the whole loop](walkthrough.ipynb) | How does a mistake become a better version? | Traces, dev, validation and test sets, the release gate, monitoring and rollback | | $0.65 |
+| [Start: the whole loop](walkthrough.ipynb) | How does a mistake become a better version? | Traces, dev, validation and test sets, the release gate, the attack test, monitoring and rollback | | $0.65 |
 | [1. Feedback to evals](notebooks/1_feedback_to_evals.ipynb) | Where do the evals come from? | How a comment becomes an eval, and how to test the eval itself | [OpenAI cookbook](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) | $0.10 |
 | [2. Test a memory](notebooks/2_replay_a_decision.ipynb) | Does a lesson change what the agent does? | Why a lesson that reads well can do nothing, or do harm | [Locally Verified Memory](https://arxiv.org/abs/2611.10382) | $0.15 |
 | [3. Many rounds](notebooks/3_many_rounds.ipynb) | What changes when the loop keeps going? | Right answers against cost, when to stop, and why the gate stays outside the loop | [Lilian Weng](https://lilianweng.github.io/posts/2026-07-04-harness/) | $0.65 |
@@ -60,7 +60,7 @@ company_data.py   the connection to the data the tools search
 
 ```
 evals/
-  datasets/       questions with the right answers: dev, validation and test sets, and traffic
+  datasets/       questions with the right answers: dev, validation, test and attack sets, and traffic
   runner.py       asks the questions
   grading.py      scores the answers
   traces/         every eval run: each tool call, answer and score
@@ -126,12 +126,13 @@ again. All the steps together cost about $0.50.
 | 3. Let the optimizer turn the failures into candidates | `uv run loop.py --sandbox optimize` |
 | 4. Validate the candidates against version 1 | `uv run loop.py --sandbox validate v2 v3` |
 | 5. Test the best one on a holdout set | `uv run loop.py --sandbox test v3` |
-| 6. Release it | `uv run loop.py --sandbox release v3 --by NAME` |
-| 7. Monitor it for data drift | `uv run loop.py --sandbox monitor v3` |
-| 8. Roll it back | `uv run loop.py --sandbox rollback --by NAME --reason stale` |
+| 6. Check that false documents don't fool it | `uv run loop.py --sandbox attack v3` |
+| 7. Release it | `uv run loop.py --sandbox release v3 --by NAME` |
+| 8. Monitor it for data drift | `uv run loop.py --sandbox monitor v3` |
+| 9. Roll it back | `uv run loop.py --sandbox rollback --by NAME --reason stale` |
 
 Results differ a little each time, because the model does. In step 5, use a candidate that
-passed step 4.
+passed step 4. If step 6 rejects it, it can't be released, and you go back to step 3.
 
 `uv run loop.py traces` builds a page for browsing the recorded traces.
 [docs/results.md](docs/results.md) says what we found and what the tests can't show.
