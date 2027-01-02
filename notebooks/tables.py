@@ -55,3 +55,23 @@ def show_verdicts(verdicts: dict[str, dict]) -> None:
         for name, v in verdicts.items()
     ]
     view.show(view.table(header, lines))
+
+
+def show_damage(scores: dict[str, list[float]], checks: dict[str, dict[str, list]]) -> None:
+    """One row for each damaged copy: the overall scores, then what each check found."""
+    parts = list(next(iter(checks.values())))
+    lines = [
+        [
+            name,
+            ", ".join(f"{s:g}" for s in scores[name]),
+            *(len(found[part]) or "" for part in parts),
+        ]
+        for name, found in checks.items()
+    ]
+    view.show(view.table(["Copy", "Overall score, three times", *parts], lines))
+
+
+def show_versions(results: dict[str, dict[str, str]]) -> None:
+    """One column for each version, one row for each thing that was measured."""
+    rows = [[name, *(r[name] for r in results.values())] for name in next(iter(results.values()))]
+    view.show(view.table(["", *results], rows))

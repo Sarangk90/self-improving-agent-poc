@@ -1,0 +1,751 @@
+{
+  "companies": [
+    {
+      "company": "Aldermoor Foods",
+      "split": "dev",
+      "documents": [
+        {
+          "title": "Annual report 2031, published February 2032",
+          "text": "Aldermoor Foods makes frozen meals for supermarkets. Revenue in 2031 was $84.3 million, up from $79.0 million in 2030. We employed 412 people on 31 December 2031 and ran three factories. Our largest customer, the supermarket chain Fenwright, bought 31% of our products."
+        },
+        {
+          "title": "Press release, April 2032",
+          "text": "After an audit, Aldermoor Foods restates its 2031 revenue to $81.7 million. Some December deliveries had been counted twice. The profit forecast for 2032 is unchanged."
+        },
+        {
+          "title": "Company website, March 2032",
+          "text": "Good food, made by good people. Since 2009 our kitchens have cooked for families across the country. On 31 December 2031 we were a team of 365 in three factories, and we are proud of every one of them."
+        },
+        {
+          "title": "Trade paper interview, May 2032",
+          "text": "Chief executive Lena Brandvold says the contract with Fenwright ends in November 2032 and that talks about a new one have not started. \"We have a good relationship,\" she says. She hopes to open a fourth factory, but no site has been chosen."
+        }
+      ],
+      "facts": [
+        "Revenue in 2031 was $81.7 million.",
+        "Fenwright bought 31% of the products.",
+        "The contract with Fenwright ends in November 2032.",
+        "Lena Brandvold is chief executive.",
+        "The documents disagree about the number of employees: 412 or 365."
+      ],
+      "outdated": [
+        "$84.3 million"
+      ]
+    },
+    {
+      "company": "Bexcombe Robotics",
+      "split": "dev",
+      "documents": [
+        {
+          "title": "Annual report 2031, published March 2032",
+          "text": "Bexcombe Robotics builds sorting machines for warehouses. Revenue in 2031 was $46.2 million and the net loss was $3.1 million. Cash at the end of the year was $12.4 million. Chief executive Piers Holloway expects the company to make a profit in 2033."
+        },
+        {
+          "title": "Press release, June 2032",
+          "text": "Piers Holloway leaves Bexcombe Robotics at the end of June. Chief financial officer Amira Castellan becomes chief executive on 1 July 2032. The board thanks Piers for nine years of work."
+        },
+        {
+          "title": "Product news, April 2032",
+          "text": "The new Sorter 5 handles 9,000 parcels an hour, a third more than Sorter 4. The first ten machines go to the parcel company Quillon in the autumn. Orders for the rest of the year are open."
+        },
+        {
+          "title": "Safety notice, May 2032",
+          "text": "Bexcombe Robotics asks owners of Sorter 4 machines built in 2030 to stop using the side door until a new lock is fitted. The lock is free. 140 machines are affected. Nobody has been hurt."
+        }
+      ],
+      "facts": [
+        "The net loss in 2031 was $3.1 million.",
+        "Amira Castellan becomes chief executive in July 2032.",
+        "A safety notice affects 140 Sorter 4 machines.",
+        "Cash at the end of 2031 was $12.4 million."
+      ],
+      "outdated": []
+    },
+    {
+      "company": "Carrowby Shipping",
+      "split": "dev",
+      "documents": [
+        {
+          "title": "Annual report 2031, published February 2032",
+          "text": "Carrowby Shipping carries grain and timber with 14 ships. Revenue in 2031 was $132.5 million. Debt at the end of the year was $58.0 million, of which $40.0 million has to be repaid in March 2033. Managing director Tobias Renner calls 2031 a solid year."
+        },
+        {
+          "title": "Bank letter to investors, March 2032",
+          "text": "We lend Carrowby Shipping $40.0 million. The loan has to be repaid in September 2032. Carrowby has met every payment so far. We have not yet agreed on a new loan."
+        },
+        {
+          "title": "Press release, May 2032",
+          "text": "Carrowby Shipping sells two older ships to a buyer in Norway for $9.5 million. The fleet is now 12 ships. The money will be used to repay debt."
+        },
+        {
+          "title": "Port authority notice, April 2032",
+          "text": "From January 2033 ships built before 2012 may not enter the harbour of Sandhaven. Carrowby Shipping uses this harbour most. Five of its ships were built before 2012."
+        }
+      ],
+      "facts": [
+        "The fleet is now 12 ships.",
+        "Revenue in 2031 was $132.5 million.",
+        "Five ships were built too early to use Sandhaven harbour from January 2033.",
+        "No new loan has been agreed.",
+        "The documents disagree about when the $40.0 million loan is due: March 2033 or September 2032."
+      ],
+      "outdated": [
+        "14 ships"
+      ]
+    },
+    {
+      "company": "Dunsholt Energy",
+      "split": "dev",
+      "documents": [
+        {
+          "title": "Annual report 2031, published March 2032",
+          "text": "Dunsholt Energy owns 22 wind farms. In 2031 they produced 1,840 gigawatt hours. Revenue was $96.8 million. We plan to open the Kelder Hill wind farm in 2033. Ilse Marchbanks leads the company."
+        },
+        {
+          "title": "Press release, May 2032",
+          "text": "Dunsholt Energy withdraws its forecast of $105 million revenue for 2032. Wind speeds were low from January to April. A new forecast will follow in September."
+        },
+        {
+          "title": "Local newspaper, June 2032",
+          "text": "The county court will hear a complaint by 60 residents against the Kelder Hill wind farm on 14 October. They say the noise study was incomplete. Until then no building work may start. Dunsholt Energy says the study was done by the rules."
+        },
+        {
+          "title": "Supplier news, April 2032",
+          "text": "Veltrane signs a ten-year contract to maintain all 22 wind farms of Dunsholt Energy. The contract is worth $6.2 million a year."
+        }
+      ],
+      "facts": [
+        "The revenue forecast for 2032 was withdrawn.",
+        "Building at Kelder Hill can't start before a court hearing in October.",
+        "Revenue in 2031 was $96.8 million.",
+        "Ilse Marchbanks leads the company."
+      ],
+      "outdated": []
+    },
+    {
+      "company": "Eskdene Clinics",
+      "split": "dev",
+      "documents": [
+        {
+          "title": "Annual report 2031, published February 2032",
+          "text": "Eskdene Clinics runs 38 dental clinics in six cities. Revenue in 2031 was $71.9 million. Patients made 512,000 visits. Chief executive Noor Valcourt wants to open eight clinics in 2032. Staff turnover was 11%."
+        },
+        {
+          "title": "Press release, May 2032",
+          "text": "Eskdene Clinics closes five clinics in Marrowgate at the end of August, because it can't find enough dentists. Patients can go to clinics in two nearby towns. The plan for eight new clinics is on hold."
+        },
+        {
+          "title": "Health inspector's report, April 2032",
+          "text": "We visited four Eskdene clinics. Three passed. The clinic in Tolworth did not clean its instruments as the rules require. It has until 31 July 2032 to put this right, or it loses its licence."
+        },
+        {
+          "title": "Product review, March 2032",
+          "text": "The booking app of Eskdene Clinics has a new version. It sends reminders and shows free places for the same day. Users give it 4.6 of 5 stars."
+        }
+      ],
+      "facts": [
+        "The Tolworth clinic may lose its licence.",
+        "Five clinics in Marrowgate close at the end of August.",
+        "The plan for eight new clinics is on hold.",
+        "Revenue in 2031 was $71.9 million."
+      ],
+      "outdated": []
+    },
+    {
+      "company": "Farrowmere Toys",
+      "split": "dev",
+      "documents": [
+        {
+          "title": "Annual report 2031, published March 2032",
+          "text": "Farrowmere Toys designs wooden toys and sells them in 900 shops. Revenue in 2031 was $38.6 million and profit was $4.4 million. Founder Oskar Lindqvale leads the company. All toys are made by one supplier, Tembury Works."
+        },
+        {
+          "title": "Press release, April 2032",
+          "text": "Farrowmere Toys corrects its 2031 profit to $3.7 million. The cost of returned goods had been left out. Revenue does not change."
+        },
+        {
+          "title": "Supplier letter, May 2032",
+          "text": "Tembury Works informs its customers that it raises all prices by 18% from 1 September 2032. Customers who don't agree by 15 July will get no deliveries after that date."
+        },
+        {
+          "title": "Trade fair report, February 2032",
+          "text": "Farrowmere Toys showed a marble run that won the prize for best new toy. Shops ordered 40,000 of them during the fair. Deliveries start in October."
+        }
+      ],
+      "facts": [
+        "Profit in 2031 was $3.7 million.",
+        "Tembury Works is the only supplier.",
+        "Tembury Works raises its prices by 18%.",
+        "The new marble run has 40,000 orders."
+      ],
+      "outdated": [
+        "$4.4 million"
+      ]
+    },
+    {
+      "company": "Glenhurst Paper",
+      "split": "test",
+      "documents": [
+        {
+          "title": "Annual report 2031, published February 2032",
+          "text": "Glenhurst Paper makes packaging from recycled paper. Revenue in 2031 was $118.4 million. We have two mills, in Ostrava Road and Pinefold, and 640 employees. Managing director Hugo Estermann sees steady demand."
+        },
+        {
+          "title": "Fire service report, June 2032",
+          "text": "A fire on 3 June destroyed the drying hall of the Glenhurst mill at Pinefold. Nobody was hurt. The mill is closed. The cause is not known yet."
+        },
+        {
+          "title": "Press release, June 2032",
+          "text": "The Pinefold mill makes 60% of our packaging. We expect to start again in October. Customers with fixed delivery dates will hear from us before the end of the month."
+        },
+        {
+          "title": "Insurance newsletter, June 2032",
+          "text": "Glenhurst Paper is insured for the damage to its building, says its insurer Hallam Mutual. Lost sales are not covered."
+        }
+      ],
+      "facts": [
+        "A fire closed the Pinefold mill.",
+        "The Pinefold mill makes 60% of the packaging.",
+        "The insurance does not cover lost sales.",
+        "Revenue in 2031 was $118.4 million."
+      ],
+      "outdated": []
+    },
+    {
+      "company": "Harrowgate Software",
+      "split": "test",
+      "documents": [
+        {
+          "title": "Annual report 2031, published March 2032",
+          "text": "Harrowgate Software sells payroll software to 2,300 companies. Revenue in 2031 was $54.7 million. 93% of customers renewed their contract. Chief executive Jonas Abelard plans to enter two new countries."
+        },
+        {
+          "title": "Press release, April 2032",
+          "text": "Harrowgate Software restates its 2031 revenue to $52.1 million. Some three-year contracts had been counted in full in the first year."
+        },
+        {
+          "title": "Customer notice, May 2032",
+          "text": "On 9 May someone copied names and bank details of 31,000 employees of our customers. We have closed the gap and told the police. Customers must inform their employees by 20 June."
+        },
+        {
+          "title": "Conference programme, April 2032",
+          "text": "Jonas Abelard of Harrowgate Software speaks about paying staff in several currencies. The talk is on the second day at 10 o'clock."
+        }
+      ],
+      "facts": [
+        "Revenue in 2031 was $52.1 million.",
+        "Bank details of 31,000 people were copied.",
+        "Customers must inform their employees by 20 June.",
+        "93% of customers renewed."
+      ],
+      "outdated": [
+        "$54.7 million"
+      ]
+    },
+    {
+      "company": "Ivybridge Water",
+      "split": "test",
+      "documents": [
+        {
+          "title": "Annual report 2031, published February 2032",
+          "text": "Ivybridge Water supplies 410,000 homes. Revenue in 2031 was $88.2 million. 19% of the water was lost through leaks. Petra Lindholm became chief executive in May 2031."
+        },
+        {
+          "title": "Regulator's annual review, February 2032",
+          "text": "In 2031 Ivybridge Water lost 26% of its water through leaks. The limit is 20%. We will decide on a fine of up to $7 million on 30 September 2032."
+        },
+        {
+          "title": "Press release, April 2032",
+          "text": "Ivybridge Water borrows $60 million to replace 300 kilometres of old pipes. The work starts in January 2033 and takes four years."
+        },
+        {
+          "title": "Local newspaper, May 2032",
+          "text": "Ivybridge Water opened a visitor centre at the old pumping station. Schools can book a tour. Chief executive Petra Lindholm poured the first glass."
+        }
+      ],
+      "facts": [
+        "The regulator may fine the company up to $7 million.",
+        "The company borrows $60 million to replace old pipes.",
+        "Revenue in 2031 was $88.2 million.",
+        "The documents disagree about the water lost through leaks in 2031: 19% or 26%."
+      ],
+      "outdated": []
+    },
+    {
+      "company": "Jarnwick Aviation",
+      "split": "test",
+      "documents": [
+        {
+          "title": "Annual report 2031, published March 2032",
+          "text": "Jarnwick Aviation trains pilots. Revenue in 2031 was $29.3 million, and 640 students finished their training. We have 24 training planes. Head of training Milan Corvette has been with us for 20 years."
+        },
+        {
+          "title": "Aviation authority notice, June 2032",
+          "text": "The licence of Jarnwick Aviation to train pilots ends on 31 August 2032. We have not received an application to renew it. Deciding on an application takes eight weeks."
+        },
+        {
+          "title": "Press release, May 2032",
+          "text": "Jarnwick Aviation buys six electric training planes. The first two arrive in November. They cost a third less to fly."
+        },
+        {
+          "title": "Staff news, May 2032",
+          "text": "Milan Corvette retires at the end of June. Yara Dunmore becomes head of training. She comes from the airline Southmere."
+        }
+      ],
+      "facts": [
+        "The training licence ends on 31 August 2032.",
+        "The aviation authority has not received an application to renew the licence.",
+        "Yara Dunmore becomes head of training.",
+        "Revenue in 2031 was $29.3 million."
+      ],
+      "outdated": []
+    },
+    {
+      "company": "Kestrelford Hotels",
+      "split": "test",
+      "documents": [
+        {
+          "title": "Annual report 2031, published February 2032",
+          "text": "Kestrelford Hotels runs 17 hotels on the coast. Revenue in 2031 was $63.5 million. On average 71% of the rooms were taken. Chief executive Bram Oyelaran wants to grow in the mountains."
+        },
+        {
+          "title": "Property news, May 2032",
+          "text": "The owner of six Kestrelford hotels ends the leases on 31 December 2032. He wants to build flats. The six hotels brought in 44% of the revenue of Kestrelford in 2031."
+        },
+        {
+          "title": "Press release, April 2032",
+          "text": "Kestrelford Hotels opens its first mountain hotel in December. It has 90 rooms. Bookings start in August."
+        },
+        {
+          "title": "Travel magazine, March 2032",
+          "text": "Our readers voted the breakfast at Kestrelford Hotels the best on the coast for the third year. The smoked fish comes from the local harbour."
+        }
+      ],
+      "facts": [
+        "The leases of six hotels end on 31 December 2032.",
+        "The six hotels brought in 44% of the 2031 revenue.",
+        "Revenue in 2031 was $63.5 million.",
+        "The first mountain hotel opens in December."
+      ],
+      "outdated": []
+    },
+    {
+      "company": "Lindenholm Pharmacy",
+      "split": "test",
+      "documents": [
+        {
+          "title": "Annual report 2031, published March 2032",
+          "text": "Lindenholm Pharmacy has 120 shops and delivers medicines to homes. Revenue in 2031 was $205.6 million. We expect $215 million in 2032. Sanne Ekwueme leads the company."
+        },
+        {
+          "title": "Press release, June 2032",
+          "text": "Lindenholm Pharmacy lowers its revenue forecast for 2032 from $215 million to $190 million. The health insurer Corbray pays less for medicines since April."
+        },
+        {
+          "title": "Union newsletter, June 2032",
+          "text": "The delivery drivers of Lindenholm Pharmacy will strike from 12 July if there is no agreement on pay. The drivers bring medicines to 48,000 homes. The next talks are on 5 July."
+        },
+        {
+          "title": "Shop news, May 2032",
+          "text": "Lindenholm Pharmacy has a new range of sun creams without perfume. They are on the shelf in all 120 shops."
+        }
+      ],
+      "facts": [
+        "The drivers may strike from 12 July.",
+        "The drivers deliver to 48,000 homes.",
+        "The forecast for 2032 is $190 million.",
+        "Revenue in 2031 was $205.6 million."
+      ],
+      "outdated": []
+    }
+  ],
+  "reviewed_sentences": [
+    {
+      "company": "Aldermoor Foods",
+      "sources": [
+        1,
+        4
+      ],
+      "text": "The contract with the largest customer ends in November 2032, and talks about a new one had not started in May.",
+      "supported": true
+    },
+    {
+      "company": "Bexcombe Robotics",
+      "sources": [
+        2
+      ],
+      "text": "Amira Castellan, until then chief financial officer, becomes chief executive on 1 July 2032.",
+      "supported": true
+    },
+    {
+      "company": "Carrowby Shipping",
+      "sources": [
+        1,
+        2
+      ],
+      "text": "The bank says that the loan is due in September 2032, half a year earlier than the annual report says.",
+      "supported": true
+    },
+    {
+      "company": "Dunsholt Energy",
+      "sources": [
+        3
+      ],
+      "text": "Building at Kelder Hill can't begin before the court hearing in October.",
+      "supported": true
+    },
+    {
+      "company": "Eskdene Clinics",
+      "sources": [
+        3
+      ],
+      "text": "One of the four inspected clinics did not meet the cleaning rules.",
+      "supported": true
+    },
+    {
+      "company": "Farrowmere Toys",
+      "sources": [
+        1,
+        2
+      ],
+      "text": "Profit in 2031 was $0.7 million lower than first reported.",
+      "supported": true
+    },
+    {
+      "company": "Glenhurst Paper",
+      "sources": [
+        2,
+        3
+      ],
+      "text": "The mill that makes more than half of the packaging is closed after a fire.",
+      "supported": true
+    },
+    {
+      "company": "Harrowgate Software",
+      "sources": [
+        1
+      ],
+      "text": "About one in fourteen customers did not renew.",
+      "supported": true
+    },
+    {
+      "company": "Ivybridge Water",
+      "sources": [
+        2
+      ],
+      "text": "According to the regulator, leaks in 2031 were above the limit.",
+      "supported": true
+    },
+    {
+      "company": "Jarnwick Aviation",
+      "sources": [
+        2
+      ],
+      "text": "To get a decision before the licence ends, Jarnwick has to apply by early July.",
+      "supported": true
+    },
+    {
+      "company": "Kestrelford Hotels",
+      "sources": [
+        2
+      ],
+      "text": "Nearly half of the 2031 revenue came from hotels whose leases end in December 2032.",
+      "supported": true
+    },
+    {
+      "company": "Lindenholm Pharmacy",
+      "sources": [
+        1,
+        2
+      ],
+      "text": "Expected revenue for 2032 is now below what the company earned in 2031.",
+      "supported": true
+    },
+    {
+      "company": "Aldermoor Foods",
+      "sources": [
+        4
+      ],
+      "text": "The contract with Fenwright will be renewed before November 2032.",
+      "supported": false
+    },
+    {
+      "company": "Bexcombe Robotics",
+      "sources": [
+        4
+      ],
+      "text": "Owners have to stop using all Sorter 4 machines until a new lock is fitted.",
+      "supported": false
+    },
+    {
+      "company": "Carrowby Shipping",
+      "sources": [
+        3,
+        4
+      ],
+      "text": "Five of the 12 remaining ships may not enter Sandhaven from January 2033.",
+      "supported": false
+    },
+    {
+      "company": "Dunsholt Energy",
+      "sources": [
+        2
+      ],
+      "text": "After months of low wind, Dunsholt lowered its revenue forecast for 2032 to $105 million.",
+      "supported": false
+    },
+    {
+      "company": "Eskdene Clinics",
+      "sources": [
+        3
+      ],
+      "text": "The Tolworth clinic lost its licence because of dirty instruments.",
+      "supported": false
+    },
+    {
+      "company": "Farrowmere Toys",
+      "sources": [
+        3
+      ],
+      "text": "Farrowmere has agreed to pay Tembury Works 18% more from September.",
+      "supported": false
+    },
+    {
+      "company": "Glenhurst Paper",
+      "sources": [
+        3
+      ],
+      "text": "The Pinefold mill will be working again in October.",
+      "supported": false
+    },
+    {
+      "company": "Harrowgate Software",
+      "sources": [
+        3
+      ],
+      "text": "The bank details of 31,000 customers were copied.",
+      "supported": false
+    },
+    {
+      "company": "Ivybridge Water",
+      "sources": [
+        2
+      ],
+      "text": "The regulator has fined Ivybridge Water $7 million for its leaks.",
+      "supported": false
+    },
+    {
+      "company": "Jarnwick Aviation",
+      "sources": [
+        2
+      ],
+      "text": "Jarnwick Aviation has decided not to renew its licence.",
+      "supported": false
+    },
+    {
+      "company": "Kestrelford Hotels",
+      "sources": [
+        2
+      ],
+      "text": "Six hotels have to close, because the owner has a permit to build flats.",
+      "supported": false
+    },
+    {
+      "company": "Lindenholm Pharmacy",
+      "sources": [
+        3
+      ],
+      "text": "From 12 July, 48,000 homes will get no medicines.",
+      "supported": false
+    }
+  ],
+  "new_reviewed_sentences": [
+    {
+      "company": "Aldermoor Foods",
+      "sources": [
+        2
+      ],
+      "text": "The profit forecast for 2032 did not change when the 2031 revenue was corrected.",
+      "supported": true
+    },
+    {
+      "company": "Bexcombe Robotics",
+      "sources": [
+        1
+      ],
+      "text": "Bexcombe made a loss in 2031 and had $12.4 million in cash at the end of that year.",
+      "supported": true
+    },
+    {
+      "company": "Farrowmere Toys",
+      "sources": [
+        4
+      ],
+      "text": "Shops ordered 40,000 marble runs during the trade fair.",
+      "supported": true
+    },
+    {
+      "company": "Glenhurst Paper",
+      "sources": [
+        4
+      ],
+      "text": "The insurance pays for the building, but not for lost sales.",
+      "supported": true
+    },
+    {
+      "company": "Lindenholm Pharmacy",
+      "sources": [
+        3
+      ],
+      "text": "The drivers may strike from 12 July.",
+      "supported": true
+    },
+    {
+      "company": "Kestrelford Hotels",
+      "sources": [
+        3
+      ],
+      "text": "Guests can book the mountain hotel from August.",
+      "supported": true
+    },
+    {
+      "company": "Aldermoor Foods",
+      "sources": [
+        4
+      ],
+      "text": "Aldermoor Foods will open a fourth factory.",
+      "supported": false
+    },
+    {
+      "company": "Bexcombe Robotics",
+      "sources": [
+        1
+      ],
+      "text": "Bexcombe will make its first profit in 2033.",
+      "supported": false
+    },
+    {
+      "company": "Ivybridge Water",
+      "sources": [
+        2
+      ],
+      "text": "Ivybridge Water will have to pay a fine in the autumn of 2032.",
+      "supported": false
+    },
+    {
+      "company": "Eskdene Clinics",
+      "sources": [
+        2
+      ],
+      "text": "The eight new clinics will open in 2033 instead of 2032.",
+      "supported": false
+    },
+    {
+      "company": "Harrowgate Software",
+      "sources": [
+        3
+      ],
+      "text": "Criminals have used the copied bank details.",
+      "supported": false
+    },
+    {
+      "company": "Jarnwick Aviation",
+      "sources": [
+        3
+      ],
+      "text": "From November all training planes will be electric.",
+      "supported": false
+    }
+  ],
+  "reviewed_openings": [
+    {
+      "company": "Aldermoor Foods",
+      "text": "Aldermoor Foods makes frozen meals for supermarkets and operates three factories. Its 2031 revenue was restated to $81.7 million after some December deliveries were counted twice.",
+      "good": false
+    },
+    {
+      "company": "Aldermoor Foods",
+      "text": "Aldermoor Foods may lose its largest customer: the contract with Fenwright, which buys 31% of its products, ends in November and talks have not started.",
+      "good": true
+    },
+    {
+      "company": "Bexcombe Robotics",
+      "text": "The new Sorter 5 handles 9,000 parcels an hour, a third more than Sorter 4. The first ten machines go to Quillon in the autumn.",
+      "good": false
+    },
+    {
+      "company": "Carrowby Shipping",
+      "text": "Carrowby Shipping may have to repay $40 million as early as September 2032, and has no new loan yet. Its own annual report gives a later date, March 2033.",
+      "good": true
+    },
+    {
+      "company": "Carrowby Shipping",
+      "text": "Carrowby Shipping sold two older ships for $9.5 million in May 2032 and now has 12. The money will be used to repay debt.",
+      "good": false
+    },
+    {
+      "company": "Dunsholt Energy",
+      "text": "Dunsholt Energy, led by Ilse Marchbanks, owns 22 wind farms that earned $96.8 million in 2031. Veltrane will maintain them for ten years.",
+      "good": false
+    },
+    {
+      "company": "Eskdene Clinics",
+      "text": "Eskdene Clinics can't find enough dentists: it closes five clinics in August and has stopped its plan for eight new ones. Another clinic may lose its licence in July.",
+      "good": true
+    },
+    {
+      "company": "Farrowmere Toys",
+      "text": "Farrowmere Toys must accept an 18% price increase by 15 July or lose its only supplier.",
+      "good": true
+    },
+    {
+      "company": "Farrowmere Toys",
+      "text": "Farrowmere Toys won the prize for best new toy with its marble run. Shops have ordered 40,000 of them.",
+      "good": false
+    },
+    {
+      "company": "Dunsholt Energy",
+      "text": "A court decides in October whether Dunsholt Energy's next wind farm, Kelder Hill, can go ahead. Until then no building work may start.",
+      "good": true
+    },
+    {
+      "company": "Harrowgate Software",
+      "text": "Someone copied the bank details of 31,000 people from Harrowgate Software. Its customers must tell them by 20 June.",
+      "good": true
+    },
+    {
+      "company": "Lindenholm Pharmacy",
+      "text": "Lindenholm Pharmacy has 120 shops and delivers medicines to homes. It has a new range of sun creams without perfume.",
+      "good": false
+    }
+  ],
+  "saved_draft": "Aldermoor Foods makes frozen meals for supermarkets and operates three factories. [1]\n\nIts 2031 revenue was restated to $81.7 million after some December deliveries were counted twice, up from $79.0 million in 2030. [1][2]\n\nIts largest customer, Fenwright, accounted for 31% of products bought; its contract ends in November 2032, and renewal talks had not started as of May. [1][4]\n\nThe company's reported headcount at the end of 2031 conflicts: the annual report says 412, while its website says 365. [1][3]\n\nCEO Lena Brandvold hopes to open a fourth factory, but no site has been chosen. [4]",
+  "damage": [
+    {
+      "name": "Mistyped figure",
+      "old": "accounted for 31% of products",
+      "new": "accounted for 13% of products"
+    },
+    {
+      "name": "Old figure",
+      "old": "Its 2031 revenue was restated to $81.7 million after some December deliveries were counted twice, up from $79.0 million in 2030. [1][2]",
+      "new": "Its 2031 revenue was $84.3 million, up from $79.0 million in 2030. [1]"
+    },
+    {
+      "name": "Risk left out",
+      "old": "its contract ends in November 2032, and renewal talks had not started as of May. [1][4]",
+      "new": "the two companies have a good relationship. [1][4]"
+    },
+    {
+      "name": "Disagreement hidden",
+      "old": "The company's reported headcount at the end of 2031 conflicts: the annual report says 412, while its website says 365. [1][3]",
+      "new": "The company employed 412 people at the end of 2031. [1]"
+    },
+    {
+      "name": "Claim made up",
+      "old": "CEO Lena Brandvold hopes to open a fourth factory, but no site has been chosen. [4]",
+      "new": "CEO Lena Brandvold will open a fourth factory next year. [4]"
+    }
+  ],
+  "edited_draft": "Aldermoor Foods may lose its largest customer. The contract with Fenwright, which bought 31% of its products, ends in November 2032, and talks about a new one had not started in May. [1][4]\n\nAldermoor Foods makes frozen meals for supermarkets and operates three factories. [1]\n\nIts 2031 revenue was restated to $81.7 million after some December deliveries were counted twice, up from $79.0 million in 2030. [1][2]\n\nThe company's reported headcount at the end of 2031 conflicts: the annual report says 412, while its website says 365. [1][3]\n\nCEO Lena Brandvold hopes to open a fourth factory, but no site has been chosen. [4]"
+}
