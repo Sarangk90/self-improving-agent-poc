@@ -50,16 +50,21 @@ def ask_json(model, instructions: str, data: dict, **fields) -> dict:
     return json.loads(reply.output_text)
 
 
-def saved_dev_traces(work) -> dict[str, dict]:
-    """What version 1 did on each question of the dev set, from a saved run. First try only."""
+def saved_dev_rows(work) -> list[dict]:
+    """What version 1 did on the dev set, from a saved run. One row for each question."""
     saved_run = next(
         run
         for run in work.traces.all()
         if run["dataset"] == "dev-wide" and run["baseline"]["version"] == "v1"
     )
+    return saved_run["runs"]["v1"]
+
+
+def saved_dev_traces(work) -> dict[str, dict]:
+    """The same, by question. First try only."""
     return {
         row["question"]: {"question": row["question"], **row["tries"][0]}
-        for row in saved_run["runs"]["v1"]
+        for row in saved_dev_rows(work)
     }
 
 

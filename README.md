@@ -15,14 +15,13 @@ anything. The last column is for running one yourself.
 | [2. Test a memory](notebooks/2_replay_a_decision.ipynb) | Does a lesson change what the agent does? | Why a lesson that reads well can do nothing, or do harm | [Locally Verified Memory](https://arxiv.org/abs/2611.10382) | $0.15 |
 | [3. Many rounds](notebooks/3_many_rounds.ipynb) | What changes when the loop keeps going? | Right answers against cost, when to stop, and why the gate stays outside the loop | [Lilian Weng](https://lilianweng.github.io/posts/2026-07-04-harness/) | $0.65 |
 | [4. Unknown answers](notebooks/4_unknown_answers.ipynb) | What if nobody knows the right answers? | How a judge and a few human reviews find failures, and how sure you can be | | $0.30 |
+| [6. Security](notebooks/6_security.ipynb) | Can someone teach the agent something harmful? | How bad input becomes a lesson, which defences miss it, and how to undo it | [OWASP](https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/) | $0.60 |
 
 After that, read the code: [agent.py](research_agent/agent.py), then
 [optimizer/agent.py](outer_loop/optimizer/agent.py), then [gate.py](outer_loop/release/gate.py).
 
 **What you won't learn here:**
 
-- **Security.** A document or a comment could carry text that steers the optimizer or plants a bad
-  memory. Nothing here defends against that, apart from the tests and the person who approves.
 - **Long or subjective answers.** Every answer here is one figure, name or yes/no. Scoring a report is
   harder.
 - **Gradual rollout.** Here a release goes live all at once, and there are no real users.
