@@ -7,8 +7,15 @@ better version of the agent, and tests it before it goes live. The company data 
 
 You need [uv](https://docs.astral.sh/uv/) and an OpenAI key.
 
+Put your key in a `.env` file in this folder. Git ignores the file.
+
 ```
-export OPENAI_API_KEY=...
+OPENAI_API_KEY=...
+```
+
+Then run:
+
+```
 uv run learn.py
 ```
 

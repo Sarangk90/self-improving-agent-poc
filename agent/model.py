@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from threading import Lock
 
+from dotenv import load_dotenv
 from openai import OpenAI
 
 from errors import NotAllowedError
@@ -19,8 +20,9 @@ MAX_OUTPUT_TOKENS = 16_000
 
 
 def connect() -> OpenAI:
+    load_dotenv()  # a variable set in the shell wins over .env
     if not os.environ.get("OPENAI_API_KEY"):
-        raise NotAllowedError("Set OPENAI_API_KEY first.")
+        raise NotAllowedError("Set OPENAI_API_KEY in your shell or in .env first.")
     return OpenAI(max_retries=5)
 
 

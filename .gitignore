@@ -4,3 +4,4 @@ __pycache__/
 traces.html
 playground/
 .ruff_cache/
+.env
