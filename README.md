@@ -65,8 +65,15 @@ opens a pull request that restores the config from before.
 
 You need [uv](https://docs.astral.sh/uv/) and an OpenAI key.
 
+Put your key in a `.env` file in this folder. Git ignores the file.
+
 ```
-export OPENAI_API_KEY=...
+OPENAI_API_KEY=...
+```
+
+Then run:
+
+```
 uv run python -m research_agent "What was Alderpoint's revenue in Q2 2031?"
 uv run learn.py
 ```

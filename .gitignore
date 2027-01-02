@@ -4,3 +4,4 @@ __pycache__/
 traces.html
 sandbox/
 .ruff_cache/
+.env
