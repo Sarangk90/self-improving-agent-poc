@@ -50,6 +50,33 @@ def ask_json(model, instructions: str, data: dict, **fields) -> dict:
     return json.loads(reply.output_text)
 
 
+def saved_dev_traces(work) -> dict[str, dict]:
+    """What version 1 did on each question of the dev set, from a saved run. First try only."""
+    saved_run = next(
+        run
+        for run in work.traces.all()
+        if run["dataset"] == "dev-wide" and run["baseline"]["version"] == "v1"
+    )
+    return {
+        row["question"]: {"question": row["question"], **row["tries"][0]}
+        for row in saved_run["runs"]["v1"]
+    }
+
+
+def right_and_cost(run: dict) -> dict[str, tuple[float, float]]:
+    """For each version in a saved test: its cost compared with the baseline, and % right."""
+    summaries = {
+        run["baseline"]["version"]: run["baseline"]["summary"],
+        **{name: result["summary"] for name, result in run["results"].items()},
+        **{name: result["summary"] for name, result in run["references"].items()},
+    }
+    baseline_cost = run["baseline"]["summary"]["usd_per_question"]
+    return {
+        name: (summary["usd_per_question"] / baseline_cost, 100 * summary["right"])
+        for name, summary in summaries.items()
+    }
+
+
 def ask_yes_or_no(work, question: str, texts: list[str]) -> list[float]:
     """Ask a decision model the same question about each text. Returns the probability of yes."""
 

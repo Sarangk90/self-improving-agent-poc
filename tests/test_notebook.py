@@ -74,3 +74,9 @@ def test_likely_range(run_cells):
     few = likely_range([Group(size=1000, reviewed=10, wrong=2)])
     many = likely_range([Group(size=1000, reviewed=300, wrong=60)])
     assert few[0] < many[0] < 200 < many[1] < few[1]
+
+
+def test_the_learning_map_lists_every_notebook():
+    readme = (ROOT / "README.md").read_text()
+    notebooks = [path.name for path in (ROOT / "notebooks").glob("*.ipynb")]
+    assert [name for name in notebooks if f"(notebooks/{name})" not in readme] == []

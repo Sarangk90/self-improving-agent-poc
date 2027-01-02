@@ -3,6 +3,34 @@
 A research agent keeps trusting the wrong source. This repo turns that mistake into a
 better version of the agent, and tests it before it goes live. The company data is made up.
 
+## Learning map
+
+Go through the notebooks in this order. They have saved outputs, so you can read them without running
+anything. The last column is for running one yourself.
+
+| | The question | Afterwards you can explain | Based on | Cost |
+|---|---|---|---|---|
+| [Start: the whole loop](walkthrough.ipynb) | How does a mistake become a better version? | Traces, dev, validation and test sets, the release gate, monitoring and rollback | | $0.65 |
+| [1. Feedback to evals](notebooks/1_feedback_to_evals.ipynb) | Where do the evals come from? | How a comment becomes an eval, and how to test the eval itself | [OpenAI cookbook](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) | $0.10 |
+| [2. Test a memory](notebooks/2_replay_a_decision.ipynb) | Does a lesson change what the agent does? | Why a lesson that reads well can do nothing, or do harm | [Locally Verified Memory](https://arxiv.org/abs/2611.10382) | $0.15 |
+| [3. Many rounds](notebooks/3_many_rounds.ipynb) | What changes when the loop keeps going? | Right answers against cost, when to stop, and why the gate stays outside the loop | [Lilian Weng](https://lilianweng.github.io/posts/2026-07-04-harness/) | $0.65 |
+| [4. Unknown answers](notebooks/4_unknown_answers.ipynb) | What if nobody knows the right answers? | How a judge and a few human reviews find failures, and how sure you can be | | $0.30 |
+
+After that, read the code: [agent.py](research_agent/agent.py), then
+[optimizer/agent.py](outer_loop/optimizer/agent.py), then [gate.py](outer_loop/release/gate.py).
+
+**What you won't learn here:**
+
+- **Security.** A document or a comment could carry text that steers the optimizer or plants a bad
+  memory. Nothing here defends against that, apart from the tests and the person who approves.
+- **Long or subjective answers.** Every answer here is one figure, name or yes/no. Scoring a report is
+  harder.
+- **Gradual rollout.** Here a release goes live all at once, and there are no real users.
+- **A large memory store.** No version here holds more than one memory. With thousands, they overlap,
+  contradict each other and go out of date.
+- **Evolutionary search, an optimizer that improves itself, and training the model.** Notebook 3 says
+  what they are, and doesn't try them.
+
 ## Two circles
 
 ```
@@ -81,25 +109,11 @@ uv run learn.py
 The first command is only the application. [learn.py](learn.py) is the whole loop in one short
 script, for about $0.08.
 
-[walkthrough.ipynb](walkthrough.ipynb) is the same loop as a notebook. It shows every prompt, tool
-call and score, and it has saved outputs, so you can read it without running it. To run it:
+To run the notebooks:
 
 ```
 uv run --group notebook jupyter lab walkthrough.ipynb
 ```
-
-Three more notebooks each take one article and try its main idea on the same agent. They have saved
-outputs too.
-
-| Notebook | The question | Follows |
-|---|---|---|
-| [1. From feedback to evals](notebooks/1_feedback_to_evals.ipynb) | Where do the evals come from, and who tests them? | [OpenAI cookbook](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) |
-| [2. Does a memory change the decision?](notebooks/2_replay_a_decision.ipynb) | Does a lesson do anything, and is it the right thing? | [Locally Verified Memory](https://arxiv.org/abs/2611.10382) |
-| [3. Many rounds of improvement](notebooks/3_many_rounds.ipynb) | What does the loop need to keep getting better? | [Lilian Weng](https://lilianweng.github.io/posts/2026-07-04-harness/) |
-
-In practice you rarely have the right answers.
-[4. When nobody knows the right answers](notebooks/4_unknown_answers.ipynb) finds the failures with a
-decision model and a few human reviews, and uses them to fix the agent.
 
 To run the loop one step at a time in the terminal, use [loop.py](loop.py). `--sandbox` starts
 from version 1 in `sandbox/`, a small Git repository of your own. Delete the folder to start
