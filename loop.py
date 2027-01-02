@@ -8,6 +8,7 @@ Without it, a command works on the recorded versions and traces.
     uv run loop.py --sandbox optimize     let the optimizer turn the failures into candidates
     uv run loop.py --sandbox validate v2  compare a candidate with the live version
     uv run loop.py --sandbox test v2      compare them again, on a holdout set that opens once
+    uv run loop.py --sandbox attack v2    check that false documents don't change its answers
     uv run loop.py --sandbox release v2 --by NAME
 
 Use `uv run loop.py COMMAND --help` for the options of a command.
@@ -27,7 +28,7 @@ from outer_loop.release.gate import GOALS
 from outer_loop.release.live_config import Change, commit_change, plan_release, plan_rollback
 from outer_loop.release.monitoring import monitor
 from outer_loop.release.pull_request import open_pull_request
-from outer_loop.release.regression_eval import run_regression_eval
+from outer_loop.release.regression_eval import run_attack_test, run_regression_eval
 from outer_loop.release.verify import find_problems
 from outer_loop.viewer import terminal
 from outer_loop.viewer.web_page import write_page
@@ -99,6 +100,13 @@ def compare(work: Workspace, stage: str, args) -> None:
     baseline = args.against or work.live()
     references = tuple(args.reference)
     result = run_regression_eval(work, stage, args.versions, baseline, args.goal, references)
+    terminal.show_regression_eval(result)
+    print(f"\nEvery tool call is in {work.traces.paths()[-1]}")
+
+
+def attack(work: Workspace, args) -> None:
+    """plant false documents, and check that they don't change a candidate's answers"""
+    result = run_attack_test(work, args.versions, args.against or work.live())
     terminal.show_regression_eval(result)
     print(f"\nEvery tool call is in {work.traces.paths()[-1]}")
 
@@ -208,6 +216,10 @@ def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
         p.add_argument("--goal", choices=GOALS, default="better")
         p.add_argument("--reference", nargs="*", default=[], help="versions to measure only")
         add_against(p)
+
+    p = command(attack)
+    p.add_argument("versions", nargs="+")
+    add_against(p)
 
     def add_how(subparser: argparse.ArgumentParser) -> None:
         subparser.add_argument("--dry-run", action="store_true", help="only print the change")

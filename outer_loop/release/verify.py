@@ -15,8 +15,8 @@ from outer_loop.evals.runner import TRIES_PER_QUESTION, summarize
 from outer_loop.evals.trace_store import read_run
 from outer_loop.experiments.store import ExperimentStore
 from outer_loop.git import commits_that_changed, file_at, git
-from outer_loop.release.approval import refuse_untested
-from outer_loop.release.gate import GOALS, judge
+from outer_loop.release.approval import REQUIRED_STAGES, refuse_untested
+from outer_loop.release.gate import LIMITS, decide
 from outer_loop.workspace import CONFIG, EXPERIMENTS, TRACES, Workspace
 from research_agent.config import AgentConfig
 from research_agent.errors import NotAllowedError
@@ -60,8 +60,8 @@ def check_eval(run: dict, experiments: ExperimentStore) -> list[str]:
     for name, rows in run["runs"].items():
         problems += check_answers(name, rows, dataset)
         problems += check_saved_version(name, saved[name], rows, experiments)
-    if not problems and run["stage"] in ("validation", "test"):
-        problems += check_verdicts(run, experiments)
+    if not problems and run["stage"] in REQUIRED_STAGES:
+        problems += check_verdicts(run, dataset, experiments)
     return problems
 
 
@@ -92,11 +92,12 @@ def check_saved_version(
     return problems
 
 
-def check_verdicts(run: dict, experiments: ExperimentStore) -> list[str]:
+def check_verdicts(run: dict, dataset: Dataset, experiments: ExperimentStore) -> list[str]:
     baseline = run["baseline"]["version"]
     problems = []
     for name, result in run["results"].items():
-        rules = judge(
+        rules = decide(
+            dataset,
             experiments.config(baseline),
             experiments.config(name),
             run["runs"][baseline],
@@ -184,5 +185,5 @@ def check_limits(work: Workspace) -> list[str]:
         f"{path} used other limits than outer_loop/release/gate.py has now"
         for path in work.traces.paths()
         for run in [read_run(path)]
-        if run["results"].get(live, {}).get("passed") and run["limits"] != GOALS[run["goal"]]
+        if run["results"].get(live, {}).get("passed") and run["limits"] != LIMITS[run["goal"]]
     ]

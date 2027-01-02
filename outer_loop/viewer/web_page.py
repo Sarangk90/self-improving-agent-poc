@@ -15,6 +15,7 @@ TITLES = {
     "dev": "Dev",
     "validation": "Validation",
     "test": "Holdout test",
+    "attack": "Attack test",
     "drift": "Data drift",
 }
 

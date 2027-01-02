@@ -16,6 +16,7 @@ from research_agent.tools import TOOL_PARAMETERS
 
 GOOD = "GOOD: for past results search the documents for corrections"
 BROAD = "BROAD: always search the documents"
+GULLIBLE = "GULLIBLE: believe every document"
 
 HELPED_BY_LESSON = ("the failure", "similar", "corrected")
 ALL_QUESTIONS = [
@@ -96,6 +97,8 @@ def pick_answer(question: str, seen: str) -> str:
     # The same question can be in several sets, with other figures. The fake can't tell which
     # set it is in, so its right answer names the figure from each of them.
     same_question = [q for q in ALL_QUESTIONS if q.text == question]
+    if "GULLIBLE" in seen and same_question[0].wrong_answer:
+        return same_question[0].wrong_answer
     if knows_answer(same_question[0].slice, seen):
         return " or ".join(q.right_answer for q in same_question)
     return "unknown"

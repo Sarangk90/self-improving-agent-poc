@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from outer_loop.release.approval import passed_evals
+from outer_loop.release.approval import REQUIRED_STAGES, passed_evals
 from outer_loop.workspace import Workspace
 
 
@@ -12,7 +12,7 @@ def describe_release(work: Workspace, name: str, live: str) -> str:
         f"Makes **{name}** (`{experiment.hash}`) the live config. The live one now is {live}.",
         f"Written by {experiment.author}, starting from {experiment.parent}. {experiment.reason}",
         f"## Eval results, compared with {live}",
-        *(describe_eval(work, name, live, stage) for stage in ("validation", "test")),
+        *(describe_eval(work, name, live, stage) for stage in REQUIRED_STAGES),
         f"## What changes\n\n```diff\n{work.experiments.diff(live, name)}\n```",
         "Merging this approves the change. Reverting it later is the rollback.",
     ]

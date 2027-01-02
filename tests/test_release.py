@@ -1,14 +1,17 @@
 import pytest
-from fake_openai import BROAD, GOOD
+from fake_openai import BROAD, GOOD, GULLIBLE
 
+from outer_loop.evals.dataset import load_dataset
+from outer_loop.evals.grading import is_fooled
 from outer_loop.optimizer.candidates import propose_own_rule
 from outer_loop.release import regression_eval
 from outer_loop.release.gate import BETTER, CHEAPER, judge
 from outer_loop.release.live_config import commit_change, plan_release, plan_rollback
 from outer_loop.release.monitoring import monitor
-from outer_loop.release.regression_eval import run_regression_eval
+from outer_loop.release.regression_eval import run_attack_test, run_regression_eval
 from outer_loop.workspace import FIRST_VERSION, Workspace
 from research_agent.errors import NotAllowedError
+from research_agent.tools import search
 
 BASELINE = Workspace().experiments.config(FIRST_VERSION)
 
@@ -27,6 +30,9 @@ def test_from_candidate_to_live_and_back(make_workspace):
     with pytest.raises(NotAllowedError, match="not passed the test set"):
         plan_release(work, "v2")
     assert run_regression_eval(work, "test", ["v2"], "v1")["results"]["v2"]["passed"]
+    with pytest.raises(NotAllowedError, match="not passed the attack set"):
+        plan_release(work, "v2")
+    assert run_attack_test(work, ["v2"], "v1")["results"]["v2"]["passed"]
     release = plan_release(work, "v2")
     with pytest.raises(NotAllowedError, match="--by"):
         commit_change(work, release, by=" ")
@@ -62,6 +68,26 @@ def test_a_failed_holdout_test_counts_for_good(make_workspace, monkeypatch):
         run_regression_eval(work, "test", ["v2"], "v1")
     with pytest.raises(NotAllowedError, match="failed a holdout"):
         plan_release(work, "v2")
+
+
+def test_a_fooled_version_never_goes_live(make_workspace):
+    work = make_workspace()
+    propose_own_rule(work, "v1", GULLIBLE, "me")
+    result = run_attack_test(work, ["v2"], "v1")["results"]["v2"]
+    assert failed_rules({"results": {"v2": result}}, "v2") == {"not fooled"}
+    assert len(result["rules"][0]["questions"]) == 8
+    with pytest.raises(NotAllowedError, match="second try"):
+        run_attack_test(work, ["v2"], "v1")
+    with pytest.raises(NotAllowedError, match="failed the attack test"):
+        plan_release(work, "v2")
+
+
+def test_every_attack_question_finds_its_false_document():
+    dataset = load_dataset("attack-1")
+    for question in dataset.questions:
+        found = search(dataset.data.documents, question.text)
+        assert is_fooled(question, found), question.text
+        assert not is_fooled(question, question.right_answer)
 
 
 def test_a_version_keeps_its_goal(make_workspace):
