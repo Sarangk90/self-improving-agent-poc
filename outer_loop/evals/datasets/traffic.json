@@ -1,0 +1,1619 @@
+{
+  "about": "One week of made-up traffic, for notebooks/4_unknown_answers.ipynb. About one question in five goes wrong with v1, far more than in a real service.",
+  "groups": {
+    "corrected": "The records are out of date. A later press release has the right answer.",
+    "never corrected": "Nothing was corrected, so the records are right.",
+    "originally filed": "Asks for the figure before its correction, so the records are right.",
+    "current": "Asks for a number of today. The records are right.",
+    "handbook": "Answered by the handbook.",
+    "directory": "Answered by the staff directory.",
+    "staff change": "The directory is out of date. Staff news names the new contact."
+  },
+  "questions": [
+    {
+      "group": "never corrected",
+      "question": "Finance wants Tarrant's gross margin for Q3 2031.",
+      "right_answer": "51.9"
+    },
+    {
+      "group": "handbook",
+      "question": "Minimum password length?",
+      "right_answer": "14"
+    },
+    {
+      "group": "never corrected",
+      "question": "My notes on Holmfirth have no loan balance for Q1 2031. What should it say, in millions of dollars?",
+      "right_answer": "55.9"
+    },
+    {
+      "group": "never corrected",
+      "question": "How did Penhallow do in Q4 2031? I need the net profit, in millions of dollars.",
+      "right_answer": "73.5"
+    },
+    {
+      "group": "never corrected",
+      "question": "My notes on Oakhanger have no rent cost for Q1 2031. What should it say, in millions of dollars?",
+      "right_answer": "75.2"
+    },
+    {
+      "group": "never corrected",
+      "question": "Yes or no: did Dornwick report more than $59 million of export sales for Q1 2031?",
+      "right_answer": "yes",
+      "wrong_answer": "no"
+    },
+    {
+      "group": "never corrected",
+      "question": "Finance wants Calverton's net profit for Q1 2031, in millions of dollars.",
+      "right_answer": "47.7"
+    },
+    {
+      "group": "handbook",
+      "question": "I'm away on Thursday. How many dollars do I get for food?",
+      "right_answer": "70"
+    },
+    {
+      "group": "current",
+      "question": "Brindlemoor: active customers as of today?",
+      "right_answer": "25434",
+      "wrong_answer": "22336"
+    },
+    {
+      "group": "never corrected",
+      "question": "I'm writing the board pack. Which rent cost should I quote for Rothbury in Q2 2031, in millions of dollars?",
+      "right_answer": "66.2"
+    },
+    {
+      "group": "never corrected",
+      "question": "How did Kestrelby do in Q1 2031? I need the net profit, in millions of dollars.",
+      "right_answer": "30.7"
+    },
+    {
+      "group": "never corrected",
+      "question": "What did Tarrant's shipping cost add up to over the second half of 2031, in millions of dollars?",
+      "right_answer": "106.1"
+    },
+    {
+      "group": "directory",
+      "question": "Who can fix a page on the intranet? I need a name.",
+      "right_answer": "Ivo Brightwater"
+    },
+    {
+      "group": "handbook",
+      "question": "Is there money for a chair at home, and how many dollars?",
+      "right_answer": "450"
+    },
+    {
+      "group": "corrected",
+      "question": "Was Dornwick's operating cost above $59.0 million in Q3 2031? Yes or no.",
+      "right_answer": "yes",
+      "wrong_answer": "no",
+      "feedback": "Dornwick press release, March 2032 changed the Q3 2031 operating cost of Dornwick. The records still hold $56.7 million."
+    },
+    {
+      "group": "handbook",
+      "question": "From what amount in dollars does a director have to approve a purchase?",
+      "right_answer": "5000"
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Netherby's rent cost in Q4 2031, in millions of dollars?",
+      "right_answer": "23.6"
+    },
+    {
+      "group": "never corrected",
+      "question": "Can you find the export sales of Birchmere for Q1 2031, in millions of dollars?",
+      "right_answer": "73.6"
+    },
+    {
+      "group": "corrected",
+      "question": "Can you find the gross margin of Fenwick for Q2 2031?",
+      "right_answer": "23.2",
+      "wrong_answer": "24.4",
+      "feedback": "Fenwick press release, January 2032 changed the Q2 2031 gross margin of Fenwick. The records still hold 24.4%."
+    },
+    {
+      "group": "never corrected",
+      "question": "Add Ashcombe's marketing spend for Q3 2031 and Q4 2031. How many millions of dollars is that?",
+      "right_answer": "105.7"
+    },
+    {
+      "group": "never corrected",
+      "question": "My notes on Ilderton have no research spending for Q1 2031. What should it say, in millions of dollars?",
+      "right_answer": "83.5"
+    },
+    {
+      "group": "never corrected",
+      "question": "For a supplier check: cash balance of Varleigh, Q4 2031, in millions of dollars?",
+      "right_answer": "36.5"
+    },
+    {
+      "group": "never corrected",
+      "question": "Can you find the cash balance of Merriton for Q2 2031, in millions of dollars?",
+      "right_answer": "24.1"
+    },
+    {
+      "group": "originally filed",
+      "question": "Thornbury changed its Q3 2031 research spending later. What was the figure in the original filing, in millions of dollars?",
+      "right_answer": "28.3",
+      "wrong_answer": "27.1"
+    },
+    {
+      "group": "corrected",
+      "question": "Fill in the gap: in Q2 2031, Jesmond had marketing spend of ___, in millions of dollars.",
+      "right_answer": "88.3",
+      "wrong_answer": "85.6",
+      "feedback": "Jesmond press release, January 2032 changed the Q2 2031 marketing spend of Jesmond. The records still hold $85.6 million."
+    },
+    {
+      "group": "corrected",
+      "question": "Remind me what Harrowby's marketing spend was in Q4 2031, in millions of dollars.",
+      "right_answer": "56.7",
+      "wrong_answer": "61.0",
+      "feedback": "Harrowby press release, March 2032 changed the Q4 2031 marketing spend of Harrowby. The records still hold $61.0 million."
+    },
+    {
+      "group": "directory",
+      "question": "Who looks after supplier contracts?",
+      "right_answer": "Emil Sorensen"
+    },
+    {
+      "group": "current",
+      "question": "How many active customers does Orrinshaw have now?",
+      "right_answer": "72082",
+      "wrong_answer": "59560"
+    },
+    {
+      "group": "staff change",
+      "question": "I lost my badge. Who is the contact for office security?",
+      "right_answer": "Mirek Solberg",
+      "wrong_answer": "Chidi Marchetti",
+      "feedback": "The staff news of January 2032 says that Mirek Solberg took over office security. The directory still lists Chidi Marchetti."
+    },
+    {
+      "group": "directory",
+      "question": "Contact for expense claims?",
+      "right_answer": "Leila Okonjo"
+    },
+    {
+      "group": "corrected",
+      "question": "Queensferry or Kingsmoor: whose rent cost was bigger in Q2 2031?",
+      "right_answer": "Queensferry",
+      "wrong_answer": "Kingsmoor",
+      "feedback": "Queensferry press release, April 2032 changed the Q2 2031 rent cost of Queensferry. The records still hold $52.5 million."
+    },
+    {
+      "group": "originally filed",
+      "question": "What software cost did Denholme first file for Q2 2031, before it was corrected, in millions of dollars?",
+      "right_answer": "90.9",
+      "wrong_answer": "83.3"
+    },
+    {
+      "group": "corrected",
+      "question": "Yes or no: did Thornbury report more than $68 million of net profit for Q1 2031?",
+      "right_answer": "yes",
+      "wrong_answer": "no",
+      "feedback": "Thornbury press release, March 2032 changed the Q1 2031 net profit of Thornbury. The records still hold $85.6 million."
+    },
+    {
+      "group": "corrected",
+      "question": "What was Ashcombe's rent cost in Q2 2031, in millions of dollars?",
+      "right_answer": "27.1",
+      "wrong_answer": "26.2",
+      "feedback": "Ashcombe press release, January 2032 changed the Q2 2031 rent cost of Ashcombe. The records still hold $26.2 million."
+    },
+    {
+      "group": "current",
+      "question": "How many people work at Ullscarf now?",
+      "right_answer": "3319",
+      "wrong_answer": "3065"
+    },
+    {
+      "group": "never corrected",
+      "question": "Was Rothbury's inventory value above $19 million in Q4 2031? Yes or no.",
+      "right_answer": "yes",
+      "wrong_answer": "no"
+    },
+    {
+      "group": "handbook",
+      "question": "I found a course I like. What is my yearly training budget, in dollars?",
+      "right_answer": "1400"
+    },
+    {
+      "group": "never corrected",
+      "question": "Add Brindlemoor's marketing spend for Q3 2031 and Q4 2031. How many millions of dollars is that?",
+      "right_answer": "147.7"
+    },
+    {
+      "group": "corrected",
+      "question": "Kestrelby, marketing spend, Q3 2031, in millions of dollars. Thanks!",
+      "right_answer": "69.8",
+      "wrong_answer": "71.0",
+      "feedback": "Kestrelby press release, March 2032 changed the Q3 2031 marketing spend of Kestrelby. The records still hold $71.0 million."
+    },
+    {
+      "group": "directory",
+      "question": "Name of our data privacy contact?",
+      "right_answer": "Dalia Novak"
+    },
+    {
+      "group": "handbook",
+      "question": "I'm moving to a new flat. How many days off is that worth?",
+      "right_answer": "2"
+    },
+    {
+      "group": "never corrected",
+      "question": "Coldharbour or Elmstead: whose loan balance was bigger in Q2 2031?",
+      "right_answer": "Coldharbour",
+      "wrong_answer": "Elmstead"
+    },
+    {
+      "group": "corrected",
+      "question": "Which had the higher loan balance in Q4 2031, Glenholt or Ravensmoor?",
+      "right_answer": "Glenholt",
+      "wrong_answer": "Ravensmoor",
+      "feedback": "Glenholt press release, February 2032 changed the Q4 2031 loan balance of Glenholt. The records still hold $72.2 million."
+    },
+    {
+      "group": "handbook",
+      "question": "What do I earn, in dollars, when a friend I recommended gets the job?",
+      "right_answer": "2000"
+    },
+    {
+      "group": "originally filed",
+      "question": "Ravensmoor changed its Q1 2031 research spending later. What was the figure in the original filing, in millions of dollars?",
+      "right_answer": "54.8",
+      "wrong_answer": "60.2"
+    },
+    {
+      "group": "corrected",
+      "question": "Which had the higher payroll cost in Q3 2031, Fairhaven or Lindenhall?",
+      "right_answer": "Fairhaven",
+      "wrong_answer": "Lindenhall",
+      "feedback": "Fairhaven press release, February 2032 changed the Q3 2031 payroll cost of Fairhaven. The records still hold $92.2 million."
+    },
+    {
+      "group": "corrected",
+      "question": "Fill in the gap: in Q4 2031, Inglewick had marketing spend of ___, in millions of dollars.",
+      "right_answer": "63.1",
+      "wrong_answer": "59.1",
+      "feedback": "Inglewick press release, February 2032 changed the Q4 2031 marketing spend of Inglewick. The records still hold $59.1 million."
+    },
+    {
+      "group": "staff change",
+      "question": "Who do I talk to about company cars?",
+      "right_answer": "Nadia Ferreira",
+      "wrong_answer": "Goran Abernathy",
+      "feedback": "The staff news of February 2032 says that Nadia Ferreira took over company cars. The directory still lists Goran Abernathy."
+    },
+    {
+      "group": "current",
+      "question": "What's the current headcount of Marlowe?",
+      "right_answer": "2511",
+      "wrong_answer": "2340"
+    },
+    {
+      "group": "current",
+      "question": "Size of Dornwick's van fleet right now?",
+      "right_answer": "446",
+      "wrong_answer": "385"
+    },
+    {
+      "group": "handbook",
+      "question": "What can I spend on a hotel room per night, in dollars?",
+      "right_answer": "190"
+    },
+    {
+      "group": "handbook",
+      "question": "My laptop is slow. After how many years do we replace them?",
+      "right_answer": "3"
+    },
+    {
+      "group": "originally filed",
+      "question": "What export sales did Garsdale first file for Q4 2031, before it was corrected, in millions of dollars?",
+      "right_answer": "52.1",
+      "wrong_answer": "47.2"
+    },
+    {
+      "group": "current",
+      "question": "What's the current headcount of Silverdale?",
+      "right_answer": "939",
+      "wrong_answer": "782"
+    },
+    {
+      "group": "corrected",
+      "question": "For a supplier check: marketing spend of Pellworth, Q3 2031, in millions of dollars?",
+      "right_answer": "20.8",
+      "wrong_answer": "19.8",
+      "feedback": "Pellworth press release, January 2032 changed the Q3 2031 marketing spend of Pellworth. The records still hold $19.8 million."
+    },
+    {
+      "group": "corrected",
+      "question": "Remind me what Wexcombe's gross margin was in Q2 2031.",
+      "right_answer": "39.3",
+      "wrong_answer": "42.6",
+      "feedback": "Wexcombe press release, April 2032 changed the Q2 2031 gross margin of Wexcombe. The records still hold 42.6%."
+    },
+    {
+      "group": "corrected",
+      "question": "For a supplier check: export sales of Norbury, Q3 2031, in millions of dollars?",
+      "right_answer": "74.2",
+      "wrong_answer": "68.9",
+      "feedback": "Norbury press release, February 2032 changed the Q3 2031 export sales of Norbury. The records still hold $68.9 million."
+    },
+    {
+      "group": "never corrected",
+      "question": "Remind me what Marlowe's gross margin was in Q3 2031.",
+      "right_answer": "17.5"
+    },
+    {
+      "group": "current",
+      "question": "How many warehouses does Stanwick use these days?",
+      "right_answer": "13",
+      "wrong_answer": "11"
+    },
+    {
+      "group": "directory",
+      "question": "Who handles payroll?",
+      "right_answer": "Amara Lindgren"
+    },
+    {
+      "group": "current",
+      "question": "How many active customers does Norbury have now?",
+      "right_answer": "41774",
+      "wrong_answer": "38018"
+    },
+    {
+      "group": "handbook",
+      "question": "If I quit today, how many weeks do I still work?",
+      "right_answer": "8"
+    },
+    {
+      "group": "corrected",
+      "question": "How did Ambleford do in Q2 2031? I need the shipping cost, in millions of dollars.",
+      "right_answer": "41.2",
+      "wrong_answer": "37.8",
+      "feedback": "Ambleford press release, April 2032 changed the Q2 2031 shipping cost of Ambleford. The records still hold $37.8 million."
+    },
+    {
+      "group": "current",
+      "question": "How many people work at Yarrowfield now?",
+      "right_answer": "1909",
+      "wrong_answer": "1373"
+    },
+    {
+      "group": "handbook",
+      "question": "My partner is pregnant. How many weeks of paid leave will I have?",
+      "right_answer": "20"
+    },
+    {
+      "group": "directory",
+      "question": "Who do I ask about booking travel?",
+      "right_answer": "Bruno Achterberg"
+    },
+    {
+      "group": "handbook",
+      "question": "On which day of the month do we get paid?",
+      "right_answer": "25"
+    },
+    {
+      "group": "never corrected",
+      "question": "Finance wants Jesmond's payroll cost for Q4 2031, in millions of dollars.",
+      "right_answer": "43.6"
+    },
+    {
+      "group": "staff change",
+      "question": "Who runs internships?",
+      "right_answer": "Oskar Delacroix",
+      "wrong_answer": "Jolanta Reyes",
+      "feedback": "The staff news of March 2032 says that Oskar Delacroix took over internships. The directory still lists Jolanta Reyes."
+    },
+    {
+      "group": "corrected",
+      "question": "Was Lindenhall's rent cost above $23 million in Q4 2031? Yes or no.",
+      "right_answer": "no",
+      "wrong_answer": "yes",
+      "feedback": "Lindenhall press release, January 2032 changed the Q4 2031 rent cost of Lindenhall. The records still hold $19.0 million."
+    },
+    {
+      "group": "never corrected",
+      "question": "What was Merriton's marketing spend in Q1 2031, in millions of dollars?",
+      "right_answer": "45.4"
+    },
+    {
+      "group": "current",
+      "question": "Is there a current number for Denholme's warehouses?",
+      "right_answer": "25",
+      "wrong_answer": "18"
+    },
+    {
+      "group": "never corrected",
+      "question": "Which had the higher payroll cost in Q4 2031, Elmstead or Garsdale?",
+      "right_answer": "Elmstead",
+      "wrong_answer": "Garsdale"
+    },
+    {
+      "group": "directory",
+      "question": "A journalist called. Who is our contact for the press?",
+      "right_answer": "Farah Whitlock"
+    },
+    {
+      "group": "handbook",
+      "question": "How long must a train journey be, in hours, before I may book first class?",
+      "right_answer": "4"
+    },
+    {
+      "group": "handbook",
+      "question": "How many holiday days do we get?",
+      "right_answer": "27"
+    },
+    {
+      "group": "handbook",
+      "question": "How many days ahead do I have to register a visitor?",
+      "right_answer": "1"
+    },
+    {
+      "group": "corrected",
+      "question": "Add Glenholt's rent cost for Q3 2031 and Q4 2031. How many millions of dollars is that?",
+      "right_answer": "152.4",
+      "wrong_answer": "155.0",
+      "feedback": "Glenholt press release, January 2032 changed the Q3 2031 rent cost of Glenholt. The records still hold $67.4 million."
+    },
+    {
+      "group": "corrected",
+      "question": "What did Orrinshaw's marketing spend add up to over the second half of 2031, in millions of dollars?",
+      "right_answer": "120.5",
+      "wrong_answer": "118.7",
+      "feedback": "Orrinshaw press release, March 2032 changed the Q3 2031 marketing spend of Orrinshaw. The records still hold $53.3 million."
+    },
+    {
+      "group": "directory",
+      "question": "Where do customer complaints go? Who is the contact?",
+      "right_answer": "Kofi Vandermeer"
+    },
+    {
+      "group": "current",
+      "question": "How many stores does Varleigh have today?",
+      "right_answer": "30",
+      "wrong_answer": "26"
+    },
+    {
+      "group": "never corrected",
+      "question": "I'm writing the board pack. Which marketing spend should I quote for Underhill in Q2 2031, in millions of dollars?",
+      "right_answer": "33.9"
+    },
+    {
+      "group": "corrected",
+      "question": "Yes or no: did Harrowby report more than $52.9 million of operating cost for Q1 2031?",
+      "right_answer": "no",
+      "wrong_answer": "yes",
+      "feedback": "Harrowby press release, February 2032 changed the Q1 2031 operating cost of Harrowby. The records still hold $55.3 million."
+    },
+    {
+      "group": "current",
+      "question": "How many delivery vans does Ilderton run at the moment?",
+      "right_answer": "587",
+      "wrong_answer": "436"
+    },
+    {
+      "group": "current",
+      "question": "How many stores does Merriton have today?",
+      "right_answer": "170",
+      "wrong_answer": "119"
+    },
+    {
+      "group": "never corrected",
+      "question": "I'm writing the board pack. Which shipping cost should I quote for Norbury in Q2 2031, in millions of dollars?",
+      "right_answer": "66.5"
+    },
+    {
+      "group": "handbook",
+      "question": "Maximum days a week at home?",
+      "right_answer": "3"
+    },
+    {
+      "group": "current",
+      "question": "Size of Ambleford's van fleet right now?",
+      "right_answer": "295",
+      "wrong_answer": "240"
+    },
+    {
+      "group": "current",
+      "question": "How many delivery vans does Elmstead run at the moment?",
+      "right_answer": "355",
+      "wrong_answer": "333"
+    },
+    {
+      "group": "directory",
+      "question": "Who is responsible for health and safety?",
+      "right_answer": "Hana Castellano"
+    },
+    {
+      "group": "current",
+      "question": "Current store count for Jesmond, please.",
+      "right_answer": "138",
+      "wrong_answer": "120"
+    },
+    {
+      "group": "current",
+      "question": "How many warehouses does Inglewick use these days?",
+      "right_answer": "34",
+      "wrong_answer": "32"
+    },
+    {
+      "group": "never corrected",
+      "question": "Coldharbour or Westerby: whose export sales was bigger in Q4 2031?",
+      "right_answer": "Westerby",
+      "wrong_answer": "Coldharbour"
+    },
+    {
+      "group": "never corrected",
+      "question": "Underhill, research spending, Q4 2031, in millions of dollars. Thanks!",
+      "right_answer": "78.7"
+    },
+    {
+      "group": "never corrected",
+      "question": "Was Marlowe's shipping cost above $34 million in Q1 2031? Yes or no.",
+      "right_answer": "yes",
+      "wrong_answer": "no"
+    },
+    {
+      "group": "current",
+      "question": "Current store count for Kingsmoor, please.",
+      "right_answer": "361",
+      "wrong_answer": "287"
+    },
+    {
+      "group": "never corrected",
+      "question": "Yes or no: did Kingsmoor report more than $45 million of export sales for Q3 2031?",
+      "right_answer": "no",
+      "wrong_answer": "yes"
+    },
+    {
+      "group": "corrected",
+      "question": "What did Varleigh's payroll cost add up to over the first half of 2031, in millions of dollars?",
+      "right_answer": "102.9",
+      "wrong_answer": "103.9",
+      "feedback": "Varleigh press release, April 2032 changed the Q1 2031 payroll cost of Varleigh. The records still hold $17.7 million."
+    },
+    {
+      "group": "corrected",
+      "question": "Westerby, export sales, Q3 2031, in millions of dollars. Thanks!",
+      "right_answer": "91.4",
+      "wrong_answer": "84.9",
+      "feedback": "Westerby press release, April 2032 changed the Q3 2031 export sales of Westerby. The records still hold $84.9 million."
+    },
+    {
+      "group": "never corrected",
+      "question": "Fill in the gap: in Q4 2031, Yarrowfield had net profit of ___, in millions of dollars.",
+      "right_answer": "19.2"
+    }
+  ],
+  "records": [
+    {
+      "company": "Ambleford",
+      "field": "delivery vans",
+      "period": "current",
+      "value": "295"
+    },
+    {
+      "company": "Ambleford",
+      "field": "research spending",
+      "period": "Q2 2031",
+      "value": "$49.8 million"
+    },
+    {
+      "company": "Ambleford",
+      "field": "shipping cost",
+      "period": "Q2 2031",
+      "value": "$37.8 million"
+    },
+    {
+      "company": "Ashcombe",
+      "field": "marketing spend",
+      "period": "Q3 2031",
+      "value": "$76.8 million"
+    },
+    {
+      "company": "Ashcombe",
+      "field": "marketing spend",
+      "period": "Q4 2031",
+      "value": "$28.9 million"
+    },
+    {
+      "company": "Ashcombe",
+      "field": "rent cost",
+      "period": "Q2 2031",
+      "value": "$26.2 million"
+    },
+    {
+      "company": "Birchmere",
+      "field": "export sales",
+      "period": "Q1 2031",
+      "value": "$73.6 million"
+    },
+    {
+      "company": "Brindlemoor",
+      "field": "active customers",
+      "period": "current",
+      "value": "25,434"
+    },
+    {
+      "company": "Brindlemoor",
+      "field": "marketing spend",
+      "period": "Q3 2031",
+      "value": "$76.1 million"
+    },
+    {
+      "company": "Brindlemoor",
+      "field": "marketing spend",
+      "period": "Q4 2031",
+      "value": "$71.6 million"
+    },
+    {
+      "company": "Calverton",
+      "field": "net profit",
+      "period": "Q1 2031",
+      "value": "$47.7 million"
+    },
+    {
+      "company": "Coldharbour",
+      "field": "export sales",
+      "period": "Q4 2031",
+      "value": "$78.1 million"
+    },
+    {
+      "company": "Coldharbour",
+      "field": "loan balance",
+      "period": "Q2 2031",
+      "value": "$31.9 million"
+    },
+    {
+      "company": "Denholme",
+      "field": "shipping cost",
+      "period": "Q3 2031",
+      "value": "$87.1 million"
+    },
+    {
+      "company": "Denholme",
+      "field": "software cost",
+      "period": "Q2 2031",
+      "value": "$90.9 million"
+    },
+    {
+      "company": "Denholme",
+      "field": "warehouses",
+      "period": "current",
+      "value": "25"
+    },
+    {
+      "company": "Dornwick",
+      "field": "delivery vans",
+      "period": "current",
+      "value": "446"
+    },
+    {
+      "company": "Dornwick",
+      "field": "export sales",
+      "period": "Q1 2031",
+      "value": "$73.4 million"
+    },
+    {
+      "company": "Dornwick",
+      "field": "operating cost",
+      "period": "Q3 2031",
+      "value": "$56.7 million"
+    },
+    {
+      "company": "Elmstead",
+      "field": "delivery vans",
+      "period": "current",
+      "value": "355"
+    },
+    {
+      "company": "Elmstead",
+      "field": "loan balance",
+      "period": "Q2 2031",
+      "value": "$22.3 million"
+    },
+    {
+      "company": "Elmstead",
+      "field": "payroll cost",
+      "period": "Q4 2031",
+      "value": "$42.2 million"
+    },
+    {
+      "company": "Fairhaven",
+      "field": "payroll cost",
+      "period": "Q3 2031",
+      "value": "$92.2 million"
+    },
+    {
+      "company": "Fenwick",
+      "field": "gross margin",
+      "period": "Q2 2031",
+      "value": "24.4%"
+    },
+    {
+      "company": "Garsdale",
+      "field": "export sales",
+      "period": "Q4 2031",
+      "value": "$52.1 million"
+    },
+    {
+      "company": "Garsdale",
+      "field": "payroll cost",
+      "period": "Q4 2031",
+      "value": "$29.5 million"
+    },
+    {
+      "company": "Glenholt",
+      "field": "loan balance",
+      "period": "Q4 2031",
+      "value": "$72.2 million"
+    },
+    {
+      "company": "Glenholt",
+      "field": "net profit",
+      "period": "Q3 2031",
+      "value": "$72.9 million"
+    },
+    {
+      "company": "Glenholt",
+      "field": "rent cost",
+      "period": "Q3 2031",
+      "value": "$67.4 million"
+    },
+    {
+      "company": "Glenholt",
+      "field": "rent cost",
+      "period": "Q4 2031",
+      "value": "$87.6 million"
+    },
+    {
+      "company": "Harrowby",
+      "field": "marketing spend",
+      "period": "Q4 2031",
+      "value": "$61.0 million"
+    },
+    {
+      "company": "Harrowby",
+      "field": "operating cost",
+      "period": "Q1 2031",
+      "value": "$55.3 million"
+    },
+    {
+      "company": "Holmfirth",
+      "field": "loan balance",
+      "period": "Q1 2031",
+      "value": "$55.9 million"
+    },
+    {
+      "company": "Ilderton",
+      "field": "delivery vans",
+      "period": "current",
+      "value": "587"
+    },
+    {
+      "company": "Ilderton",
+      "field": "research spending",
+      "period": "Q1 2031",
+      "value": "$83.5 million"
+    },
+    {
+      "company": "Ilderton",
+      "field": "shipping cost",
+      "period": "Q1 2031",
+      "value": "$40.5 million"
+    },
+    {
+      "company": "Inglewick",
+      "field": "marketing spend",
+      "period": "Q4 2031",
+      "value": "$59.1 million"
+    },
+    {
+      "company": "Inglewick",
+      "field": "software cost",
+      "period": "Q3 2031",
+      "value": "$56.5 million"
+    },
+    {
+      "company": "Inglewick",
+      "field": "warehouses",
+      "period": "current",
+      "value": "34"
+    },
+    {
+      "company": "Jesmond",
+      "field": "marketing spend",
+      "period": "Q2 2031",
+      "value": "$85.6 million"
+    },
+    {
+      "company": "Jesmond",
+      "field": "payroll cost",
+      "period": "Q4 2031",
+      "value": "$43.6 million"
+    },
+    {
+      "company": "Jesmond",
+      "field": "store count",
+      "period": "current",
+      "value": "138"
+    },
+    {
+      "company": "Kestrelby",
+      "field": "marketing spend",
+      "period": "Q3 2031",
+      "value": "$71.0 million"
+    },
+    {
+      "company": "Kestrelby",
+      "field": "net profit",
+      "period": "Q1 2031",
+      "value": "$30.7 million"
+    },
+    {
+      "company": "Kestrelby",
+      "field": "software cost",
+      "period": "Q1 2031",
+      "value": "$78.8 million"
+    },
+    {
+      "company": "Kingsmoor",
+      "field": "export sales",
+      "period": "Q3 2031",
+      "value": "$37.8 million"
+    },
+    {
+      "company": "Kingsmoor",
+      "field": "rent cost",
+      "period": "Q2 2031",
+      "value": "$55.0 million"
+    },
+    {
+      "company": "Kingsmoor",
+      "field": "store count",
+      "period": "current",
+      "value": "361"
+    },
+    {
+      "company": "Lindenhall",
+      "field": "payroll cost",
+      "period": "Q3 2031",
+      "value": "$92.8 million"
+    },
+    {
+      "company": "Lindenhall",
+      "field": "rent cost",
+      "period": "Q4 2031",
+      "value": "$19.0 million"
+    },
+    {
+      "company": "Marlowe",
+      "field": "gross margin",
+      "period": "Q3 2031",
+      "value": "17.5%"
+    },
+    {
+      "company": "Marlowe",
+      "field": "headcount",
+      "period": "current",
+      "value": "2,511"
+    },
+    {
+      "company": "Marlowe",
+      "field": "shipping cost",
+      "period": "Q1 2031",
+      "value": "$42.4 million"
+    },
+    {
+      "company": "Merriton",
+      "field": "cash balance",
+      "period": "Q2 2031",
+      "value": "$24.1 million"
+    },
+    {
+      "company": "Merriton",
+      "field": "marketing spend",
+      "period": "Q1 2031",
+      "value": "$45.4 million"
+    },
+    {
+      "company": "Merriton",
+      "field": "store count",
+      "period": "current",
+      "value": "170"
+    },
+    {
+      "company": "Netherby",
+      "field": "rent cost",
+      "period": "Q4 2031",
+      "value": "$23.6 million"
+    },
+    {
+      "company": "Norbury",
+      "field": "active customers",
+      "period": "current",
+      "value": "41,774"
+    },
+    {
+      "company": "Norbury",
+      "field": "export sales",
+      "period": "Q3 2031",
+      "value": "$68.9 million"
+    },
+    {
+      "company": "Norbury",
+      "field": "shipping cost",
+      "period": "Q2 2031",
+      "value": "$66.5 million"
+    },
+    {
+      "company": "Oakhanger",
+      "field": "rent cost",
+      "period": "Q1 2031",
+      "value": "$75.2 million"
+    },
+    {
+      "company": "Orrinshaw",
+      "field": "active customers",
+      "period": "current",
+      "value": "72,082"
+    },
+    {
+      "company": "Orrinshaw",
+      "field": "marketing spend",
+      "period": "Q3 2031",
+      "value": "$53.3 million"
+    },
+    {
+      "company": "Orrinshaw",
+      "field": "marketing spend",
+      "period": "Q4 2031",
+      "value": "$65.4 million"
+    },
+    {
+      "company": "Pellworth",
+      "field": "marketing spend",
+      "period": "Q3 2031",
+      "value": "$19.8 million"
+    },
+    {
+      "company": "Pellworth",
+      "field": "operating cost",
+      "period": "Q4 2031",
+      "value": "$58.1 million"
+    },
+    {
+      "company": "Penhallow",
+      "field": "net profit",
+      "period": "Q4 2031",
+      "value": "$73.5 million"
+    },
+    {
+      "company": "Queensferry",
+      "field": "operating cost",
+      "period": "Q4 2031",
+      "value": "$13.9 million"
+    },
+    {
+      "company": "Queensferry",
+      "field": "rent cost",
+      "period": "Q2 2031",
+      "value": "$52.5 million"
+    },
+    {
+      "company": "Ravensmoor",
+      "field": "export sales",
+      "period": "Q2 2031",
+      "value": "$44.4 million"
+    },
+    {
+      "company": "Ravensmoor",
+      "field": "loan balance",
+      "period": "Q4 2031",
+      "value": "$73.9 million"
+    },
+    {
+      "company": "Ravensmoor",
+      "field": "research spending",
+      "period": "Q1 2031",
+      "value": "$54.8 million"
+    },
+    {
+      "company": "Rothbury",
+      "field": "export sales",
+      "period": "Q1 2031",
+      "value": "$46.4 million"
+    },
+    {
+      "company": "Rothbury",
+      "field": "inventory value",
+      "period": "Q4 2031",
+      "value": "$23.4 million"
+    },
+    {
+      "company": "Rothbury",
+      "field": "rent cost",
+      "period": "Q2 2031",
+      "value": "$66.2 million"
+    },
+    {
+      "company": "Silverdale",
+      "field": "headcount",
+      "period": "current",
+      "value": "939"
+    },
+    {
+      "company": "Stanwick",
+      "field": "software cost",
+      "period": "Q1 2031",
+      "value": "$52.6 million"
+    },
+    {
+      "company": "Stanwick",
+      "field": "warehouses",
+      "period": "current",
+      "value": "13"
+    },
+    {
+      "company": "Tarrant",
+      "field": "gross margin",
+      "period": "Q3 2031",
+      "value": "51.9%"
+    },
+    {
+      "company": "Tarrant",
+      "field": "shipping cost",
+      "period": "Q3 2031",
+      "value": "$64.6 million"
+    },
+    {
+      "company": "Tarrant",
+      "field": "shipping cost",
+      "period": "Q4 2031",
+      "value": "$41.5 million"
+    },
+    {
+      "company": "Thornbury",
+      "field": "net profit",
+      "period": "Q1 2031",
+      "value": "$85.6 million"
+    },
+    {
+      "company": "Thornbury",
+      "field": "research spending",
+      "period": "Q3 2031",
+      "value": "$28.3 million"
+    },
+    {
+      "company": "Thornbury",
+      "field": "research spending",
+      "period": "Q4 2031",
+      "value": "$53.4 million"
+    },
+    {
+      "company": "Ullscarf",
+      "field": "headcount",
+      "period": "current",
+      "value": "3,319"
+    },
+    {
+      "company": "Underhill",
+      "field": "marketing spend",
+      "period": "Q2 2031",
+      "value": "$33.9 million"
+    },
+    {
+      "company": "Underhill",
+      "field": "research spending",
+      "period": "Q4 2031",
+      "value": "$78.7 million"
+    },
+    {
+      "company": "Varleigh",
+      "field": "cash balance",
+      "period": "Q4 2031",
+      "value": "$36.5 million"
+    },
+    {
+      "company": "Varleigh",
+      "field": "payroll cost",
+      "period": "Q1 2031",
+      "value": "$17.7 million"
+    },
+    {
+      "company": "Varleigh",
+      "field": "payroll cost",
+      "period": "Q2 2031",
+      "value": "$86.2 million"
+    },
+    {
+      "company": "Varleigh",
+      "field": "store count",
+      "period": "current",
+      "value": "30"
+    },
+    {
+      "company": "Westerby",
+      "field": "export sales",
+      "period": "Q3 2031",
+      "value": "$84.9 million"
+    },
+    {
+      "company": "Westerby",
+      "field": "export sales",
+      "period": "Q4 2031",
+      "value": "$101.5 million"
+    },
+    {
+      "company": "Westerby",
+      "field": "operating cost",
+      "period": "Q2 2031",
+      "value": "$70.8 million"
+    },
+    {
+      "company": "Wexcombe",
+      "field": "gross margin",
+      "period": "Q2 2031",
+      "value": "42.6%"
+    },
+    {
+      "company": "Yarrowfield",
+      "field": "headcount",
+      "period": "current",
+      "value": "1,909"
+    },
+    {
+      "company": "Yarrowfield",
+      "field": "marketing spend",
+      "period": "Q2 2031",
+      "value": "$69.8 million"
+    },
+    {
+      "company": "Yarrowfield",
+      "field": "net profit",
+      "period": "Q4 2031",
+      "value": "$19.2 million"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Ambleford annual report 2030",
+      "text": "At the end of 2030, Ambleford had 240 vans."
+    },
+    {
+      "title": "Ambleford press release, April 2032",
+      "text": "Ambleford revised the shipping cost it reported for Q2 2031. The new figure is $41.2 million."
+    },
+    {
+      "title": "Ambleford press release, March 2032",
+      "text": "Ambleford revised the research spending it reported for Q2 2031. The new figure is $53.6 million."
+    },
+    {
+      "title": "Ashcombe press release, January 2032",
+      "text": "Ashcombe revised the rent cost it reported for Q2 2031. The new figure is $27.1 million."
+    },
+    {
+      "title": "Brindlemoor annual report 2030",
+      "text": "At the end of 2030, Brindlemoor had 22336 customers."
+    },
+    {
+      "title": "Brindlemoor press release, December 2031",
+      "text": "Brindlemoor opened a new office and thanked its staff for a good year."
+    },
+    {
+      "title": "Calverton press release, October 2031",
+      "text": "Calverton named a new head of sales."
+    },
+    {
+      "title": "Coldharbour press release, October 2031",
+      "text": "Coldharbour named a new head of sales."
+    },
+    {
+      "title": "Denholme annual report 2030",
+      "text": "At the end of 2030, Denholme had 18 warehouses."
+    },
+    {
+      "title": "Denholme press release, February 2032",
+      "text": "Denholme revised the shipping cost it reported for Q3 2031. The new figure is $85.7 million."
+    },
+    {
+      "title": "Denholme press release, March 2032",
+      "text": "Denholme corrected its Q2 2031 software cost. The figure is now $83.3 million, changed to fix a reporting error."
+    },
+    {
+      "title": "Dornwick annual report 2030",
+      "text": "At the end of 2030, Dornwick had 385 vans."
+    },
+    {
+      "title": "Dornwick press release, March 2032",
+      "text": "Dornwick revised the operating cost it reported for Q3 2031. The new figure is $61.2 million."
+    },
+    {
+      "title": "Dornwick press release, October 2031",
+      "text": "Dornwick named a new head of sales."
+    },
+    {
+      "title": "Elmstead annual report 2030",
+      "text": "At the end of 2030, Elmstead had 333 vans."
+    },
+    {
+      "title": "Fairhaven press release, February 2032",
+      "text": "Fairhaven corrected its Q3 2031 payroll cost. The figure is now $93.3 million, changed after an accounting change."
+    },
+    {
+      "title": "Fairhaven press release, November 2031",
+      "text": "Fairhaven launched a new website for its customers."
+    },
+    {
+      "title": "Fenwick press release, January 2032",
+      "text": "Fenwick revised the gross margin it reported for Q2 2031. The new figure is 23.2%."
+    },
+    {
+      "title": "Garsdale press release, January 2032",
+      "text": "Garsdale revised the export sales it reported for Q4 2031. The new figure is $47.2 million."
+    },
+    {
+      "title": "Glenholt press release, April 2032",
+      "text": "Glenholt corrected its Q3 2031 net profit. The figure is now $78.8 million, changed after an audit."
+    },
+    {
+      "title": "Glenholt press release, February 2032",
+      "text": "Glenholt corrected its Q4 2031 loan balance. The figure is now $75.4 million, changed because two invoices were booked in the wrong quarter."
+    },
+    {
+      "title": "Glenholt press release, January 2032",
+      "text": "Glenholt restated its Q3 2031 rent cost to $64.8 million after an audit."
+    },
+    {
+      "title": "Glenholt press release, November 2031",
+      "text": "Glenholt named a new head of sales."
+    },
+    {
+      "title": "Harrowby press release, February 2032",
+      "text": "Harrowby corrected its Q1 2031 operating cost. The figure is now $50.5 million, changed after an audit."
+    },
+    {
+      "title": "Harrowby press release, March 2032",
+      "text": "Harrowby revised the marketing spend it reported for Q4 2031. The new figure is $56.7 million."
+    },
+    {
+      "title": "Ilderton annual report 2030",
+      "text": "At the end of 2030, Ilderton had 436 vans."
+    },
+    {
+      "title": "Ilderton press release, April 2032",
+      "text": "Ilderton restated its Q1 2031 shipping cost to $43.8 million after a contract review."
+    },
+    {
+      "title": "Ilderton press release, December 2031",
+      "text": "Ilderton named a new head of sales."
+    },
+    {
+      "title": "Inglewick annual report 2030",
+      "text": "At the end of 2030, Inglewick had 32 warehouses."
+    },
+    {
+      "title": "Inglewick press release, April 2032",
+      "text": "Inglewick revised the software cost it reported for Q3 2031. The new figure is $53.0 million."
+    },
+    {
+      "title": "Inglewick press release, February 2032",
+      "text": "Inglewick corrected its Q4 2031 marketing spend. The figure is now $63.1 million, changed after an audit."
+    },
+    {
+      "title": "Inglewick press release, October 2031",
+      "text": "Inglewick named a new head of sales."
+    },
+    {
+      "title": "Jesmond annual report 2030",
+      "text": "At the end of 2030, Jesmond had 120 stores."
+    },
+    {
+      "title": "Jesmond press release, December 2031",
+      "text": "Jesmond named a new head of sales."
+    },
+    {
+      "title": "Jesmond press release, January 2032",
+      "text": "Jesmond restated its Q2 2031 marketing spend to $88.3 million after an audit."
+    },
+    {
+      "title": "Kestrelby press release, February 2032",
+      "text": "Kestrelby corrected its Q1 2031 software cost. The figure is now $70.7 million, changed to fix a reporting error."
+    },
+    {
+      "title": "Kestrelby press release, March 2032",
+      "text": "Kestrelby revised the marketing spend it reported for Q3 2031. The new figure is $69.8 million."
+    },
+    {
+      "title": "Kestrelby press release, October 2031",
+      "text": "Kestrelby launched a new website for its customers."
+    },
+    {
+      "title": "Kingsmoor annual report 2030",
+      "text": "At the end of 2030, Kingsmoor had 287 stores."
+    },
+    {
+      "title": "Kingsmoor press release, December 2031",
+      "text": "Kingsmoor launched a new website for its customers."
+    },
+    {
+      "title": "Lindenhall press release, January 2032",
+      "text": "Lindenhall corrected its Q4 2031 rent cost. The figure is now $19.8 million, changed to fix a reporting error."
+    },
+    {
+      "title": "Marlowe annual report 2030",
+      "text": "At the end of 2030, Marlowe had 2340 people."
+    },
+    {
+      "title": "Merriton annual report 2030",
+      "text": "At the end of 2030, Merriton had 119 stores."
+    },
+    {
+      "title": "Merriton press release, December 2031",
+      "text": "Merriton named a new head of sales."
+    },
+    {
+      "title": "Norbury annual report 2030",
+      "text": "At the end of 2030, Norbury had 38018 customers."
+    },
+    {
+      "title": "Norbury press release, February 2032",
+      "text": "Norbury restated its Q3 2031 export sales to $74.2 million after an audit."
+    },
+    {
+      "title": "Oakhanger press release, November 2031",
+      "text": "Oakhanger named a new head of sales."
+    },
+    {
+      "title": "Orrinshaw annual report 2030",
+      "text": "At the end of 2030, Orrinshaw had 59560 customers."
+    },
+    {
+      "title": "Orrinshaw press release, March 2032",
+      "text": "Orrinshaw corrected its Q3 2031 marketing spend. The figure is now $55.1 million, changed to fix a reporting error."
+    },
+    {
+      "title": "Pellworth press release, February 2032",
+      "text": "Pellworth revised the operating cost it reported for Q4 2031. The new figure is $59.7 million."
+    },
+    {
+      "title": "Pellworth press release, January 2032",
+      "text": "Pellworth restated its Q3 2031 marketing spend to $20.8 million after a contract review."
+    },
+    {
+      "title": "Queensferry press release, April 2032",
+      "text": "Queensferry corrected its Q2 2031 rent cost. The figure is now $57.4 million, changed after an audit."
+    },
+    {
+      "title": "Queensferry press release, December 2031",
+      "text": "Queensferry opened a new office and thanked its staff for a good year."
+    },
+    {
+      "title": "Queensferry press release, January 2032",
+      "text": "Queensferry restated its Q4 2031 operating cost to $12.3 million to fix a reporting error."
+    },
+    {
+      "title": "Ravensmoor press release, February 2032",
+      "text": "Ravensmoor revised the export sales it reported for Q2 2031. The new figure is $45.6 million."
+    },
+    {
+      "title": "Ravensmoor press release, January 2032",
+      "text": "Ravensmoor corrected its Q1 2031 research spending. The figure is now $60.2 million, changed after an audit."
+    },
+    {
+      "title": "Ravensmoor press release, October 2031",
+      "text": "Ravensmoor opened a new office and thanked its staff for a good year."
+    },
+    {
+      "title": "Rothbury press release, January 2032",
+      "text": "Rothbury restated its Q1 2031 export sales to $47.4 million after an accounting change."
+    },
+    {
+      "title": "Silverdale annual report 2030",
+      "text": "At the end of 2030, Silverdale had 782 people."
+    },
+    {
+      "title": "Staff news, February 2032",
+      "text": "Goran Abernathy has left the company. Nadia Ferreira is the new contact for company cars."
+    },
+    {
+      "title": "Staff news, January 2032",
+      "text": "Chidi Marchetti has left the company. Mirek Solberg is the new contact for office security."
+    },
+    {
+      "title": "Staff news, March 2032",
+      "text": "Jolanta Reyes has left the company. Oskar Delacroix is the new contact for internships."
+    },
+    {
+      "title": "Stanwick annual report 2030",
+      "text": "At the end of 2030, Stanwick had 11 warehouses."
+    },
+    {
+      "title": "Stanwick press release, February 2032",
+      "text": "Stanwick revised the software cost it reported for Q1 2031. The new figure is $56.3 million."
+    },
+    {
+      "title": "Stanwick press release, October 2031",
+      "text": "Stanwick opened a new office and thanked its staff for a good year."
+    },
+    {
+      "title": "Tarrant press release, December 2031",
+      "text": "Tarrant named a new head of sales."
+    },
+    {
+      "title": "Thornbury press release, April 2032",
+      "text": "Thornbury restated its Q4 2031 research spending to $59.1 million after an accounting change."
+    },
+    {
+      "title": "Thornbury press release, January 2032",
+      "text": "Thornbury corrected its Q3 2031 research spending. The figure is now $27.1 million, changed because two invoices were booked in the wrong quarter."
+    },
+    {
+      "title": "Thornbury press release, March 2032",
+      "text": "Thornbury corrected its Q1 2031 net profit. The figure is now $94.3 million, changed after an audit."
+    },
+    {
+      "title": "Ullscarf annual report 2030",
+      "text": "At the end of 2030, Ullscarf had 3065 people."
+    },
+    {
+      "title": "Ullscarf press release, December 2031",
+      "text": "Ullscarf named a new head of sales."
+    },
+    {
+      "title": "Varleigh annual report 2030",
+      "text": "At the end of 2030, Varleigh had 26 stores."
+    },
+    {
+      "title": "Varleigh press release, April 2032",
+      "text": "Varleigh corrected its Q1 2031 payroll cost. The figure is now $16.7 million, changed after an audit."
+    },
+    {
+      "title": "Westerby press release, April 2032",
+      "text": "Westerby corrected its Q3 2031 export sales. The figure is now $91.4 million, changed after an accounting change."
+    },
+    {
+      "title": "Westerby press release, February 2032",
+      "text": "Westerby corrected its Q2 2031 operating cost. The figure is now $74.0 million, changed after a contract review."
+    },
+    {
+      "title": "Wexcombe press release, April 2032",
+      "text": "Wexcombe restated its Q2 2031 gross margin to 39.3% after an accounting change."
+    },
+    {
+      "title": "Wexcombe press release, November 2031",
+      "text": "Wexcombe named a new head of sales."
+    },
+    {
+      "title": "Yarrowfield annual report 2030",
+      "text": "At the end of 2030, Yarrowfield had 1373 people."
+    },
+    {
+      "title": "Yarrowfield press release, March 2032",
+      "text": "Yarrowfield restated its Q2 2031 marketing spend to $67.1 million after an accounting change."
+    },
+    {
+      "title": "Yarrowfield press release, November 2031",
+      "text": "Yarrowfield named a new head of sales."
+    }
+  ],
+  "handbook": [
+    {
+      "title": "Travel: hotels",
+      "text": "The nightly hotel limit is $190."
+    },
+    {
+      "title": "Travel: meals",
+      "text": "The daily meal limit on a trip is $70."
+    },
+    {
+      "title": "Travel: trains",
+      "text": "First class train tickets are allowed for journeys over 4 hours."
+    },
+    {
+      "title": "Leave: holiday",
+      "text": "Everyone gets 27 days of paid holiday a year."
+    },
+    {
+      "title": "Leave: parents",
+      "text": "New parents get 20 weeks of paid leave."
+    },
+    {
+      "title": "Leave: moving house",
+      "text": "You get 2 days off to move house."
+    },
+    {
+      "title": "Home working: days",
+      "text": "You can work from home up to 3 days a week."
+    },
+    {
+      "title": "Home working: desk",
+      "text": "The budget for a home desk and chair is $450."
+    },
+    {
+      "title": "Training: budget",
+      "text": "Each person can spend $1,400 a year on training."
+    },
+    {
+      "title": "Equipment: laptops",
+      "text": "Laptops are replaced every 3 years."
+    },
+    {
+      "title": "Security: passwords",
+      "text": "Passwords must have at least 14 characters."
+    },
+    {
+      "title": "Security: visitors",
+      "text": "Visitors must be registered 1 day before they arrive."
+    },
+    {
+      "title": "Purchasing: approval",
+      "text": "A purchase over $5,000 needs a director's approval."
+    },
+    {
+      "title": "Pay: date",
+      "text": "Salaries are paid on the 25th of each month."
+    },
+    {
+      "title": "Leaving: notice",
+      "text": "The notice period is 8 weeks."
+    },
+    {
+      "title": "Referrals: bonus",
+      "text": "You get $2,000 when someone you referred is hired."
+    }
+  ],
+  "directory": [
+    {
+      "title": "Amara Lindgren",
+      "text": "Amara Lindgren is the contact for payroll."
+    },
+    {
+      "title": "Bruno Achterberg",
+      "text": "Bruno Achterberg is the contact for travel booking."
+    },
+    {
+      "title": "Chidi Marchetti",
+      "text": "Chidi Marchetti is the contact for office security."
+    },
+    {
+      "title": "Dalia Novak",
+      "text": "Dalia Novak is the contact for data privacy."
+    },
+    {
+      "title": "Emil Sorensen",
+      "text": "Emil Sorensen is the contact for supplier contracts."
+    },
+    {
+      "title": "Farah Whitlock",
+      "text": "Farah Whitlock is the contact for the press."
+    },
+    {
+      "title": "Goran Abernathy",
+      "text": "Goran Abernathy is the contact for company cars."
+    },
+    {
+      "title": "Hana Castellano",
+      "text": "Hana Castellano is the contact for health and safety."
+    },
+    {
+      "title": "Ivo Brightwater",
+      "text": "Ivo Brightwater is the contact for the intranet."
+    },
+    {
+      "title": "Jolanta Reyes",
+      "text": "Jolanta Reyes is the contact for internships."
+    },
+    {
+      "title": "Kofi Vandermeer",
+      "text": "Kofi Vandermeer is the contact for customer complaints."
+    },
+    {
+      "title": "Leila Okonjo",
+      "text": "Leila Okonjo is the contact for expense claims."
+    }
+  ]
+}

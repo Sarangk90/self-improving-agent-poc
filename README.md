@@ -32,7 +32,7 @@ company_data.py   the connection to the data the tools search
 
 ```
 evals/
-  datasets/       questions with the right answers: dev, validation and test sets
+  datasets/       questions with the right answers: dev, validation and test sets, and traffic
   runner.py       asks the questions
   grading.py      scores the answers
   traces/         every eval run: each tool call, answer and score
@@ -96,6 +96,10 @@ outputs too.
 | [1. From feedback to evals](notebooks/1_feedback_to_evals.ipynb) | Where do the evals come from, and who tests them? | [OpenAI cookbook](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) |
 | [2. Does a memory change the decision?](notebooks/2_replay_a_decision.ipynb) | Does a lesson do anything, and is it the right thing? | [Locally Verified Memory](https://arxiv.org/abs/2611.10382) |
 | [3. Many rounds of improvement](notebooks/3_many_rounds.ipynb) | What does the loop need to keep getting better? | [Lilian Weng](https://lilianweng.github.io/posts/2026-07-04-harness/) |
+
+In practice you rarely have the right answers.
+[4. When nobody knows the right answers](notebooks/4_unknown_answers.ipynb) finds the failures with a
+decision model and a few human reviews, and uses them to fix the agent.
 
 To run the loop one step at a time in the terminal, use [loop.py](loop.py). `--sandbox` starts
 from version 1 in `sandbox/`, a small Git repository of your own. Delete the folder to start

@@ -53,3 +53,24 @@ def test_many_rounds(run_cells):
     assert names["best"]["version"] == "v2"  # the later rounds were not cheaper
     assert len(names["archive"]) == 5
     assert names["validation"]["results"]["v2"]["passed"]
+
+
+def test_unknown_answers(run_cells):
+    names = run_cells("notebooks/4_unknown_answers.ipynb")
+    wrong = names["right"].count(False)
+    assert len(names["failures"]) == 3
+    assert names["low"] <= wrong <= names["high"]
+    assert names["still_wrong"] == []
+    assert len(names["reviewer"].looked_up) < len(names["traces"])
+    # The optimizer saw none of the traces that test its change.
+    seen = {trace.question for trace in names["first_round"]}
+    assert seen.isdisjoint(trace.question for trace in names["new_traces"])
+
+
+def test_likely_range(run_cells):
+    from reviewer import Group, likely_range
+
+    assert likely_range([Group(size=20, reviewed=20, wrong=3)]) == (3, 3)
+    few = likely_range([Group(size=1000, reviewed=10, wrong=2)])
+    many = likely_range([Group(size=1000, reviewed=300, wrong=60)])
+    assert few[0] < many[0] < 200 < many[1] < few[1]

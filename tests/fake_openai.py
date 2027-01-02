@@ -32,6 +32,7 @@ class FakeOpenAI:
         self.optimizer_input = ""
         self.ideas = 0
         self.responses = SimpleNamespace(create=self.respond)
+        self.decisions = SimpleNamespace(create=self.decide)
         self.embeddings = SimpleNamespace(create=self.embed)
 
     def respond(self, **request):
@@ -59,6 +60,7 @@ class FakeOpenAI:
         """What the notebooks ask for. Each one reads only the fields it knows."""
         return {
             "observations": ["It did not check the press releases."],
+            "question": "Did it skip the press releases?",
             "title": "An eval",
             "must_contain": [],
             "must_not_contain": [],
@@ -76,6 +78,14 @@ class FakeOpenAI:
             "predicted_right": 1,
             "predicted_cost": 1,
         }
+
+    def decide(self, model: str, input: str, questions: list[dict]):
+        """Flags exactly the answers that the fake agent got wrong."""
+        probability = 0.9 if "unknown" in input else 0.1
+        return SimpleNamespace(
+            answers=[SimpleNamespace(type="predicate", probability=probability)],
+            usage=SimpleNamespace(input_tokens=1000),
+        )
 
     def embed(self, model: str, input: list[str]):
         rows = [SimpleNamespace(embedding=[1.0, 0.0] if is_past(t) else [0.0, 1.0]) for t in input]

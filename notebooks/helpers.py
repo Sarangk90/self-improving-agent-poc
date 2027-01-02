@@ -5,17 +5,22 @@ from __future__ import annotations
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 # A notebook starts in its own folder. The code it uses is one folder up.
 ROOT = Path(__file__).parent.parent
 os.chdir(ROOT)
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for folder in (ROOT, ROOT / "notebooks"):
+    if str(folder) not in sys.path:
+        sys.path.insert(0, str(folder))
 
 TEXT = {"type": "string"}
 TEXTS = {"type": "array", "items": TEXT}
 NUMBER = {"type": "number"}
+
+DECISION_MODEL = "gpt-6-luna"
+DECISION_PRICE = 0.10  # dollars per million input tokens, January 2027. Output is free.
 
 
 def record(**fields) -> dict:
@@ -43,3 +48,23 @@ def ask_json(model, instructions: str, data: dict, **fields) -> dict:
         },
     )
     return json.loads(reply.output_text)
+
+
+def ask_yes_or_no(work, question: str, texts: list[str]) -> list[float]:
+    """Ask a decision model the same question about each text. Returns the probability of yes."""
+
+    def ask(text: str) -> float:
+        work.budget.stop_if_spent()
+        reply = work.client.decisions.create(
+            model=DECISION_MODEL,
+            input=text,
+            questions=[{"type": "predicate", "name": "answer", "instructions": question}],
+        )
+        work.budget.add(reply.usage.input_tokens * DECISION_PRICE / 1e6)
+        answer = reply.answers[0]
+        if answer.type != "predicate":
+            raise RuntimeError(f"The decision model gave no probability, but a {answer.type}.")
+        return answer.probability
+
+    with ThreadPoolExecutor(12) as pool:
+        return list(pool.map(ask, texts))

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import random
+
 import matplotlib.pyplot as plt
 
 BLUE, INK, GRAY = "#257de0", "#191919", "#666666"
@@ -71,4 +73,24 @@ def plot_rounds(attempts: list[dict]) -> None:
         axes.set_title(title, loc="left", color=INK)
     left.set_ylim(0, 108)
     right.set_ylim(0, max(a["cost"] for a in attempts) * 1.2)
+    plt.show()
+
+
+def plot_judges(judges: dict[str, list[float]], right: list[bool], cutoff: float) -> None:
+    """One row for each judge and one dot for each trace, orange if its answer was wrong."""
+    figure, axes = new_chart(0.9 * len(judges) + 1)
+    shake = random.Random(0)
+    for row, probabilities in enumerate(judges.values()):
+        for is_right, name, color in ((True, "right", "#b9b9b9"), (False, "wrong", "#f47230")):
+            found = [p for p, r in zip(probabilities, right) if r == is_right]
+            heights = [row + shake.uniform(-0.28, 0.28) for _ in found]
+            label = name if row == 0 else None
+            axes.scatter(found, heights, s=22, color=color, alpha=0.8, linewidth=0, label=label)
+    axes.axvline(cutoff, color=INK, linewidth=1, linestyle=":")
+    axes.set_yticks(range(len(judges)), list(judges))
+    axes.invert_yaxis()
+    axes.set_xlim(-0.02, 1.02)
+    axes.set_xlabel("Probability of yes", color=GRAY)
+    axes.set_title("What each judge said about the 100 answers", loc="left", color=INK)
+    figure.legend(ncols=2, frameon=False, loc="outside lower center")
     plt.show()
