@@ -112,5 +112,5 @@ passed step 4.
 | `monitor` is a command, on a change we wrote | It runs all the time on fresh questions, and sends alerts |
 | Feedback is written into the dev set | It comes from the people who correct the agent's work |
 
-To check a change to the code: `uv run pytest` and `uv run ruff check .`. The tests use a
+To check a change to the code: `uv run --group notebook pytest` and `uv run ruff check .`. The tests use a
 fake OpenAI, so they are free.

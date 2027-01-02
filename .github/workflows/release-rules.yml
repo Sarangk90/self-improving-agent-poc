@@ -21,7 +21,7 @@ jobs:
       - name: Clean code
         run: uv run --locked ruff check . && uv run --locked ruff format --check .
       - name: Tests
-        run: uv run --locked pytest -q
+        run: uv run --locked --group notebook pytest -q
       - name: Every live version followed the rules
         env:
           SINCE: ${{ github.event.pull_request.base.sha || github.event.before }}

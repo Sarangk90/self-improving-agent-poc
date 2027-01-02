@@ -9,6 +9,10 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff>=0.15"]
+notebook = [
+    "jupyterlab>=4",
+    "matplotlib>=3.9",
+]
 
 [tool.uv]
 package = false
@@ -25,5 +29,4 @@ select = ["E", "F", "I", "B", "C4", "SIM", "UP", "N", "RET"]
 ignore = ["B905"]  # zip() is only used on lists that belong together
 
 [tool.ruff.lint.per-file-ignores]
-"research_agent/prompt.py" = ["E501"]  # prompts keep their own line breaks
-"outer_loop/improver/prompt.py" = ["E501"]
+"outer_loop/optimizer/prompt.py" = ["E501"]  # prompts keep their own line breaks
