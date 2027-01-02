@@ -141,10 +141,9 @@ def only_moved(paths: list[str]) -> bool:
     if len(paths) == 1:
         return False
     old, new = paths
-    old_name, new_name = Path(old).stem, Path(new).stem
-    if old.startswith(f"{DATASETS}/"):
-        old_name = OLD_DATASET_NAMES.get(old_name, old_name)
-    return new.startswith(RECORDS) and old_name == new_name
+    old_name = Path(old).stem
+    allowed_name = OLD_DATASET_NAMES.get(old_name, old_name)
+    return new.startswith(RECORDS) and Path(new).stem == allowed_name
 
 
 def check_records(changes: list[tuple[str, str]]) -> list[str]:
