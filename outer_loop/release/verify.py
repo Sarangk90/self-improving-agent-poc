@@ -10,6 +10,7 @@ from pathlib import Path
 
 from outer_loop.evals.dataset import Dataset, load_dataset
 from outer_loop.evals.grading import is_right
+from outer_loop.evals.old_names import DATASETS as OLD_DATASET_NAMES
 from outer_loop.evals.runner import TRIES_PER_QUESTION, summarize
 from outer_loop.evals.trace_store import read_run
 from outer_loop.experiments.store import ExperimentStore
@@ -29,7 +30,7 @@ def find_problems(work: Workspace, since: str | None = None) -> list[str]:
     problems = []
     try:
         for path in work.traces.paths():
-            for problem in check_test(read_run(path), work.experiments):
+            for problem in check_eval(read_run(path), work.experiments):
                 problems.append(f"{path}: {problem}")
         check_live(work)
         if since:
@@ -42,25 +43,25 @@ def find_problems(work: Workspace, since: str | None = None) -> list[str]:
     return problems
 
 
-# Part 1: does each saved test add up?
+# Part 1: does each saved eval run add up?
 
 
-def check_test(test: dict, experiments: ExperimentStore) -> list[str]:
-    dataset = load_dataset(test["dataset"])
-    if dataset.fingerprint != test["questions"]:
+def check_eval(run: dict, experiments: ExperimentStore) -> list[str]:
+    dataset = load_dataset(run["dataset"])
+    if dataset.fingerprint != run["questions"]:
         return [f"the questions are not the ones in {dataset.name}.json"]
 
-    baseline = test["baseline"]
-    saved = {baseline["version"]: baseline, **test["results"], **test["references"]}
-    if set(saved) != set(test["runs"]):
+    baseline = run["baseline"]
+    saved = {baseline["version"]: baseline, **run["results"], **run["references"]}
+    if set(saved) != set(run["runs"]):
         return ["the versions tested and the versions saved differ"]
 
     problems = []
-    for name, rows in test["runs"].items():
+    for name, rows in run["runs"].items():
         problems += check_answers(name, rows, dataset)
         problems += check_saved_version(name, saved[name], rows, experiments)
-    if not problems and test["set"] in ("check", "final"):
-        problems += check_verdicts(test, experiments)
+    if not problems and run["stage"] in ("validation", "test"):
+        problems += check_verdicts(run, experiments)
     return problems
 
 
@@ -91,16 +92,16 @@ def check_saved_version(
     return problems
 
 
-def check_verdicts(test: dict, experiments: ExperimentStore) -> list[str]:
-    baseline = test["baseline"]["version"]
+def check_verdicts(run: dict, experiments: ExperimentStore) -> list[str]:
+    baseline = run["baseline"]["version"]
     problems = []
-    for name, result in test["results"].items():
+    for name, result in run["results"].items():
         rules = judge(
             experiments.config(baseline),
             experiments.config(name),
-            test["runs"][baseline],
-            test["runs"][name],
-            test["limits"],
+            run["runs"][baseline],
+            run["runs"][name],
+            run["limits"],
         )
         passed = all(rule["passed"] for rule in rules)
         if result["rules"] != rules or result["passed"] != passed:
@@ -108,7 +109,7 @@ def check_verdicts(test: dict, experiments: ExperimentStore) -> list[str]:
     return problems
 
 
-# Part 2: did the live config pass its tests?
+# Part 2: did the live config pass its evals?
 
 
 def check_live(work: Workspace) -> None:
@@ -133,11 +134,17 @@ def changed_files(work: Workspace, start: str) -> list[tuple[str, str]]:
 
 
 def only_moved(paths: list[str]) -> bool:
-    """The records may move as a whole, if every file keeps its name and content."""
+    """The records may move as a whole, if every file keeps its content and its name.
+
+    The only new names allowed are today's terms for the first datasets.
+    """
     if len(paths) == 1:
         return False
     old, new = paths
-    return new.startswith(RECORDS) and Path(old).name == Path(new).name
+    old_name, new_name = Path(old).stem, Path(new).stem
+    if old.startswith(f"{DATASETS}/"):
+        old_name = OLD_DATASET_NAMES.get(old_name, old_name)
+    return new.startswith(RECORDS) and old_name == new_name
 
 
 def check_records(changes: list[tuple[str, str]]) -> list[str]:
@@ -166,7 +173,7 @@ def check_config_change(work: Workspace, start: str, changes: list[tuple[str, st
 
 
 def was_live_before(work: Workspace, start: str) -> bool:
-    """Then this is a rollback, which needs no new tests."""
+    """Then this is a rollback, which needs no new evals."""
     live = work.config_path.read_text()
     commits = commits_that_changed(CONFIG, until=start, cwd=work.root)
     return any(file_at(commit, CONFIG, cwd=work.root) == live for commit in commits)
@@ -177,6 +184,6 @@ def check_limits(work: Workspace) -> list[str]:
     return [
         f"{path} used other limits than outer_loop/release/gate.py has now"
         for path in work.traces.paths()
-        for test in [read_run(path)]
-        if test["results"].get(live, {}).get("passed") and test["limits"] != GOALS[test["goal"]]
+        for run in [read_run(path)]
+        if run["results"].get(live, {}).get("passed") and run["limits"] != GOALS[run["goal"]]
     ]

@@ -52,7 +52,7 @@ class Agent:
         self.model = Model(client, config.model, config.effort, budget)
         self.memory = memory
 
-    def ask(self, question: str) -> Trace:
+    def run(self, question: str) -> Trace:
         memories = self.memory.find(self.config, question)
         trace = Trace(question, memories=len(memories))
         messages = [{"role": "user", "content": add_memories(question, memories)}]

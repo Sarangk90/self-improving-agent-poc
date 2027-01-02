@@ -1,6 +1,6 @@
 """Changes the live config, one commit for each change.
 
-In this repository a change is a pull request, and merging it is the approval. A playground
+In this repository a change is a pull request, and merging it is the approval. A sandbox
 has no GitHub, so there the change is committed directly.
 """
 
@@ -59,7 +59,7 @@ def previous_config(work: Workspace) -> AgentConfig:
 
 
 def commit_change(work: Workspace, change: Change, by: str) -> None:
-    """For a playground."""
+    """For a sandbox."""
     if not by.strip():
         raise NotAllowedError("Say who approves it: --by NAME")
     work.config_path.write_text(change.config.to_toml())

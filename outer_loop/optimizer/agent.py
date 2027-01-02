@@ -1,6 +1,6 @@
-"""The improver: a second agent that reads an analysis of failed runs and suggests one change.
+"""The optimizer: a second agent that reads an analysis of failed runs and suggests one change.
 
-It is not part of the application. It sees practice questions only, and it can't run tests,
+It is not part of the application. It sees the dev set only, and it can't run evals,
 approve anything or change files.
 """
 
@@ -10,15 +10,15 @@ import json
 from dataclasses import dataclass
 
 from outer_loop.evals.dataset import Dataset
-from outer_loop.improver.analysis import analyze_traces
-from outer_loop.improver.prompt import REWRITE_TOOLS, WRITE_LESSON
+from outer_loop.optimizer.analysis import analyze_traces
+from outer_loop.optimizer.prompt import REWRITE_TOOLS, WRITE_LESSON
 from research_agent.config import AgentConfig
 from research_agent.errors import NotAllowedError
 from research_agent.model import Model
 from research_agent.tools import TOOL_PARAMETERS
 
-IMPROVER_MODEL = "gpt-6.3-astra"
-IMPROVER_EFFORT = "medium"
+OPTIMIZER_MODEL = "gpt-6.3-astra"
+OPTIMIZER_EFFORT = "medium"
 
 DIAGNOSIS_FIELDS = {
     "wrong_decision": {"type": "string", "description": "The decision that went wrong"},
@@ -67,29 +67,29 @@ class ToolRewrite:
 
 
 def write_lesson(
-    improver: Model, config: AgentConfig, rows: list[dict], practice: Dataset
+    optimizer: Model, config: AgentConfig, rows: list[dict], dev_set: Dataset
 ) -> Lesson:
-    idea = ask_improver(improver, WRITE_LESSON, LESSON_FIELDS, config, rows, practice)
-    refuse_case_details(idea["lesson"] + idea["when"], practice)
+    idea = ask_optimizer(optimizer, WRITE_LESSON, LESSON_FIELDS, config, rows, dev_set)
+    refuse_case_details(idea["lesson"] + idea["when"], dev_set)
     return Lesson(read_diagnosis(idea), idea["lesson"], idea["when"])
 
 
 def rewrite_tools(
-    improver: Model, config: AgentConfig, rows: list[dict], practice: Dataset
+    optimizer: Model, config: AgentConfig, rows: list[dict], dev_set: Dataset
 ) -> ToolRewrite:
-    idea = ask_improver(improver, REWRITE_TOOLS, TOOL_FIELDS, config, rows, practice)
+    idea = ask_optimizer(optimizer, REWRITE_TOOLS, TOOL_FIELDS, config, rows, dev_set)
     descriptions = {row["tool"]: row["description"] for row in idea["descriptions"]}
-    refuse_case_details(" ".join(descriptions.values()), practice)
+    refuse_case_details(" ".join(descriptions.values()), dev_set)
     return ToolRewrite(read_diagnosis(idea), descriptions)
 
 
-def ask_improver(
-    improver: Model,
+def ask_optimizer(
+    optimizer: Model,
     instructions: str,
     fields: dict,
     config: AgentConfig,
     rows: list[dict],
-    practice: Dataset,
+    dev_set: Dataset,
 ) -> dict:
     schema = {
         "type": "object",
@@ -97,20 +97,20 @@ def ask_improver(
         "required": [*DIAGNOSIS_FIELDS, *fields],
         "additionalProperties": False,
     }
-    reply = improver.call(
+    reply = optimizer.call(
         instructions=instructions,
-        input=json.dumps(analyze_traces(config, rows, practice), indent=1),
+        input=json.dumps(analyze_traces(config, rows, dev_set), indent=1),
         text={"format": {"type": "json_schema", "name": "idea", "strict": True, "schema": schema}},
     )
     if reply.status != "completed" or not reply.output_text:
-        raise NotAllowedError(f"The improver gave no idea (status: {reply.status}).")
+        raise NotAllowedError(f"The optimizer gave no idea (status: {reply.status}).")
     return json.loads(reply.output_text)
 
 
-def refuse_case_details(text: str, practice: Dataset) -> None:
+def refuse_case_details(text: str, dev_set: Dataset) -> None:
     """A lesson must be general. One that names a company or a figure only knows the answer."""
-    companies = {record.company for record in practice.data.records}
-    figures = {a for q in practice.questions for a in (q.right_answer, q.wrong_answer) if "." in a}
+    companies = {record.company for record in dev_set.data.records}
+    figures = {a for q in dev_set.questions for a in (q.right_answer, q.wrong_answer) if "." in a}
     leaks = sorted(detail for detail in companies | figures if detail.lower() in text.lower())
     if leaks:
         raise NotAllowedError(f"Refused: the idea repeats case details ({', '.join(leaks)}).")

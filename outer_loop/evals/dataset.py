@@ -3,10 +3,10 @@
 Open any file there to see the questions, their labels, and the company data the tools
 search. The labels are known because the data is made up: we wrote both.
 
-group          what kind of question it is; each file explains its groups
+group          the slice it belongs to: one kind of question, scored on its own
 right_answer   what the agent should say
 wrong_answer   what it would say if it trusted the wrong source
-feedback       what a reviewer would tell the improver; only in the practice files
+feedback       what a reviewer would tell the optimizer; only in the dev files
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ DATASETS_FOLDER = Path(__file__).parent / "datasets"
 
 @dataclass(frozen=True)
 class Question:
-    group: str
+    slice: str
     text: str
     right_answer: str
     wrong_answer: str = ""
@@ -42,7 +42,7 @@ class Dataset:
         """Saved with every test result, to show that the questions haven't changed since."""
         rows = [
             {
-                "group": q.group,
+                "group": q.slice,
                 "question": q.text,
                 "right": q.right_answer,
                 "wrong": q.wrong_answer,
@@ -65,14 +65,14 @@ def load_dataset(name: str) -> Dataset:
 
 
 def dataset_names(kind: str) -> list[str]:
-    """The sets of one kind in order, such as check-1, check-2 and check-3."""
+    """The sets of one kind in order, such as validation-1 and validation-2."""
     names = [path.stem for path in DATASETS_FOLDER.glob(f"{kind}-*.json")]
     return sorted(names, key=lambda name: int(name.rsplit("-", 1)[1]))
 
 
 def read_question(row: dict) -> Question:
     return Question(
-        group=row["group"],
+        slice=row["group"],
         text=row["question"],
         right_answer=row["right_answer"],
         wrong_answer=row.get("wrong_answer", ""),

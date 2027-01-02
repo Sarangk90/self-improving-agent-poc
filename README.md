@@ -8,7 +8,7 @@ better version of the agent, and tests it before it goes live. The company data 
 ```
 ┌─ outer_loop/ ─ watches the application and improves it ───────────┐
 │                                                                   │
-│   evals/ ──────── traces ───────▶ improver/                       │
+│   evals/ ──────── traces ───────▶ optimizer/                      │
 │     ▲                               │ a new config                │
 │     │ asks questions                ▼                             │
 │   ┌─ research_agent/ ─────────┐   experiments/                    │
@@ -32,32 +32,32 @@ company_data.py   the connection to the data the tools search
 
 ```
 evals/
-  datasets/       questions with the right answers
+  datasets/       questions with the right answers: dev, validation and test sets
   runner.py       asks the questions
   grading.py      scores the answers
   traces/         every eval run: each tool call, answer and score
-improver/
+optimizer/
   analysis.py     finds what keeps failing in the traces
   agent.py        the second agent, which suggests one change
   candidates.py   saves the change as an experiment
 experiments/
   versions/       every config that was tried, v1 to v9
 release/
-  gate.py         the limits a new version must meet
-  approval.py     the tests it must have passed
+  gate.py         the release gate: limits a candidate must meet
+  approval.py     the evals it must have passed
   live_config.py  changes config.toml, and changes it back
 viewer/           shows traces in the terminal and as a web page
 ```
 
 **[sample_data/](sample_data)** stands in for the company's databases and document stores.
 
-The improver can't reach the release rules, so it never judges its own work.
+The optimizer can't reach the release rules, so it never judges its own work.
 [A test](tests/test_structure.py) keeps these parts from importing each other.
 
 ## Versions and releases
 
 An experiment is only a file. To release one, `uv run loop.py release v9` opens a pull
-request that changes `config.toml`. GitHub checks that the new config passed its tests
+request that changes `config.toml`. GitHub checks that the new config passed its evals
 against the one that is live. Merging is the approval, Git is the history, and `rollback`
 opens a pull request that restores the config from before.
 
@@ -74,22 +74,29 @@ uv run learn.py
 The first command is only the application. [learn.py](learn.py) is the whole loop in one short
 script, for about $0.08.
 
-To run the loop one step at a time, use [loop.py](loop.py). `--play` starts from version 1 in
-`playground/`, a small Git repository of your own. Delete the folder to start again. All the
-steps together cost about $0.50.
+[walkthrough.ipynb](walkthrough.ipynb) is the same loop as a notebook. It shows every prompt, tool
+call and score, and it has saved outputs, so you can read it without running it. To run it:
+
+```
+uv run --group notebook jupyter lab walkthrough.ipynb
+```
+
+To run the loop one step at a time in the terminal, use [loop.py](loop.py). `--sandbox` starts
+from version 1 in `sandbox/`, a small Git repository of your own. Delete the folder to start
+again. All the steps together cost about $0.50.
 
 | Step | Command |
 |---|---|
-| 1. See the prompt, the tools and one wrong answer | `uv run loop.py --play ask` |
-| 2. Run the practice dataset and save the traces | `uv run loop.py --play practice --dataset practice-wide` |
-| 3. Let the improver read the traces | `uv run loop.py --play propose` |
-| 4. Test the new versions against version 1 | `uv run loop.py --play check v2 v3` |
-| 5. Test again on unseen questions | `uv run loop.py --play final v3` |
-| 6. Make it live | `uv run loop.py --play release v3 --by NAME` |
-| 7. See it go stale when the data changes | `uv run loop.py --play monitor v3` |
-| 8. Go back | `uv run loop.py --play rollback --by NAME --reason stale` |
+| 1. Run the agent on one question, and see its trace | `uv run loop.py --sandbox run` |
+| 2. Evaluate it on the dev set, and save the traces | `uv run loop.py --sandbox evaluate --dataset dev-wide` |
+| 3. Let the optimizer turn the failures into candidates | `uv run loop.py --sandbox optimize` |
+| 4. Validate the candidates against version 1 | `uv run loop.py --sandbox validate v2 v3` |
+| 5. Test the best one on a holdout set | `uv run loop.py --sandbox test v3` |
+| 6. Release it | `uv run loop.py --sandbox release v3 --by NAME` |
+| 7. Monitor it for data drift | `uv run loop.py --sandbox monitor v3` |
+| 8. Roll it back | `uv run loop.py --sandbox rollback --by NAME --reason stale` |
 
-Results differ a little each time, because the model does. In step 5, use a version that
+Results differ a little each time, because the model does. In step 5, use a candidate that
 passed step 4.
 
 `uv run loop.py traces` builds a page for browsing the recorded traces.
@@ -103,7 +110,7 @@ passed step 4.
 | Traces are files in Git | A tracing system, since there are too many and they can hold private data |
 | A merged config is live | The same, deployed as a tagged release and rolled out gradually |
 | `monitor` is a command, on a change we wrote | It runs all the time on fresh questions, and sends alerts |
-| Feedback is written into the practice dataset | It comes from the people who correct the agent's work |
+| Feedback is written into the dev set | It comes from the people who correct the agent's work |
 
 To check a change to the code: `uv run pytest` and `uv run ruff check .`. The tests use a
 fake OpenAI, so they are free.

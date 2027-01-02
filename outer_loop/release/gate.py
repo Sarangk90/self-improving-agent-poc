@@ -1,7 +1,7 @@
-"""The release gate: fixed limits that decide whether a version passed a test.
+"""The release gate: fixed limits that decide whether a candidate passes.
 
 The limits were committed before the first run that used them. Changing one after seeing
-a result would be the same mistake as tuning on the test questions.
+a result would be the same mistake as tuning on the test set.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ BETTER = {
     "min_gain": 0.10,  # at least 10 points more right answers
     "confidence": 0.95,  # and still a gain in 95% of resamples of the questions
     "max_broken": 0,  # questions that go from mostly right to mostly wrong
-    "max_group_drop": 0.10,  # no group of questions may lose more than 10 points
+    "max_slice_drop": 0.10,  # no slice of the questions may lose more than 10 points
     "max_cost": 1.5,  # average cost per question, compared with the baseline
     "max_time": 1.5,  # median time per question, compared with the baseline
 }
@@ -30,7 +30,7 @@ CHEAPER = {
     "max_likely_loss": 0.06,  # and less than 6 points fewer in 95% of resamples
     "confidence": 0.95,
     "max_broken": 0,
-    "max_group_drop": 0.10,
+    "max_slice_drop": 0.10,
     "max_cost": 0.9,  # at least 10% cheaper, and cheaper in 95% of resamples
     "max_time": 1.1,
 }
@@ -56,7 +56,7 @@ def judge(
     return [
         *goal_rules,
         judge_broken(old_rows, new_rows, limits),
-        judge_groups(old, new, limits),
+        judge_slices(old, new, limits),
         judge_ratio("cost", old["usd_per_question"], new["usd_per_question"], limits["max_cost"]),
         judge_ratio("time", old["median_seconds"], new["median_seconds"], limits["max_time"]),
         rule(
@@ -105,12 +105,15 @@ def judge_broken(old_rows: list[dict], new_rows: list[dict], limits: dict) -> di
     return {**result, "questions": broken}
 
 
-def judge_groups(old: dict, new: dict, limits: dict) -> dict:
-    drops = {name: share_of_group(old, name) - share_of_group(new, name) for name in old["groups"]}
+def judge_slices(old: dict, new: dict, limits: dict) -> dict:
+    drops = {
+        name: share_right_in_slice(old, name) - share_right_in_slice(new, name)
+        for name in old["slices"]
+    }
     worst = max(drops, key=drops.get)
-    most = limits["max_group_drop"]
+    most = limits["max_slice_drop"]
     found = f"{worst} {-drops[worst]:+.0%}"
-    return rule("no group got worse", drops[worst] <= most, found, f"{-most:+.0%}")
+    return rule("no slice got worse", drops[worst] <= most, found, f"{-most:+.0%}")
 
 
 def judge_ratio(name: str, old: float, new: float, most: float) -> dict:
@@ -118,9 +121,9 @@ def judge_ratio(name: str, old: float, new: float, most: float) -> dict:
     return rule(name, ratio <= most, f"{ratio:.2f}x", f"{most}x")
 
 
-def share_of_group(summary: dict, name: str) -> float:
-    group = summary["groups"][name]
-    return group["right"] / group["tries"]
+def share_right_in_slice(summary: dict, name: str) -> float:
+    found = summary["slices"][name]
+    return found["right"] / found["tries"]
 
 
 def gains(old_rows: list[dict], new_rows: list[dict]) -> list[float]:
@@ -152,7 +155,7 @@ def share_of_resamples_above(least: float, changes: list[float]) -> float:
 
 
 def rollback_works(old: AgentConfig, new: AgentConfig) -> bool:
-    """Practise it on a file of our own: does writing the old config bring back exactly that?"""
+    """Try it on a file of our own: does writing the old config bring back exactly that?"""
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "config.toml"
         for config in (new, old):

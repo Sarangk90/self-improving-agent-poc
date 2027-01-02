@@ -31,7 +31,7 @@ def run_eval(
         for name, config in configs.items()
     }
     rows = {
-        name: [{"group": q.group, "question": q.text, "tries": []} for q in dataset.questions]
+        name: [{"slice": q.slice, "question": q.text, "tries": []} for q in dataset.questions]
         for name in configs
     }
     jobs = [
@@ -43,12 +43,12 @@ def run_eval(
     # Mixed up, so that a slow minute at OpenAI hits every version equally.
     random.Random(0).shuffle(jobs)
 
-    def ask(job: tuple[str, int]) -> Trace:
+    def run(job: tuple[str, int]) -> Trace:
         name, index = job
-        return agents[name].ask(dataset.questions[index].text)
+        return agents[name].run(dataset.questions[index].text)
 
     with ThreadPoolExecutor(PARALLEL_QUESTIONS) as pool:
-        traces = list(pool.map(ask, jobs))
+        traces = list(pool.map(run, jobs))
     for (name, index), trace in zip(jobs, traces):
         result = score(dataset.questions[index], trace)
         rows[name][index]["tries"].append(result)
@@ -80,18 +80,18 @@ def score(question: Question, trace: Trace) -> dict:
 def summarize(rows: list[dict]) -> dict:
     """Add up one version's rows."""
     tries = [t for row in rows for t in row["tries"]]
-    group_names = dict.fromkeys(row["group"] for row in rows)
+    slice_names = dict.fromkeys(row["slice"] for row in rows)
     return {
         "right": round(mean(share_right(row) for row in rows), 4),
-        "groups": {name: summarize_group(rows, name) for name in group_names},
+        "slices": {name: summarize_slice(rows, name) for name in slice_names},
         "usd_per_question": round(mean(t["usd"] for t in tries), 6),
         "median_seconds": max(round(median(t["seconds"] for t in tries), 2), 0.01),
         "calls_per_question": round(mean(len(t["calls"]) for t in tries), 2),
     }
 
 
-def summarize_group(rows: list[dict], group: str) -> dict:
-    tries = [t for row in rows if row["group"] == group for t in row["tries"]]
+def summarize_slice(rows: list[dict], name: str) -> dict:
+    tries = [t for row in rows if row["slice"] == name for t in row["tries"]]
     return {
         "right": sum(t["right"] for t in tries),
         "tries": len(tries),

@@ -10,7 +10,7 @@ from outer_loop.git import git
 from outer_loop.release import pull_request
 from outer_loop.release.live_config import plan_release, plan_rollback
 from outer_loop.release.pull_request import open_pull_request
-from outer_loop.release.verify import find_problems
+from outer_loop.release.verify import find_problems, only_moved
 from outer_loop.viewer.web_page import build_page, collect
 from outer_loop.workspace import CONFIG, EXPERIMENTS, TRACES, Workspace
 from research_agent.errors import NotAllowedError
@@ -112,9 +112,9 @@ def test_a_release_starts_from_the_config_on_main(repository, sent):
 @pytest.mark.parametrize(
     ("live", "name", "reason"),
     [
-        ("v1", "v5", "failed a final"),
-        ("v1", "v8", "not passed the check"),
-        ("v6", "v7", "not passed the check test against v6"),
+        ("v1", "v5", "failed a holdout"),
+        ("v1", "v8", "not passed the validation set"),
+        ("v6", "v7", "not passed the validation set against v6"),
     ],
 )
 def test_a_release_needs_passed_tests(repository, live, name, reason):
@@ -195,3 +195,17 @@ def test_the_records_may_move_as_a_whole(repository):
 def test_the_web_page_survives_any_text():
     page = build_page({**collect(Workspace(ROOT)), "live": "</script>"})
     assert page.count("</script>") == 1
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "allowed"),
+    [
+        ("check-1", "validation-1", True),  # from before the project used the usual terms
+        ("final-2", "test-2", True),
+        ("final-2", "test-6", False),  # this would open a used holdout set again
+        ("test-2", "test-6", False),
+    ],
+)
+def test_datasets_keep_their_names(old, new, allowed):
+    folder = "outer_loop/evals/datasets"
+    assert only_moved([f"{folder}/{old}.json", f"{folder}/{new}.json"]) is allowed

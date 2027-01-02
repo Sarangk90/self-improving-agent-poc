@@ -1,4 +1,4 @@
-"""The two jobs of the improver, as the model reads them."""
+"""The two jobs of the optimizer, as the model reads them."""
 
 WRITE_LESSON = """You improve another agent by writing one lesson for it.
 

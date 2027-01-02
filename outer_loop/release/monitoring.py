@@ -1,4 +1,4 @@
-"""Has the world changed under a version?
+"""Watches for data drift: has the world changed under a version?
 
 Asks new questions to a version and to its parent. If the parent now does better, the
 change has gone stale.
@@ -22,7 +22,7 @@ def monitor(work: Workspace, name: str) -> dict:
     runs = work.run_eval([parent, name], dataset)
     before, now = summarize(runs[parent]), summarize(runs[name])
     result = {
-        "set": "changed",
+        "stage": "drift",
         "dataset": dataset.name,
         "questions": dataset.fingerprint,
         "baseline": {

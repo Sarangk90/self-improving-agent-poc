@@ -43,7 +43,7 @@ class ToolCallingOpenAI:
 
 def ask(client, config: AgentConfig = BASELINE, limit_usd: float = 1.0) -> Trace:
     agent = Agent(config, DATA, client, Budget(limit_usd), MemorySearch(client))
-    return agent.ask("What was the revenue?")
+    return agent.run("What was the revenue?")
 
 
 def test_agent_runs_tools_until_it_answers():

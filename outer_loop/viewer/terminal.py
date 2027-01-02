@@ -42,10 +42,10 @@ def show_scores(rows: list[dict]) -> None:
     """One line per question."""
     for row in rows:
         right = sum(t["right"] for t in row["tries"])
-        print(f"  {right}/{len(row['tries'])}  {row['group']:<{COLUMN}} {row['question']}")
+        print(f"  {right}/{len(row['tries'])}  {row['slice']:<{COLUMN}} {row['question']}")
 
 
-def show_test(result: dict) -> None:
+def show_regression_eval(result: dict) -> None:
     """A table with one column per version, then the verdicts."""
     baseline = result["baseline"]
     columns = {f"{baseline['version']} (base)": baseline["summary"]}
@@ -54,9 +54,9 @@ def show_test(result: dict) -> None:
 
     heading(f"{result['dataset']}, {TRIES_PER_QUESTION} tries each")
     show_row("", columns)
-    for group in baseline["summary"]["groups"]:
-        counts = [summary["groups"][group] for summary in columns.values()]
-        show_row(group, [f"{count['right']}/{count['tries']}" for count in counts])
+    for name in baseline["summary"]["slices"]:
+        counts = [summary["slices"][name] for summary in columns.values()]
+        show_row(name, [f"{count['right']}/{count['tries']}" for count in counts])
     summaries = columns.values()
     show_row("all, right", [f"{s['right']:.0%}" for s in summaries])
     show_row("cost per question", [f"${s['usd_per_question']:.5f}" for s in summaries])

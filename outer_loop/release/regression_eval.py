@@ -1,23 +1,23 @@
-"""Tests candidates next to a baseline, and saves the verdict.
+"""Regression evals: runs candidates next to a baseline, and saves the verdict of the gate.
 
-check   may be used by a few candidates
-final   opens once, for candidates that passed the check
+validation   a set may be used by a few candidates
+test         a holdout set, opened once, for candidates that passed validation
 """
 
 from __future__ import annotations
 
 from outer_loop.evals.dataset import dataset_names, load_dataset
 from outer_loop.evals.runner import TRIES_PER_QUESTION, summarize
-from outer_loop.release.approval import failed_final, passed_tests
+from outer_loop.release.approval import failed_holdout, passed_evals
 from outer_loop.release.gate import GOALS, judge
 from outer_loop.workspace import Workspace
 from research_agent.errors import NotAllowedError
 
 # After enough candidates, one passes by luck.
-MAX_CANDIDATES_PER_CHECK_SET = 6
+MAX_CANDIDATES_PER_VALIDATION_SET = 6
 
 
-def run_test_stage(
+def run_regression_eval(
     work: Workspace,
     stage: str,
     names: list[str],
@@ -34,7 +34,7 @@ def run_test_stage(
 
     runs = work.run_eval([baseline, *names, *references], dataset)
     result = {
-        "set": stage,
+        "stage": stage,
         "dataset": dataset.name,
         "questions": dataset.fingerprint,
         "repeats": TRIES_PER_QUESTION,
@@ -67,21 +67,21 @@ def refuse_second_chance(work: Workspace, stage: str, name: str, baseline: str, 
     results, candidate_hash = work.traces.all(), work.experiments.get(name).hash
     for result in results:
         tested = {r["hash"] for r in result["results"].values()}
-        is_test = result["set"] in ("check", "final")
-        if is_test and candidate_hash in tested and result["goal"] != goal:
+        was_judged = result["stage"] in ("validation", "test")
+        if was_judged and candidate_hash in tested and result["goal"] != goal:
             raise NotAllowedError(
-                f"{name} was already tested with the goal '{result['goal']}'. "
+                f"{name} was already evaluated with the goal '{result['goal']}'. "
                 "Trying another goal would be a second chance to pass."
             )
-    if stage != "final":
+    if stage != "test":
         return
-    if failed_final(results, candidate_hash):
+    if failed_holdout(results, candidate_hash):
         raise NotAllowedError(
-            f"{name} has failed a final test. New questions don't give it a second try. "
+            f"{name} has failed a holdout test. New questions don't give it a second try. "
             "Make a new version instead."
         )
-    if not passed_tests(results, "check", candidate_hash, work.experiments.get(baseline).hash):
-        raise NotAllowedError(f"{name} has not passed the check against {baseline}.")
+    if not passed_evals(results, "validation", candidate_hash, work.experiments.get(baseline).hash):
+        raise NotAllowedError(f"{name} has not passed validation against {baseline}.")
 
 
 def pick_dataset(work: Workspace, stage: str, names: list[str]) -> str:
@@ -90,9 +90,9 @@ def pick_dataset(work: Workspace, stage: str, names: list[str]) -> str:
     for set_name in dataset_names(stage):
         past = [r for r in work.traces.all() if r["dataset"] == set_name]
         tested = {r["hash"] for result in past for r in result["results"].values()}
-        if stage == "final" and not past:
+        if stage == "test" and not past:
             return set_name
-        if stage == "check" and len(tested | candidates) <= MAX_CANDIDATES_PER_CHECK_SET:
+        if stage == "validation" and len(tested | candidates) <= MAX_CANDIDATES_PER_VALIDATION_SET:
             return set_name
     raise NotAllowedError(
         f"Every {stage} dataset is used up. Add another one to outer_loop/evals/datasets/."

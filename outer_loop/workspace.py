@@ -24,7 +24,7 @@ FIRST_VERSION = "v1"
 class Workspace:
     """A Git repository with the files above in it.
 
-    That is either this repository, or a playground: a small one of your own that starts
+    That is either this repository, or a sandbox: a small one of your own that starts
     with version 1.
     """
 
@@ -64,7 +64,7 @@ class Workspace:
         return run_eval(configs, dataset, self.client, self.budget, self.memory)
 
 
-def open_playground(root: Path, max_usd: float, client=None) -> Workspace:
+def open_sandbox(root: Path, max_usd: float, client=None) -> Workspace:
     work = Workspace(root, max_usd, client)
     if not work.config_path.exists():
         first = Workspace().experiments.config(FIRST_VERSION)
@@ -77,6 +77,6 @@ def open_playground(root: Path, max_usd: float, client=None) -> Workspace:
 
 
 def commit_everything(root: Path, message: str, author: str) -> None:
-    identity = ("-c", f"user.name={author}", "-c", "user.email=playground@example.com")
+    identity = ("-c", f"user.name={author}", "-c", "user.email=sandbox@example.com")
     git("add", "--all", cwd=root)
     git(*identity, "-c", "commit.gpgsign=false", "commit", "-q", "-m", message, cwd=root)

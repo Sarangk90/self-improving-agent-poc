@@ -12,10 +12,10 @@ from outer_loop.workspace import Workspace
 TEMPLATE = Path(__file__).with_name("web_page.html")
 OUTPUT = Path("traces.html")
 TITLES = {
-    "practice": "Practice",
-    "check": "Check",
-    "final": "Final test",
-    "changed": "After the data changed",
+    "dev": "Dev",
+    "validation": "Validation",
+    "test": "Holdout test",
+    "drift": "Data drift",
 }
 
 
@@ -52,7 +52,7 @@ def describe_run(path: Path) -> dict:
     questions = load_dataset(result["dataset"]).questions
     return {
         "id": path.stem,
-        "title": f"{path.stem[:2]} {TITLES[result['set']]}",
+        "title": f"{path.stem[:2]} {TITLES[result['stage']]}",
         "baseline": result["baseline"]["version"],
         "rightAnswers": {q.text: q.right_answer for q in questions},
         "results": result["results"],

@@ -1,13 +1,18 @@
-"""Turns failed practice runs into new versions of the agent.
+"""Turns failed runs on the dev set into candidates: new versions of the agent.
 
 A candidate is only a file in outer_loop/experiments/versions/. It does nothing until it passes the
-tests and a person approves it.
+evals and a person approves it.
 """
 
 from __future__ import annotations
 
-from outer_loop.improver.agent import IMPROVER_EFFORT, IMPROVER_MODEL, rewrite_tools, write_lesson
-from outer_loop.improver.analysis import failing_rows, latest_failures
+from outer_loop.optimizer.agent import (
+    OPTIMIZER_EFFORT,
+    OPTIMIZER_MODEL,
+    rewrite_tools,
+    write_lesson,
+)
+from outer_loop.optimizer.analysis import failing_rows, latest_failures
 from outer_loop.workspace import Workspace
 from research_agent.config import LOOK_FOR_CORRECTIONS, Memory
 from research_agent.model import Model
@@ -18,8 +23,8 @@ SIMILARITY_MARGIN = 0.05
 def propose_lesson(work: Workspace, parent: str) -> list[str]:
     """One lesson, stored in two ways: as a rule and as a memory."""
     config = work.experiments.config(parent)
-    rows, practice = latest_failures(work, parent)
-    lesson = write_lesson(improver_model(work), config, rows, practice)
+    rows, dev_set = latest_failures(work, parent)
+    lesson = write_lesson(optimizer_model(work), config, rows, dev_set)
     memory = Memory(
         when=lesson.when,
         lesson=lesson.text,
@@ -30,18 +35,18 @@ def propose_lesson(work: Workspace, parent: str) -> list[str]:
         f"Lesson as a memory. {lesson.diagnosis}": config.with_memory(memory),
     }
     return [
-        work.experiments.add(candidate, parent, IMPROVER_MODEL, reason)
+        work.experiments.add(candidate, parent, OPTIMIZER_MODEL, reason)
         for reason, candidate in candidates.items()
     ]
 
 
 def propose_tool_descriptions(work: Workspace, parent: str) -> list[str]:
     config = work.experiments.config(parent)
-    rows, practice = latest_failures(work, parent)
-    rewrite = rewrite_tools(improver_model(work), config, rows, practice)
+    rows, dev_set = latest_failures(work, parent)
+    rewrite = rewrite_tools(optimizer_model(work), config, rows, dev_set)
     candidate = config.with_tool_descriptions(rewrite.descriptions)
     reason = f"New tool descriptions. {rewrite.diagnosis}"
-    return [work.experiments.add(candidate, parent, IMPROVER_MODEL, reason)]
+    return [work.experiments.add(candidate, parent, OPTIMIZER_MODEL, reason)]
 
 
 def propose_own_rule(work: Workspace, parent: str, rule: str, author: str) -> list[str]:
@@ -61,12 +66,12 @@ def propose_effort(work: Workspace, parent: str, effort: str, author: str) -> li
     return [work.experiments.add(candidate, parent, author, reason)]
 
 
-def improver_model(work: Workspace) -> Model:
-    return work.model(IMPROVER_MODEL, IMPROVER_EFFORT)
+def optimizer_model(work: Workspace) -> Model:
+    return work.model(OPTIMIZER_MODEL, OPTIMIZER_EFFORT)
 
 
 def pick_min_similarity(work: Workspace, parent: str, when: str, failing: list[dict]) -> float:
-    """Just loose enough that the memory is found for every practice question that failed."""
+    """Just loose enough that the memory is found for every dev question that failed."""
     embedding_model = work.experiments.config(parent).embedding_model
     questions = [row["question"] for row in failing]
     work.memory.load(embedding_model, [when, *questions])

@@ -13,8 +13,8 @@ ROOT = Path(__file__).parent.parent
 MAY_IMPORT = {
     "outer_loop.experiments": set(),
     "outer_loop.evals": set(),
-    # The improver can't reach the release rules that judge its work.
-    "outer_loop.improver": {"outer_loop.experiments", "outer_loop.evals"},
+    # The optimizer can't reach the release rules that judge its work.
+    "outer_loop.optimizer": {"outer_loop.experiments", "outer_loop.evals"},
     "outer_loop.release": {"outer_loop.experiments", "outer_loop.evals"},
     "outer_loop.viewer": {"outer_loop.experiments", "outer_loop.evals"},
 }

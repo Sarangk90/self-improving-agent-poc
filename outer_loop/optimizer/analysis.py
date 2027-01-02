@@ -1,6 +1,6 @@
-"""Analyses the traces of a practice run. Plain code, no model.
+"""Analyses the traces of an eval on the dev set. Plain code, no model.
 
-It finds the questions that keep failing, and picks the traces the improver should read.
+It finds the questions that keep failing, and picks the traces the optimizer should read.
 """
 
 from __future__ import annotations
@@ -15,16 +15,16 @@ MIN_FAILING_QUESTIONS = 2
 
 
 def latest_failures(work: Workspace, parent: str) -> tuple[list[dict], Dataset]:
-    """The newest practice run of this version. Refuses if there is no pattern to learn from."""
+    """The newest dev eval of this version. Refuses if there is no pattern to learn from."""
     parent_hash = work.experiments.get(parent).hash
-    practice_runs = [
+    dev_runs = [
         result
         for result in work.traces.all()
-        if result["set"] == "practice" and result["baseline"]["hash"] == parent_hash
+        if result["stage"] == "dev" and result["baseline"]["hash"] == parent_hash
     ]
-    if not practice_runs:
-        raise NotAllowedError(f"Run `practice` with {parent} first.")
-    newest = practice_runs[-1]
+    if not dev_runs:
+        raise NotAllowedError(f"Run `evaluate` with {parent} first.")
+    newest = dev_runs[-1]
     rows = newest["runs"][newest["baseline"]["version"]]
     if len(failing_rows(rows)) < MIN_FAILING_QUESTIONS:
         raise NotAllowedError(
@@ -34,10 +34,10 @@ def latest_failures(work: Workspace, parent: str) -> tuple[list[dict], Dataset]:
     return rows, load_dataset(newest["dataset"])
 
 
-def analyze_traces(config: AgentConfig, rows: list[dict], practice: Dataset) -> dict:
-    """What the improver reads: one wrong try for each failing question, with feedback, and one
+def analyze_traces(config: AgentConfig, rows: list[dict], dev_set: Dataset) -> dict:
+    """What the optimizer reads: one wrong try for each failing question, with feedback, and one
     right try for each solid question."""
-    questions = {question.text: question for question in practice.questions}
+    questions = {question.text: question for question in dev_set.questions}
     failed_runs = [
         {**show_try(row, right=False), "feedback": feedback_on(questions[row["question"]])}
         for row in failing_rows(rows)

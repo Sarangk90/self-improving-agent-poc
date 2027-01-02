@@ -1,14 +1,14 @@
 """The improvement loop, one command per step.
 
-Add --play to any command to start again from version 1 in your own playground/ folder.
+Add --sandbox to any command to start again from version 1 in your own sandbox/ folder.
 Without it, a command works on the recorded versions and traces.
 
-    uv run loop.py --play ask         see the prompt, the tools and one answer
-    uv run loop.py --play practice    find out what the agent gets wrong
-    uv run loop.py --play propose     let the improver turn the failures into new versions
-    uv run loop.py --play check v2    test a new version against the live one
-    uv run loop.py --play final v2    test it once more, on questions that open only once
-    uv run loop.py --play release v2 --by NAME
+    uv run loop.py --sandbox run          see the prompt, the tools and the trace of one question
+    uv run loop.py --sandbox evaluate     score the live version on the dev set
+    uv run loop.py --sandbox optimize     let the optimizer turn the failures into candidates
+    uv run loop.py --sandbox validate v2  compare a candidate with the live version
+    uv run loop.py --sandbox test v2      compare them again, on a holdout set that opens once
+    uv run loop.py --sandbox release v2 --by NAME
 
 Use `uv run loop.py COMMAND --help` for the options of a command.
 """
@@ -20,28 +20,28 @@ import sys
 from pathlib import Path
 
 from outer_loop.evals.dataset import load_dataset
+from outer_loop.evals.dev_eval import run_dev_eval
 from outer_loop.evals.grading import is_right
-from outer_loop.evals.runner import summarize
-from outer_loop.improver import candidates
+from outer_loop.optimizer import candidates
 from outer_loop.release.gate import GOALS
 from outer_loop.release.live_config import Change, commit_change, plan_release, plan_rollback
 from outer_loop.release.monitoring import monitor
 from outer_loop.release.pull_request import open_pull_request
-from outer_loop.release.testing import run_test_stage
+from outer_loop.release.regression_eval import run_regression_eval
 from outer_loop.release.verify import find_problems
 from outer_loop.viewer import terminal
 from outer_loop.viewer.web_page import write_page
-from outer_loop.workspace import Workspace, open_playground
+from outer_loop.workspace import Workspace, open_sandbox
 from research_agent.agent import Agent
 from research_agent.errors import NotAllowedError
 
-PLAYGROUND = Path("playground")
+SANDBOX = Path("sandbox")
 
 # Steps of the loop
 
 
-def ask(work: Workspace, args) -> None:
-    """ask one question, and show the prompt, the tools and every call"""
+def run(work: Workspace, args) -> None:
+    """run the agent on one question, and show the prompt, the tools and the trace"""
     dataset = load_dataset(args.dataset)
     question = dataset.questions[args.number - 1]
     name = args.version or work.live()
@@ -52,35 +52,23 @@ def ask(work: Workspace, args) -> None:
     terminal.show_config(config)
     terminal.heading("Question")
     print(question.text)
-    trace = agent.ask(question.text)
+    trace = agent.run(question.text)
     terminal.show_trace(trace)
     print(f"Right answer: {question.right_answer}")
     print("The agent was right." if is_right(question, trace.answer) else "The agent was wrong.")
 
 
-def practice(work: Workspace, args) -> None:
-    """ask every practice question, and save what happened"""
+def evaluate(work: Workspace, args) -> None:
+    """score a version on the dev set, and save the traces"""
     name = args.against or work.live()
-    dataset = load_dataset(args.dataset)
-    runs = work.run_eval([name], dataset)
-    path = work.traces.save(
-        {
-            "set": "practice",
-            "dataset": dataset.name,
-            "questions": dataset.fingerprint,
-            "baseline": {"version": name, "hash": work.experiments.get(name).hash},
-            "summary": summarize(runs[name]),
-            "runs": runs,
-            "usd": work.budget.spent_usd,
-        }
-    )
-    terminal.heading(f"{name} on {dataset.name}.json")
-    terminal.show_scores(runs[name])
-    print(f"\nEvery tool call is in {path}")
+    result = run_dev_eval(work, name, args.dataset)
+    terminal.heading(f"{name} on {args.dataset}.json")
+    terminal.show_scores(result["runs"][name])
+    print(f"\nEvery tool call is in {work.traces.paths()[-1]}")
 
 
-def propose(work: Workspace, args) -> None:
-    """make new versions from the last practice run, or from your own idea"""
+def optimize(work: Workspace, args) -> None:
+    """make candidates from the failures on the dev set, or from your own idea"""
     parent = args.against or work.live()
     if args.rule:
         names = candidates.propose_own_rule(work, parent, args.rule, args.by)
@@ -97,20 +85,21 @@ def propose(work: Workspace, args) -> None:
         print(f"{work.experiments.get(name).reason}\n\n{work.experiments.diff(parent, name)}")
 
 
-def check(work: Workspace, args) -> None:
-    """test new versions against the live one"""
-    run_test(work, "check", args)
+def validate(work: Workspace, args) -> None:
+    """compare candidates with the live version on a validation set"""
+    compare(work, "validation", args)
 
 
-def final(work: Workspace, args) -> None:
-    """test versions that passed the check, on questions that open only once"""
-    run_test(work, "final", args)
+def test(work: Workspace, args) -> None:
+    """compare candidates that passed validation on a holdout set, which opens once"""
+    compare(work, "test", args)
 
 
-def run_test(work: Workspace, stage: str, args) -> None:
+def compare(work: Workspace, stage: str, args) -> None:
     baseline = args.against or work.live()
-    result = run_test_stage(work, stage, args.versions, baseline, args.goal, tuple(args.reference))
-    terminal.show_test(result)
+    references = tuple(args.reference)
+    result = run_regression_eval(work, stage, args.versions, baseline, args.goal, references)
+    terminal.show_regression_eval(result)
     print(f"\nEvery tool call is in {work.traces.paths()[-1]}")
 
 
@@ -122,9 +111,9 @@ def release(work: Workspace, args) -> None:
 def make_live(work: Workspace, change: Change, args) -> None:
     if args.dry_run:
         print(f"{change.title}\n\n{change.body}")
-    elif args.play:
+    elif args.sandbox:
         commit_change(work, change, args.by)
-        print(f"{work.live()} is live now. A playground needs no pull request.")
+        print(f"{work.live()} is live now. A sandbox needs no pull request.")
     else:
         print(open_pull_request(change, args.note))
 
@@ -181,13 +170,13 @@ def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--play", action="store_true", help="work in your own playground/ folder")
+    parser.add_argument("--sandbox", action="store_true", help="work in your own sandbox/ folder")
     parser.add_argument("--max-usd", type=float, default=3.0, help="stop at this cost (default 3)")
     commands = parser.add_subparsers(required=True, metavar="COMMAND")
 
     def command(function, name: str = "") -> argparse.ArgumentParser:
         subparser = commands.add_parser(name or function.__name__, help=function.__doc__)
-        subparser.set_defaults(run=function)
+        subparser.set_defaults(command=function)
         return subparser
 
     def add_against(subparser: argparse.ArgumentParser) -> None:
@@ -195,25 +184,25 @@ def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
             "--against", metavar="VERSION", help="use this version, not the live one"
         )
 
-    p = command(ask)
-    p.add_argument("--dataset", default="practice", help="a file in outer_loop/evals/datasets/")
+    p = command(run)
+    p.add_argument("--dataset", default="dev", help="a file in outer_loop/evals/datasets/")
     p.add_argument("--number", type=int, default=1, help="which question in the file")
     p.add_argument("--version", help="which version answers (default: the live one)")
 
-    p = command(practice)
-    p.add_argument("--dataset", default="practice", choices=["practice", "practice-wide"])
+    p = command(evaluate)
+    p.add_argument("--dataset", default="dev", choices=["dev", "dev-wide"])
     add_against(p)
 
-    p = command(propose)
+    p = command(optimize)
     kind = p.add_mutually_exclusive_group()
-    kind.add_argument("--tools", action="store_true", help="let the improver rewrite the tools")
+    kind.add_argument("--tools", action="store_true", help="let the optimizer rewrite the tools")
     kind.add_argument("--rule", help="add your own rule")
     kind.add_argument("--workflow", action="store_true", help="let code look for corrections")
     kind.add_argument("--effort", choices=["low"], help="the same agent with less reasoning")
     p.add_argument("--by", default="unnamed", help="who had the idea")
     add_against(p)
 
-    for function in (check, final):
+    for function in (validate, test):
         p = command(function)
         p.add_argument("versions", nargs="+")
         p.add_argument("--goal", choices=GOALS, default="better")
@@ -222,7 +211,7 @@ def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
 
     def add_how(subparser: argparse.ArgumentParser) -> None:
         subparser.add_argument("--dry-run", action="store_true", help="only print the change")
-        subparser.add_argument("--by", default="", help="your name (only with --play)")
+        subparser.add_argument("--by", default="", help="your name (only with --sandbox)")
         subparser.add_argument("--note", default="", help="text to add to the pull request")
 
     p = command(release)
@@ -248,11 +237,8 @@ def read_arguments(arguments: list[str] | None = None) -> argparse.Namespace:
 
 def main() -> None:
     args = read_arguments()
-    if args.play:
-        work = open_playground(PLAYGROUND, args.max_usd)
-    else:
-        work = Workspace(max_usd=args.max_usd)
-    args.run(work, args)
+    work = open_sandbox(SANDBOX, args.max_usd) if args.sandbox else Workspace(max_usd=args.max_usd)
+    args.command(work, args)
     if work.budget.spent_usd:
         print(f"Spent ${work.budget.spent_usd:.3f}.")
 

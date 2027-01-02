@@ -77,7 +77,7 @@
     <label>Test run <select id="run"></select></label>
     <label>Version <select id="version"></select></label>
     <label>Compare with <select id="other"></select></label>
-    <label>Kind of question <select id="group"></select></label>
+    <label>Slice <select id="slice"></select></label>
     <label class="checkbox"><input type="checkbox" id="only-wrong"> Only questions with a wrong answer</label>
   </form>
   <div id="output" aria-live="polite"></div>
@@ -149,14 +149,14 @@ function gateHtml(result, baseline) {
 // The list of questions, each with its tries.
 
 function questionHtml(rows, names, run) {
-  const { question, group } = rows[0];
+  const { question, slice } = rows[0];
   const scores = rows.map((row) => `<span>${mark(allRight(row), `${countRight(row)} of ${row.tries.length}`)}</span>`);
   const columns = rows.map((row, index) => `<div>
     <h2>${label(names[index])}</h2>
     ${row.tries.map(tryHtml).join("")}
   </div>`);
   return `<details class="question">
-    <summary><span>${escapeHtml(question)}<br><small class="quiet">${escapeHtml(group)}</small></span>${scores.join("")}</summary>
+    <summary><span>${escapeHtml(question)}<br><small class="quiet">${escapeHtml(slice)}</small></span>${scores.join("")}</summary>
     <div class="tries">
       <p>Right answer: <b>${escapeHtml(run.rightAnswers[question])}</b></p>
       <div class="columns">${columns.join("")}</div>
@@ -187,12 +187,12 @@ function callHtml(call) {
 function draw() {
   const run = currentRun();
   const names = [byId("version").value, byId("other").value].filter(Boolean);
-  const group = byId("group").value;
+  const slice = byId("slice").value;
   const onlyWrong = byId("only-wrong").checked;
 
   const questions = run.runs[names[0]]
     .map((_, index) => names.map((name) => run.runs[name][index]))
-    .filter((rows) => !group || rows[0].group === group)
+    .filter((rows) => !slice || rows[0].slice === slice)
     .filter((rows) => !onlyWrong || !rows.every(allRight));
 
   byId("output").innerHTML = `<div class="${names.length === 1 ? "single" : ""}">
@@ -213,19 +213,19 @@ function fillSelect(id, options, selected) {
 function changeRun() {
   const run = currentRun();
   const versions = Object.keys(run.runs).map((name) => [name, label(name)]);
-  const groups = new Set(run.runs[run.baseline].map((row) => row.group));
+  const slices = new Set(run.runs[run.baseline].map((row) => row.slice));
   fillSelect("version", versions, run.baseline);
   fillSelect("other", [["", "nothing"], ...versions], Object.keys(run.results)[0] ?? "");
-  fillSelect("group", [["", "all"], ...[...groups].map((group) => [group, group])], "");
+  fillSelect("slice", [["", "all"], ...[...slices].map((slice) => [slice, slice])], "");
   draw();
 }
 
 const runOptions = DATA.runs.map((run) => [run.id, `${run.title}, ${Object.keys(run.runs).join(" ")}`]);
 fillSelect("run", runOptions, DATA.runs.at(-1)?.id);
 byId("run").addEventListener("change", changeRun);
-for (const id of ["version", "other", "group", "only-wrong"]) byId(id).addEventListener("change", draw);
+for (const id of ["version", "other", "slice", "only-wrong"]) byId(id).addEventListener("change", draw);
 if (DATA.runs.length) changeRun();
-else byId("output").textContent = "There are no saved runs yet. Start with the practice command.";
+else byId("output").textContent = "There are no saved runs yet. Start with the evaluate command.";
 </script>
 </body>
 </html>

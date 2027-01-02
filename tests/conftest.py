@@ -2,7 +2,7 @@ import pytest
 from fake_openai import FakeOpenAI
 
 from outer_loop.release.gate import BETTER
-from outer_loop.workspace import Workspace, open_playground
+from outer_loop.workspace import Workspace, open_sandbox
 
 
 @pytest.fixture
@@ -11,6 +11,6 @@ def make_workspace(tmp_path, monkeypatch):
     monkeypatch.setitem(BETTER, "max_time", float("inf"))  # the timing of a fake is noise
 
     def make(**fake_options) -> Workspace:
-        return open_playground(tmp_path, max_usd=100, client=FakeOpenAI(**fake_options))
+        return open_sandbox(tmp_path, max_usd=100, client=FakeOpenAI(**fake_options))
 
     return make

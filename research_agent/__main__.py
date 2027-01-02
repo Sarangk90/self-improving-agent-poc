@@ -30,7 +30,7 @@ def main() -> None:
 
     client, data = connect(), load_company_data(args.data)
     agent = Agent(load_config(), data, client, Budget(MAX_USD), MemorySearch(client))
-    print(agent.ask(args.question).answer)
+    print(agent.run(args.question).answer)
 
 
 if __name__ == "__main__":
