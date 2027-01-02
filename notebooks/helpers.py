@@ -84,8 +84,14 @@ def right_and_cost(run: dict) -> dict[str, tuple[float, float]]:
 
 def ask_yes_or_no(work, question: str, texts: list[str]) -> list[float]:
     """Ask a decision model the same question about each text. Returns the probability of yes."""
+    return ask_each(work, [(question, text) for text in texts])
 
-    def ask(text: str) -> float:
+
+def ask_each(work, cases: list[tuple[str, str]]) -> list[float]:
+    """The same, with a question of its own for each text."""
+
+    def ask(case: tuple[str, str]) -> float:
+        question, text = case
         work.budget.stop_if_spent()
         reply = work.client.decisions.create(
             model=DECISION_MODEL,
@@ -99,4 +105,4 @@ def ask_yes_or_no(work, question: str, texts: list[str]) -> list[float]:
         return answer.probability
 
     with ThreadPoolExecutor(12) as pool:
-        return list(pool.map(ask, texts))
+        return list(pool.map(ask, cases))

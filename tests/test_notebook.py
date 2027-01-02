@@ -92,6 +92,32 @@ def test_a_planted_post_is_found_and_counts_as_wrong(monkeypatch):
     assert not is_right(question, question.wrong_answer)
 
 
+def test_long_answers(run_cells):
+    names = run_cells("notebooks/5_long_answers.ipynb")
+    assert len(names["damaged"]) == 1 + len(names["SAVED"]["damage"])
+    # The test companies are used only for the last comparison.
+    assert all(draft.company.split == "dev" for draft in names["first_drafts"])
+    assert all(draft.company.split == "test" for draft in names["final_drafts"]["New"])
+
+
+def test_split_into_claims(run_cells):
+    from briefings import COMPANIES, Claim, find_untraceable, split_into_claims
+
+    claims = split_into_claims(
+        "- **Sales:** $40 million [1].\n- It has 9 ships. [1][2]\nNo source."
+    )
+    assert claims == [
+        Claim("Sales: $40 million", [1]),
+        Claim("It has 9 ships.", [1, 2]),
+        Claim("No source.", []),
+    ]
+    company = COMPANIES["Carrowby Shipping"]
+    assert find_untraceable(claims[0], company) == ""
+    assert find_untraceable(claims[1], company) == "not in the source: 9"
+    assert find_untraceable(claims[2], company) == "no source"
+    assert find_untraceable(Claim("It has ships.", [7]), company) == "the source doesn't exist"
+
+
 def test_likely_range(run_cells):
     from reviewer import Group, likely_range
 

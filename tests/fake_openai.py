@@ -37,6 +37,8 @@ class FakeOpenAI:
         self.embeddings = SimpleNamespace(create=self.embed)
 
     def respond(self, **request):
+        if "tools" not in request and "text" not in request:
+            return reply(request, "The company sells toys. [1]\n\nIt has 14 shops. [1]")
         if "tools" not in request:
             self.optimizer_input = request["input"]
             return reply(request, json.dumps(self.optimizer_idea()))
@@ -62,6 +64,9 @@ class FakeOpenAI:
         return {
             "observations": ["It did not check the press releases."],
             "question": "Did it skip the press releases?",
+            "rule": "Check the press releases.",
+            "score": 9,
+            "new_instructions": "Write a briefing.",
             "title": "An eval",
             "must_contain": [],
             "must_not_contain": [],
